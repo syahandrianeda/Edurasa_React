@@ -24,9 +24,9 @@ type Props = {
 export default function SelTtdGuru({showTtd, typeTitimangsa, namaGuru, nipGuru, id_ttd,  jabatan, kode_mapel_ampu, titimangsa, className}:Props){
     
     return (
-        <div className={cn("flex flex-col justify-between w-full text-center relative min-h-42", className)}>
+        <div className={cn("flex flex-col justify-between w-full text-center relative min-h-42 border", className)}>
             {
-                showTtd && ( <ImgTtdGuru idUrl={id_ttd} className="absolute top-0  border  left-1/6  w-80"/> )
+                showTtd && ( <ImgTtdGuru idUrl={id_ttd} className="absolute top-0 left-2/6 aspect-square w-42"/> )
             }
             <div className={cn('leading-5', typeTitimangsa === 'none'?'pt-5':'')}>
                 <KeteranganTitimangsaComp type={typeTitimangsa} titimangsa={titimangsa}/>
