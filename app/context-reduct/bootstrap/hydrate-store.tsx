@@ -255,6 +255,11 @@ export function hydratePreloadedState(): Partial<RootState> {
       data:[],
       name:'kkmkktp',
       loaded:false
+    },
+    settingRaport:{
+      data: [],
+      name: "setting_raport",
+      loaded: false
     }
 
 

@@ -24,3 +24,12 @@ export const defineNilaiPerKategori=(rombel:string, kategori:KategoriTagihanType
     const tab = namaTab(tabText)
     return  {sheet, tab}
 }
+
+export const defineDataInTab=(rombel:string, findTab:string)=>{
+     const jenjang = getNumberFromString(rombel);
+    const sheet = 'nilai_'+jenjang;
+    // const tabText = tabName+'_'+ jenjang;
+    const tabText = findTab;
+    const tab = namaTab(tabText)
+    return  {sheet, tab}
+}

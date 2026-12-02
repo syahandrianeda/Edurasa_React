@@ -1,0 +1,11 @@
+import type { DataSheetNeeeded } from "~/domain/enloaded/data-sheet-needed-type";
+import { defineDataInTab, defineNilaiSheetTabName } from "../nilai/nilai-rombel-needed";
+import { KktpNeeded } from "./kktp-needed";
+
+export function refrensiSettingDeskripsiNeeded(rombel:string):DataSheetNeeeded[]{
+    const dataSheetTab = defineDataInTab(rombel, 'setting-raport')
+    return [
+        dataSheetTab,
+        ...KktpNeeded
+    ]
+}

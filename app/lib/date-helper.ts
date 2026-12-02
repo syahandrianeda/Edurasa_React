@@ -315,3 +315,33 @@ export function durasiMenit(
   // +1 karena inklusif
   return diffDays 
 }
+
+export type DayOfWeek = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+// 0 = Minggu, 1 = Senin, ..., 5 = Jumat, 6 = Sabtu
+
+export function getDateOfWeek( year: number, month: number, week: number, dayOfWeek: DayOfWeek ): Date | null {
+
+  // month menggunakan format 1-12
+  const firstDate = new Date(year, month - 1, 1);
+
+  // Hari pada tanggal 1
+  const firstDay = firstDate.getDay();
+
+  // Offset menuju hari Senin pertama dalam kalender
+  const offset = (firstDay + 6) % 7;
+``
+  // Tanggal Senin pada minggu pertama
+  const firstMonday = 1 - offset;
+
+  // Tanggal yang dicari
+  const targetDate = firstMonday + (week - 1) * 7 + ((dayOfWeek + 6) % 7);
+
+  const result = new Date(year, month - 1, targetDate);
+
+  // Pastikan tanggal masih berada di bulan yang diminta
+  if (result.getMonth() !== month - 1) {
+    return null;
+  }
+
+  return result;
+}

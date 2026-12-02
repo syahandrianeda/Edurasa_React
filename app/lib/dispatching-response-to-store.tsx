@@ -77,6 +77,8 @@ import { upsertUs } from "~/context-reduct/global-state/respon-siswa/calculate-U
 import { upsertRemedialPengayaan } from "~/context-reduct/global-state/respon-siswa/calculate-remedial-pengayaan-slice";
 import { upsertKktp } from "~/context-reduct/global-state/kktp/kktp-slice";
 import type { KktpSheetType } from "~/types/kktp/kktp-sheet";
+import { upsertSettingRaport } from "~/context-reduct/global-state/raport/setting-raport-slice";
+import type { SettingRaportSheetType } from "~/types/raport/setting-raport-type";
 
 
 export default async function DispatchingResponseToStore(success:boolean, data:Record<string, any>[],detailResponse:Record<string,any>, rombelAktif?:string){
@@ -378,9 +380,15 @@ export default async function DispatchingResponseToStore(success:boolean, data:R
 
         //indexDb
         if(detailResponse?.namaTab === namaTab('kkmkktp')){
-            console.log('dataRespon kktp', {data});
             store.dispatch(
                 upsertKktp(data as unknown as KktpSheetType[])
+            )
+        }
+
+        if(detailResponse?.namaTab === namaTab('setting_raport')){
+            console.log({detailResponse}, namaTab('setting_raport'))
+            store.dispatch(
+                upsertSettingRaport(data as unknown as SettingRaportSheetType[])
             )
         }
 }

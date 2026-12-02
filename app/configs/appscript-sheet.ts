@@ -111,6 +111,8 @@ export default class AppScriptSheet extends AppScriptConfig{
 
     protected sheetNilaiTabResponTagihan:ParamRequestAppScript = {idss:'',tab:'respon_tagihan'};
 
+    protected sheetNilaiTabSettingRaport:ParamRequestAppScript = {idss:'', tab:'setting_raport'}
+
     constructor(){
         super();
         this.sheetAkunTabUser                   = {idss:this.sheetAkun, tab:'user'}
@@ -715,7 +717,22 @@ export default class AppScriptSheet extends AppScriptConfig{
     get paramSheetBankSoalTabPublikasiPaket(){
         return this.sheetBankSoalTabPublikasiPaket;
     }
-
+   
+    
+    createSheetNilaiTabSettingRaport(rombel:string, additionalParam:Record<string, any>):void{
+        const jenjang =getNumberFromString(rombel);
+        const tab = this.isDev ? 'trial_setting_raport' : 'setting_raport';
+        const idss = this.idssNilai(jenjang);
+        this.sheetNilaiTabSettingRaport = {
+            idss,
+            tab,
+            ...additionalParam
+        }
+    }
+    get paramSheetNilaiTabSettingRaport(){
+        
+        return this.sheetNilaiTabSettingRaport;
+    }
     createSheetNilaiTabResponTagihan(rombel:string, additionalParam:Record<string, any>):void{
         const jenjang = getNumberFromString(rombel);
         const idss = this.idssNilai(jenjang);
