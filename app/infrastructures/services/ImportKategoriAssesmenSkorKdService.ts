@@ -1,4 +1,3 @@
-import ImportNilaiByKdToSheetKategori from "~/controllers/assesmen-penilaian/modals/Import-nilai-by-kd-to-sheet-kategori";
 import type { ImportKategoriAssesmenSkorKdRepositoryInterface } from "~/domain/interfaces/import-kategori-assesmen-skor-kd-repo-interface";
 import type { ImportKategoriAssesmenSkorKdServiceInterface } from "~/domain/interfaces/import-kategori-assesmen-skor-kd-service-interface";
 import ImportKategoriAssesmenSkorKdRepository from "../repositories/ImportKategoriAssesmenSkorkdRepository";
@@ -6,8 +5,8 @@ import type { ApiResponse } from "~/configs/appscript-config";
 import type { ValidatedResponseSiswa } from "~/types/penilaian/rekap_sementara_sheet_type";
 import { helperFormatNumberInKategoriTagihan } from "~/lib/helper-format-number-koreksian";
 import type { ParameterServiceSkorKdImport } from "~/controllers/assesmen-penilaian/modals/import-skor-kd/ParameterServiceSkorKdImport";
-import { isDev, namaTab } from "~/lib/nama-tab-environment";
-import helperCreateTypeNumberFormatSpreadsheet, { helperCreateTypeNumberFormatSpreadsheetFromStore } from "~/lib/helper-create-type-number-format-spreadsheet";
+import { namaTab } from "~/lib/nama-tab-environment";
+import { helperCreateTypeNumberFormatSpreadsheetFromStore } from "~/lib/helper-create-type-number-format-spreadsheet";
 
 export default class ImportKategoriAssesmenSkorKdService implements ImportKategoriAssesmenSkorKdServiceInterface{
     constructor(
@@ -41,7 +40,7 @@ export default class ImportKategoriAssesmenSkorKdService implements ImportKatego
                     action:'upsertBaru',
                 }
                     
-             console.log('service import dengan upsertBaru', dataParam)        
+                  
             return await this.repo.update(data);
 
         }catch(er){

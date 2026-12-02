@@ -27,7 +27,7 @@ export default class JadwalMapelServiceImplements implements JadwalMapelServiceI
             }),
             action:'upsertBaru'
         }
-        console.log('ini service yang dipanggil bukan?')
+        
         return await this.repo.update(paramUpdate)
     }
     async create(param: Record<string, any>): Promise<ApiResponse<jadwalMapelAccordTable>> {

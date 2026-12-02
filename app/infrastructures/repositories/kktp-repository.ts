@@ -6,7 +6,7 @@ import type { KktpSheetType } from "~/types/kktp/kktp-sheet";
 export default class KktpRepository extends AppScriptSheet implements KktpRepositoryInterface{
     async update(param: Record<string, any>): Promise<ApiResponse<KktpSheetType>> {
         this.paramKurikulumKktp = param;
-        console.log(this.paramKurikulumKktp)
+        
         try{
            const respon = await this.postBody(this.paramKurikulumKktp);
             
@@ -20,7 +20,7 @@ export default class KktpRepository extends AppScriptSheet implements KktpReposi
     }
     async create(param: ParamUpdateRecord<KktpSheetType>): Promise<ApiResponse<KktpSheetType>> {
         this.paramKurikulumKktp = param;
-        console.log(this.paramKurikulumKktp)
+        
         try{
            const respon = await this.postBody(this.paramKurikulumKktp);
             

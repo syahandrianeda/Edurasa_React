@@ -3,7 +3,6 @@ import type { KktpServiceInterface } from "~/domain/interfaces/kktp-service-inte
 import KktpRepository from "../repositories/kktp-repository";
 import type { ApiResponse } from "~/configs/appscript-config";
 import type { KktpSheetType } from "~/types/kktp/kktp-sheet";
-import type { ParamUpdateRecord } from "~/configs/appscript-sheet";
 
 export default class KktpService implements KktpServiceInterface{
     constructor(public repo: KktpRepositoryInterface = new KktpRepository()) {}
