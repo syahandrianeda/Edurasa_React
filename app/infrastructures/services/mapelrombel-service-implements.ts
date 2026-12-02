@@ -26,9 +26,10 @@ export default class MapelRombelServiceImplements implements MapelRombelServiceI
                 idmapel:'number',
                 // kelase:'string'
             }),
-            action:'upsert'
+            action:'upsertBaru'
         }
         this.repo.paramKurikulumJpMapel = paramUpdate;
+        console.log({repoParam:this.repo.paramKurikulumJpMapel, paramUpdate})
         
         return this.repo.update(this.repo.paramKurikulumJpMapel)
     }

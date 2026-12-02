@@ -1,8 +1,7 @@
 import type { controlDropdownKelas } from "~/components/dropdowns/rombel-dropdown";
-import { sheetAkun_dataSiswa } from "~/domain/enloaded/intial-enloaded/by-sheet/akun";
-import { JadwalPelajaranNeeded } from "~/domain/enloaded/intial-enloaded/by-route-page/kurikulum/jadwal-pelajaran-needed";
 import type { Route } from "./+types/setting-kktp-route";
 import SettingKktpPage from "~/pages/raport/setting-kktp-page";
+import { KktpNeeded } from "~/domain/enloaded/intial-enloaded/by-route-page/kurikulum/kktp-needed";
 
 
 export function meta({matches}: Route.MetaArgs) {
@@ -39,7 +38,7 @@ export function clientLoader({}:Route.ComponentProps){
         showExport:false,
         pesanLoading:'Mempersiapkan Data KKTP',
         addPesanRombel:{isAdd:true, type:'jenjang', includeFaseName:false},
-        sheetNeeded: [sheetAkun_dataSiswa, ...JadwalPelajaranNeeded],
+        sheetNeeded: KktpNeeded,
         mustLoadSheetNeedSiswaIfExist:true
         
                 

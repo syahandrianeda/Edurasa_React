@@ -118,14 +118,14 @@ export default function TableAtp(){
                                                         className="text-wrap align-middle max-w-lg"
                                                         >
                                                             {
-                                                                dataTp?.tp ?? <span className="text-rose-400">Silakan tambahkan TP di fitur Tujuan Pembelajaran</span>
+                                                                dataTp?.tp ? (<span>[{dataTp?.idbaris_tp}] {dataTp?.tp}</span>) : (<span className="text-rose-400">Silakan tambahkan TP di fitur Tujuan Pembelajaran</span>)
                                                             }
                                                         </TdEdura>
                                                 )
                                             }
                                             
                                             <TdEdura className="text-wrap max-w-xl" >
-                                                {dataAtp?.atp ?? ""}
+                                                [{dataAtp?.idbaris_atp}] {dataAtp?.atp ?? ""}
                                             </TdEdura>
 
                                             <TdEdura className="text-center">

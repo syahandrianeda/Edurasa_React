@@ -117,6 +117,7 @@ export default [
                     route("all-jadwal-pelajaran","routes/kurikulum/jadwal-pelajaran-all.tsx"),
                     route("program-tahunan","routes/kurikulum/program-tahunan.tsx"),
                     route("program-semester","routes/kurikulum/program-semester.tsx"),
+                    route("setting-kktp","routes/kurikulum/setting-kurikulum-kktp-route.tsx"),
                     // route("alokasi-waktu","routes/kurikulum/alokasi-waktu.tsx"),
                 ])
             ]),
@@ -152,6 +153,7 @@ export default [
                     route('Halaman-isi','routes/raport/halaman-isi-raport-route.tsx'),
                     route('e-raport-helper','routes/raport/e-raport-helper-route.tsx'),
                     route('setting-kktp','routes/raport/setting-kktp-route.tsx'),
+                    // route('refrensi-deskripsi-raport','routes/raport/refrensi-deskripsi-raport-route.tsx'),
                 ])
             ]),
             layout("layouts/sub-layouts/sub-tabungan-siswa.tsx",[

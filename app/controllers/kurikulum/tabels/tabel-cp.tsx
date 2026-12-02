@@ -50,7 +50,7 @@ export default function TableCp(){
                                 }
                                 
                                 
-                                <TdEdura className="text-wrap max-w-lg">{cp.cp_utama}</TdEdura>
+                                <TdEdura className="text-wrap max-w-lg">[{cp.id_elemen_cp}] {cp.cp_utama}</TdEdura>
                                 
                                 <TdEdura className="align-middle text-center" data-content-type="number">{cp.index}</TdEdura>
                                 <TdEdura className="print:hidden align-middle text-center">

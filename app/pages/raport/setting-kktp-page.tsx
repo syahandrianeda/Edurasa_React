@@ -1,9 +1,10 @@
 import { getSessionRombel } from "~/infrastructures/session-storage/rombel-session"
 import TableKktpSetting from "./com-kktp/table-kktp"
 import { currentTapel } from "~/lib/current-tapel";
+import { useAppSelector } from "~/context-reduct/hook";
 
 export default function SettingKktpPage(){
-    const rombel = getSessionRombel();
+    const rombel = useAppSelector(r=>r.fokusRombel.value);
     const tapel = currentTapel({variant:'full'})
     return (
         <div className="p-1">

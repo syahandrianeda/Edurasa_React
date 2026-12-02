@@ -4,7 +4,7 @@ import { useSebaranJadwalCrud } from "./crud-sebaran-jadwal-provider";
 import DtoJadwalPelajaranTable from "~/dtos/dto-jadwal-pelajaran-table";
 import { useAppDispatch } from "~/context-reduct/hook";
 import { setloadedApi } from "~/context-reduct/global-state/loaded-slice";
-import { setDataJadwalPelajaran } from "~/context-reduct/global-state/mapel/jadwal-pelajaran";
+import { setDataJadwalPelajaran, upsertDataJadwalPelajaran, upsertJadwalMapel } from "~/context-reduct/global-state/mapel/jadwal-pelajaran";
 import type { jadwalMapelAccordTable } from "~/types/setting_jadwal/jadwal_mapel";
 import { ShowToasterError, ShowToasterSuccess } from "~/lib/toaster";
 
@@ -21,7 +21,9 @@ export default function BtnSaveSettingMapel({data}:{data:any}){
         const respon = await actions.update(dto);
         if(respon.success){
             const raw = respon.data as jadwalMapelAccordTable[];
-            dispatch(setDataJadwalPelajaran(raw as jadwalMapelAccordTable[]));
+            console.log({raw})
+            // dispatch(setDataJadwalPelajaran(raw as jadwalMapelAccordTable[]));
+            dispatch(upsertDataJadwalPelajaran(raw as jadwalMapelAccordTable[]));
             ShowToasterSuccess('Berhasil diupdate');
         }else{
             ShowToasterError('Gagal diupdate');

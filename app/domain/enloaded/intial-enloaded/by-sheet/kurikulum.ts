@@ -35,4 +35,13 @@ export const sheetKurikulum:DataSheetNeeeded[] = [
 
     sheetKurikulum_jadwalMapel,
     sheetKurikulum_settingJadwal,
+    // sheetKurikulum_atp,
+    // sheetKurikulum_elemenCp,
+    // sheetKurikulum_faseA,
+    // sheetKurikulum_faseB,
+    // sheetKurikulum_faseC,
+    sheetKurikulum_kegiatanNonKbm,
+    
+    sheetKurikulum_kktp,
+    sheetKurikulum_prota
 ]  

@@ -105,11 +105,11 @@ export default function TableFaseTp(){
                                                 className="text-wrap max-w-32 align-middle font-semibold">{cp.elemen}</TdEdura>
                                         }
                                         {
-                                            (indexTp === 0)  && <TdEdura rowSpan={tpList.length} className="text-wrap max-w-xs">{cp.cp_utama}</TdEdura>
+                                            (indexTp === 0)  && <TdEdura rowSpan={tpList.length} className="text-wrap max-w-xs">[{cp.id_elemen_cp}]  {cp.cp_utama}</TdEdura>
                                         }
                                         <TdEdura className="text-wrap max-w-xl">
                                             
-                                            {tp?.tp ?? <span className="text-rose-400 text-[10px] italic font-bold">Belum ada TP. Silakan tambahkan di fitur Tujuan Pembelajaran</span>}
+                                            {tp?.tp ? (<span>[{tp?.source_data_tp?.idbaris}] {tp?.tp}</span>) : (<span className="text-rose-400 text-[10px] italic font-bold">Belum ada TP. Silakan tambahkan di fitur Tujuan Pembelajaran</span>)}
                                         </TdEdura>
                                         <TdEdura className="print:hidden align-middle text-center">
                                             {tp ? (

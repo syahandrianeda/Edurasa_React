@@ -61,6 +61,8 @@ import { CrudPublikasiPaketSoalProvider } from "~/controllers/publikasi-paket-so
 import PubliksiPaketSoalService from "~/infrastructures/services/publikasi-paket-service";
 import { CrudImportSkorKdProvider } from "~/controllers/assesmen-penilaian/crud/crud-import-skor-kd-provider";
 import ImportKategoriAssesmenSkorKdService from "~/infrastructures/services/ImportKategoriAssesmenSkorKdService";
+import KktpService from "~/infrastructures/services/kktp-service";
+import { KktpCrudProvider } from "~/controllers/kktp/crud-kktp";
 
 
 export default function AppProviderLayoutService({
@@ -158,6 +160,7 @@ export default function AppProviderLayoutService({
     const servicePaketSOal                      = new PaketSoalService();
     const servicePublikasiPaketSoal             = new PubliksiPaketSoalService();
     const serviceImportSkorKd                   = new ImportKategoriAssesmenSkorKdService();
+    const serviceKktp                           = new KktpService();
 
    
 
@@ -522,34 +525,34 @@ export default function AppProviderLayoutService({
                                 <CrudAtpProvider service={serviceAtp}>
                                     <SettingJadwalCrudProvider service={serviceSettingJadwal}>
                                         <SebaranJadwalCrudProvider service={serviceSebaranJadwal}>
+                                            <KktpCrudProvider service={serviceKktp}>
+                                                <CrudProtaProvider service={serviceProta}>
+                                                    <CrudTabunganProvider service={serviceTabungan}>
+                                                        <SuratKeluarCrudProvider service={serviceSuratKeluar}>
+                                                            <SuratMasukCrudProvider service={serviceSuratMasuk}>
+                                                                <CrudSppdProvider service={serviceSppd}>
+                                                                    <CrudPangkatGolonganProvider service={servicePangkatGolongan}>
+                                                                        <CrudSerahTerimaProvider service={serviceSerahTerimaDokumen}>
+                                                                            <CrudTransaksiSerahTerimaProvider service={serviceTransaksiSerahTerimaDokumen}>
+                                                                                <CrudBankSoalProvider service={serviceBankSoal}>
+                                                                                    <CrudPaketSoalProvider service={servicePaketSOal}>
+                                                                                        <CrudPublikasiPaketSoalProvider service={servicePublikasiPaketSoal}>
+                                                                                            <CrudImportSkorKdProvider service={serviceImportSkorKd}>
+                                                                                                <Outlet/>
 
-                                            <CrudProtaProvider service={serviceProta}>
-                                                <CrudTabunganProvider service={serviceTabungan}>
-                                                    <SuratKeluarCrudProvider service={serviceSuratKeluar}>
-                                                        <SuratMasukCrudProvider service={serviceSuratMasuk}>
-                                                            <CrudSppdProvider service={serviceSppd}>
-                                                                <CrudPangkatGolonganProvider service={servicePangkatGolongan}>
-                                                                    <CrudSerahTerimaProvider service={serviceSerahTerimaDokumen}>
-                                                                        <CrudTransaksiSerahTerimaProvider service={serviceTransaksiSerahTerimaDokumen}>
-                                                                            <CrudBankSoalProvider service={serviceBankSoal}>
-                                                                                <CrudPaketSoalProvider service={servicePaketSOal}>
-                                                                                    <CrudPublikasiPaketSoalProvider service={servicePublikasiPaketSoal}>
-                                                                                        <CrudImportSkorKdProvider service={serviceImportSkorKd}>
-                                                                                            <Outlet/>
-
-                                                                                        </CrudImportSkorKdProvider>
-                                                                                    </CrudPublikasiPaketSoalProvider>
-                                                                                </CrudPaketSoalProvider>
-                                                                            </CrudBankSoalProvider>
-                                                                        </CrudTransaksiSerahTerimaProvider>
-                                                                    </CrudSerahTerimaProvider>
-                                                                </CrudPangkatGolonganProvider>
-                                                            </CrudSppdProvider>
-                                                        </SuratMasukCrudProvider>
-                                                    </SuratKeluarCrudProvider>
-                                                </CrudTabunganProvider>
-                                            </CrudProtaProvider>
-                                            
+                                                                                            </CrudImportSkorKdProvider>
+                                                                                        </CrudPublikasiPaketSoalProvider>
+                                                                                    </CrudPaketSoalProvider>
+                                                                                </CrudBankSoalProvider>
+                                                                            </CrudTransaksiSerahTerimaProvider>
+                                                                        </CrudSerahTerimaProvider>
+                                                                    </CrudPangkatGolonganProvider>
+                                                                </CrudSppdProvider>
+                                                            </SuratMasukCrudProvider>
+                                                        </SuratKeluarCrudProvider>
+                                                    </CrudTabunganProvider>
+                                                </CrudProtaProvider>
+                                            </KktpCrudProvider>
                                         </SebaranJadwalCrudProvider>
                                     </SettingJadwalCrudProvider>
                                 </CrudAtpProvider>

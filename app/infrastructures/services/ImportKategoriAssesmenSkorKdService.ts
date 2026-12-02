@@ -38,10 +38,10 @@ export default class ImportKategoriAssesmenSkorKdService implements ImportKatego
                         siswa_id: 'number',
                         ...formatParamLanjutan
                     }),
-                    action:'upsert',
+                    action:'upsertBaru',
                 }
                     
-                    
+             console.log('service import dengan upsertBaru', dataParam)        
             return await this.repo.update(data);
 
         }catch(er){
@@ -67,10 +67,10 @@ export default class ImportKategoriAssesmenSkorKdService implements ImportKatego
                     siswa_id: 'number',
                     ...formatParamLanjutan
                 }),
-                action:'upsert'
+                action:'upsertBaru'
             }
                 
-                
+               
         return await this.repo.update(data);
     }
 }

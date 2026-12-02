@@ -67,7 +67,7 @@ export default function ImportNilaiByKdToSheetKategori(){
         const konfirmasi = confirm('Anda yakin?');
         if(!konfirmasi) return;
         const param = ParameterServiceSkorKdImportBuilder.build(dataUi, jenjang, currentData)
-        console.log({param})
+        console.log({param, dataUi,currentData})
         toast.promise(
             api.update(param), {
                 loading:'Sedang mengimport data ke server',

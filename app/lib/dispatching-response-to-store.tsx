@@ -75,6 +75,8 @@ import { upsertRekapMidSemester } from "~/context-reduct/global-state/respon-sis
 import { upsertAkhirSemester } from "~/context-reduct/global-state/respon-siswa/calculate-akhirSemester-slice";
 import { upsertUs } from "~/context-reduct/global-state/respon-siswa/calculate-Us-slice";
 import { upsertRemedialPengayaan } from "~/context-reduct/global-state/respon-siswa/calculate-remedial-pengayaan-slice";
+import { upsertKktp } from "~/context-reduct/global-state/kktp/kktp-slice";
+import type { KktpSheetType } from "~/types/kktp/kktp-sheet";
 
 
 export default async function DispatchingResponseToStore(success:boolean, data:Record<string, any>[],detailResponse:Record<string,any>, rombelAktif?:string){
@@ -375,4 +377,10 @@ export default async function DispatchingResponseToStore(success:boolean, data:R
         
 
         //indexDb
+        if(detailResponse?.namaTab === namaTab('kkmkktp')){
+            console.log('dataRespon kktp', {data});
+            store.dispatch(
+                upsertKktp(data as unknown as KktpSheetType[])
+            )
+        }
 }

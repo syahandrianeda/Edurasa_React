@@ -18,7 +18,7 @@ export default class ProtaServiceImplements{
                 atp_idbaris: 'number',
                 alokasi_waktu: 'number',
             }),
-            action: 'upsert'
+            action: 'upsertBaru'
         };
         
         return await this.repo.update(paramUpdate);

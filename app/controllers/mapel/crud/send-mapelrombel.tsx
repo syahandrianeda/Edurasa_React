@@ -14,18 +14,19 @@ export default function ButtonSendMapel({data}:{data:jp_mapelApp[]}){
     const dispatch = useAppDispatch();
     const onSubmit =  async (e: React.MouseEvent<HTMLButtonElement>)=>{
         e.preventDefault();
-        
         const dataDto:jp_mapelSheet[]=[];
         data.forEach((d, index)=>{
             const convertDto = DTOMapelRombel.fromSheet(d);
             const perbaikiIndex = {...convertDto, index_in_rombel:index}
             dataDto.push(perbaikiIndex)
         })
+        console.log({data, dataDto})
         
         const respon = await actions.update(dataDto);
         
         if(respon.success){
             const raw = respon.data as jp_mapelSheet[];
+            console.log({raw})
             dispatch(setDataMapelRombel(raw));
             ShowToasterSuccess('Berhasil diupdate');
             actionModal.close();

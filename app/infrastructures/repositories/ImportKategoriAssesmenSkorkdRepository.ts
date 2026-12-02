@@ -10,6 +10,7 @@ export default class ImportKategoriAssesmenSkorKdRepository extends AppScriptShe
     }
     async update(param: Record<string, any>): Promise<ApiResponse<ValidatedResponseSiswa>> {
         try{
+            console.log({param});
             const respon = await this.postBody(param);
             
             if(respon.success){

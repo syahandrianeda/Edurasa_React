@@ -50,7 +50,7 @@ export default class MapelRombelRepositoryImplements extends AppScriptSheet impl
         async update(param: Record<string, any>): Promise<ApiResponse<jp_mapelSheet>> {
             try{
                 const respon = await this.postBody(param);
-                
+                console.log({respon})
                 return this.responActionRead(respon);
             }catch(er){
                 // return this.responActionError(error);

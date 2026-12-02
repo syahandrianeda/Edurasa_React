@@ -48,43 +48,8 @@ export default class ConverterDataImportToTemplateSkorUI{
                         isSameValueBothResource
                       }
                     })
-            /**
-            const siswa_id = siswa.id;
-                const nama_siswa = siswa.pd_nama;
-                const rombel = siswa.nama_rombel;
-                const lastData = data.at(-1);
-                const hasRespon = data.length === 0 ? 0: 1;
-                const foundSkorKdSheet = skorKdSheet.find(s=>s.siswa_id === siswa.id && s.data.length > 0);
-                const hasSkorKdSheet = Boolean(foundSkorKdSheet);
-                const skorResponNull = Boolean(hasRespon)? 0: null
-                let dataSkorTemplateImport = key.map(m=>({[m]:skorResponNull})).reduce((a,b)=>({...a, ...b}));
-                
-                if(lastData){
-                    const objekKdSebaran = lastData.objekKdSebaran;
-                    dataSkorTemplateImport = {...dataSkorTemplateImport, ...objekKdSebaran};
-                };
-
-                
-                const detailSkor:DetailSkorKdSource[] = key.map(skorKdKey=>{
-                    const fromSource = hasSkorKdSheet?tab
-                    const skorSheet = foundSkorKdSheet?.data?.find(s=>s.skorKdKey === skorKdKey )?.skor ??   null;
-                    const skorRespon = dataSkorTemplateImport[skorKdKey] ?? null;
-                    // const source = hasSkorKdSheet ? foundSkorKdSheet : dataSkorTemplateImport;
-                    const skorDecision = hasSkorKdSheet? skorSheet : skorRespon;
-                    const isSameValueBothResource = skorSheet === skorRespon
-                    return {
-                        skorDecision,
-                        skorRespon,
-                        skorSheet,
-                        fromSource,
-                        keySkorKd:skorKdKey,
-                        isSameValueBothResource,
-                    }
-
-                })
-                const dataSkorDecision = detailSkor.map(m=>({[m.keySkorKd]:m.skorDecision})).reduce((a,b)=>({...a,...b}))
-             *  */              
-              
+                       
+             
             return {
             siswa_id,
             nama_siswa: item["Nama Siswa"],

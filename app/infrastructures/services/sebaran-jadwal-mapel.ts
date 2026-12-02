@@ -21,12 +21,13 @@ export default class JadwalMapelServiceImplements implements JadwalMapelServiceI
                 rb:'number',
                 km:'number',
                 jm:'number',
-                sb:'number'
+                sb:'number',
+                jam_ke:'number'
                 // kelase:'string'
             }),
-            action:'upsert'
+            action:'upsertBaru'
         }
-        
+        console.log('ini service yang dipanggil bukan?')
         return await this.repo.update(paramUpdate)
     }
     async create(param: Record<string, any>): Promise<ApiResponse<jadwalMapelAccordTable>> {

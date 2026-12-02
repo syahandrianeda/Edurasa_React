@@ -250,7 +250,13 @@ export function hydratePreloadedState(): Partial<RootState> {
       data:[],
       name:'remedial_pengayaan',
       loaded:false
+    },
+    kktp: {
+      data:[],
+      name:'kkmkktp',
+      loaded:false
     }
+
 
 
 

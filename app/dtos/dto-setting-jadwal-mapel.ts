@@ -1,5 +1,6 @@
-import type { settingJadwalApp, settingJadwalSheet } from "~/types/setting_jadwal/setting_jadwal";
+import type { settingJadwalApp, settingJadwalSheet, SettingJadwalToSheet } from "~/types/setting_jadwal/setting_jadwal";
 import { resolveDate, resolveNumber, resolveString, toBoolean } from "./_resolver";
+import { formatDateTimeSheet } from "~/lib/date-helper";
 
 export default class DtoSettingJadwalMapel{
     static fromSheet(data:settingJadwalSheet):settingJadwalApp{
@@ -20,11 +21,11 @@ export default class DtoSettingJadwalMapel{
     static arrayFromSheet(data:settingJadwalSheet[]):settingJadwalApp[]{
         return data.map(this.fromSheet);
     }
-    static toSheet(data:settingJadwalApp):settingJadwalSheet{
+    static toSheet(data:settingJadwalApp):SettingJadwalToSheet{
         return {
             idbaris: data.idbaris,
             rombel: data.rombel,
-            jam_awal: new Date(`2026-01-01T${data.jam_awal}:00`),
+            jam_awal: new Date(`2026-01-01T${data.jam_awal}:00`).toString(),
             has_rest_time: data.has_rest_time?1:0,
             include_sabtu: data.include_sabtu?1:0,
             count_jp_hari: data.count_jp_hari,

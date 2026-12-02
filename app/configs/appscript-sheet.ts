@@ -90,6 +90,8 @@ export default class AppScriptSheet extends AppScriptConfig{
     protected sheetMateriTabProta : ParamRequestAppScript = {idss:'',tab:''};
     protected KurikulumTabProta : ParamRequestAppScript = {idss:'',tab:''};
 
+    protected KurikulumTabKktp : ParamRequestAppScript = {idss:'',tab:''};
+
     protected sheetSuratTabSuratKeluar:ParamRequestAppScript = {idss:'', tab:''}
     protected sheetSuratTabSuratMasuk:ParamRequestAppScript = {idss:'', tab:''}
     
@@ -133,7 +135,8 @@ export default class AppScriptSheet extends AppScriptConfig{
         this.KurikulumTabFaseC                  = {idss:this.sheetKurikulum, tab:'faseC'};
         //10
         this.KurikulumTabElemenCp               = {idss:this.sheetKurikulum, tab:'elemen_cp'};
-        this.KurikulumTabProta                  = {idss:this.sheetKurikulum, tab:'prota'};
+        this.KurikulumTabKktp                   = {idss:this.sheetKurikulum, tab:'kkmkktp'};
+        // this.KurikulumTabProta                  = {idss:this.sheetKurikulum, tab:'prota'};
 
         /**deprecated:
             this.sheetMateriTabMapel                = {idss:this.sheetMateri, tab:'mapel'}
@@ -376,6 +379,26 @@ export default class AppScriptSheet extends AppScriptConfig{
             return this.sheetMateriTabFaseTpAtp;
          **/
         return this.KurikulumTabAtp 
+    }
+
+    //atp
+    set paramKurikulumKktp(additionalParam:Record<string, any>){
+        const tab = this.isDev?'trial_kkmkktp':'kkmkktp';
+        this.KurikulumTabKktp = {idss: this.sheetKurikulum, tab, ...additionalParam};
+        /**deprecated
+            this.sheetMateriTabFaseTpAtp = {
+                idss: this.sheetMateri,
+                tab,
+                ...additionalParam
+            }
+         * 
+         */
+    }
+    get paramKurikulumKktp(){
+        /**deprecated:
+            return this.sheetMateriTabFaseTpAtp;
+         **/
+        return this.KurikulumTabKktp
     }
 
 

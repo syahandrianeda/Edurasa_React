@@ -45,8 +45,9 @@ export default class SettingJadwalService implements SettingJadwalServiceInterfa
                 count_jp_hari:'number',
                 interval_menit:'number',
             }),
-            action:'upsert'
+            action:'upsertBaru'
         }
+        
         const respon = await this.repo.update(paramUpdate);
         return respon;
     }
