@@ -79,6 +79,8 @@ import { upsertKktp } from "~/context-reduct/global-state/kktp/kktp-slice";
 import type { KktpSheetType } from "~/types/kktp/kktp-sheet";
 import { upsertSettingRaport } from "~/context-reduct/global-state/raport/setting-raport-slice";
 import type { SettingRaportSheetType } from "~/types/raport/setting-raport-type";
+import { upsertSettingPredikat } from "~/context-reduct/global-state/raport/setting-predikat-slice";
+import type { SettingPredikatSheetType } from "~/types/raport/predikat-raport-type";
 
 
 export default async function DispatchingResponseToStore(success:boolean, data:Record<string, any>[],detailResponse:Record<string,any>, rombelAktif?:string){
@@ -188,7 +190,10 @@ export default async function DispatchingResponseToStore(success:boolean, data:R
             store.dispatch(upsertDataJadwalPembiasaan(data as unknown as pembiasaanSheet[]))
             // await db.saveBulkAgain(data as unknown as pembiasaanSheet[])
         }
-            // ada trial-nya:
+        if(detailResponse?.namaTab === namaTab('setting_predikat')){
+            store.dispatch(upsertSettingPredikat(data as unknown as SettingPredikatSheetType[]))
+        }  
+        // ada trial-nya:
         if(detailResponse?.namaTab === namaTab('prota')){
             store.dispatch(upsertDataProta(data as unknown as protaSheet[]))
             // await db.saveBulkAgain(data as unknown as protaSheet[])
@@ -376,19 +381,19 @@ export default async function DispatchingResponseToStore(success:boolean, data:R
                 objekKosong:detailResponse?.objKosong
             }))
         }
+
+        if(detailResponse?.namaTab === namaTab('setting_raport')){
+            
+            store.dispatch(
+                upsertSettingRaport(data as unknown as SettingRaportSheetType[])
+            )
+        }
         
 
         //indexDb
         if(detailResponse?.namaTab === namaTab('kkmkktp')){
             store.dispatch(
                 upsertKktp(data as unknown as KktpSheetType[])
-            )
-        }
-
-        if(detailResponse?.namaTab === namaTab('setting_raport')){
-            console.log({detailResponse}, namaTab('setting_raport'))
-            store.dispatch(
-                upsertSettingRaport(data as unknown as SettingRaportSheetType[])
             )
         }
 }

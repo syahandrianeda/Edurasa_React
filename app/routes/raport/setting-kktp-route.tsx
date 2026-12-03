@@ -1,5 +1,5 @@
-import type { controlDropdownKelas } from "~/components/dropdowns/rombel-dropdown";
 import type { Route } from "./+types/setting-kktp-route";
+import type { controlDropdownKelas } from "~/components/dropdowns/rombel-dropdown";
 import SettingKktpPage from "~/pages/raport/setting-kktp-page";
 import { KktpNeeded } from "~/domain/enloaded/intial-enloaded/by-route-page/kurikulum/kktp-needed";
 
@@ -46,7 +46,7 @@ export function clientLoader({}:Route.ComponentProps){
 }
 
 
-export default function ERaportHelperRoute() {
+export default function SettingKKtpRoute() {
     
     
     return(

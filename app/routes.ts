@@ -154,6 +154,7 @@ export default [
                     route('e-raport-helper','routes/raport/e-raport-helper-route.tsx'),
                     route('setting-kktp','routes/raport/setting-kktp-route.tsx'),
                     route('refrensi-deskripsi-raport','routes/raport/refrensi-deskripsi-raport-route.tsx'),
+                    route('setting-predikat','routes/raport/setting-predikat-raport-route.tsx'),
                 ])
             ]),
             layout("layouts/sub-layouts/sub-tabungan-siswa.tsx",[

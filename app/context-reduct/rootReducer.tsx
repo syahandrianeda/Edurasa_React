@@ -55,7 +55,8 @@ import akhirSemesterReducer from "./global-state/respon-siswa/calculate-akhirSem
 import usReducer from "./global-state/respon-siswa/calculate-Us-slice";
 import remedialPengayaanReducer from "./global-state/respon-siswa/calculate-remedial-pengayaan-slice";
 import kktpReducers from './global-state/kktp/kktp-slice';
-import settingRaportReducer from './global-state/raport/setting-raport-slice'
+import settingRaportReducer from './global-state/raport/setting-raport-slice';
+import settingPredikatReducer from "./global-state/raport/setting-predikat-slice"
 
 const rootReducer = combineReducers({
     auth: authReducer,
@@ -105,7 +106,8 @@ const rootReducer = combineReducers({
     us: usReducer, 
     remdialPengayaan: remedialPengayaanReducer,
     kktp: kktpReducers,
-    settingRaport: settingRaportReducer
+    settingRaport: settingRaportReducer,
+    settingPredikat: settingPredikatReducer
 })
 
 export default rootReducer

@@ -1,5 +1,4 @@
 import type { controlDropdownKelas } from "~/components/dropdowns/rombel-dropdown";
-import { KktpNeeded } from "~/domain/enloaded/intial-enloaded/by-route-page/kurikulum/kktp-needed";
 import type { Route } from "./+types/refrensi-deskripsi-raport-route";
 import RefrensiDeskripsiRaportPage from "~/pages/raport/refrensi-deskripsi-raport-page";
 import { refrensiSettingDeskripsiNeeded } from "~/domain/enloaded/intial-enloaded/by-route-page/kurikulum/refrensi-setting-deskripsi-needed";
@@ -48,7 +47,7 @@ export function clientLoader({}:Route.ComponentProps){
 }
 
 
-export default function ERaportHelperRoute() {
+export default function RefrensiDeskripsiRaportRoute() {
     
     
     return(

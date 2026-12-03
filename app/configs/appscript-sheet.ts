@@ -113,6 +113,8 @@ export default class AppScriptSheet extends AppScriptConfig{
 
     protected sheetNilaiTabSettingRaport:ParamRequestAppScript = {idss:'', tab:'setting_raport'}
 
+    protected sheetKurikulumTabSettingPredikat:ParamRequestAppScript = {idss:'', tab:'setting_predikat'}
+
     constructor(){
         super();
         this.sheetAkunTabUser                   = {idss:this.sheetAkun, tab:'user'}
@@ -387,22 +389,24 @@ export default class AppScriptSheet extends AppScriptConfig{
     set paramKurikulumKktp(additionalParam:Record<string, any>){
         const tab = this.isDev?'trial_kkmkktp':'kkmkktp';
         this.KurikulumTabKktp = {idss: this.sheetKurikulum, tab, ...additionalParam};
-        /**deprecated
-            this.sheetMateriTabFaseTpAtp = {
-                idss: this.sheetMateri,
-                tab,
-                ...additionalParam
-            }
-         * 
-         */
+       
     }
     get paramKurikulumKktp(){
-        /**deprecated:
-            return this.sheetMateriTabFaseTpAtp;
-         **/
         return this.KurikulumTabKktp
     }
 
+    
+    //settingPredikat
+    set paramSheetKurikulumTabSettingPredikat(additionalParam:Record<string, any>){
+        const tab = this.isDev?'trial_setting_predikat':'setting_predikat';
+        this.sheetKurikulumTabSettingPredikat = {idss: this.sheetKurikulum, tab, ...additionalParam};
+       
+    }
+    get paramSheetKurikulumTabSettingPredikat(){
+        return this.sheetKurikulumTabSettingPredikat
+    }
+
+    
 
     getParamKurikulumNeeded():ParamRequestAppScript[]{
         this.paramKurikulumMapel={};

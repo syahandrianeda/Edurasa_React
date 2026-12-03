@@ -28,7 +28,9 @@ export const sheetKurikulum_kktp:DataSheetNeeeded              = {sheet, tab: na
 // terkati dengan Prota
 export const sheetKurikulum_prota:DataSheetNeeeded              = {sheet, tab: namaTab('prota')};
 
-/** ada 12 tab di sheet kurikulum, cek di spreadsheet-nya */
+export const sheetKurikulum_settingPredikat                     = {sheet, tab:namaTab('setting_predikat')}
+
+/** ada 12+ tab di sheet kurikulum, cek di spreadsheet-nya */
 export const sheetKurikulum:DataSheetNeeeded[] = [
     sheetKurikulum_mapel,
     sheetKurikulum_jpMapel,
