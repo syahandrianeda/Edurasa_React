@@ -15,7 +15,7 @@ export default class EnsureLoadedApiRepository extends AppScriptSheet implements
     async callNeeded(param: Record<string, any>): Promise<ApiResponse<Record<string, any>>> {
         try{
             const respon = await this.postBody(param);
-            console.log('repository sukses',{respon}, respon);
+            
 
             /**
              * Google kadang membalas dengan halaman HTML error
@@ -34,7 +34,7 @@ export default class EnsureLoadedApiRepository extends AppScriptSheet implements
                 throw new Error(respon.message ?? 'respon repository tidak punya collections / success = false',{cause:respon})
             }
         }catch(error){
-            console.log('repository gagal',{error})
+            
             const message = error instanceof Error
                 ? error.message
                 : typeof error === 'string'

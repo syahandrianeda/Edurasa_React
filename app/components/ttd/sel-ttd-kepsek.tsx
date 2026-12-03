@@ -1,7 +1,5 @@
-import { KABUPATEN_KOTA } from "~/domain/identitas_aplikasi/identitas-aplikasi"
 import ImgStempelCom from "./img-stempel-comp"
 import ImgTtdKepsek from "./img-ttd-kepsek"
-import { formatTanggalIndonesia } from "~/lib/date-helper"
 import { getSessionApp } from "~/infrastructures/session-storage/app-session"
 import type { UserPtk } from "~/types"
 import { cn } from "~/lib/utils"
@@ -19,7 +17,7 @@ type Props = {
 }
 export default function SelTtdKepsek({showStempel, showTtd, typeTitimangsa, typeJabatan='useSchool', titimangsa, className}:Props){
     const user = getSessionApp<UserPtk>();
-    console.log({user})
+    
     return (
         <div className={cn("flex flex-col justify-between w-full text-center relative min-h-42", className)}>
             {

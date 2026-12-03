@@ -3,7 +3,7 @@ import { defineDataInTab, defineNilaiSheetTabName } from "../nilai/nilai-rombel-
 import { KktpNeeded } from "./kktp-needed";
 
 export function refrensiSettingDeskripsiNeeded(rombel:string):DataSheetNeeeded[]{
-    const dataSheetTab = defineDataInTab(rombel, 'setting-raport')
+    const dataSheetTab = defineDataInTab(rombel, 'setting_raport')
     return [
         dataSheetTab,
         ...KktpNeeded

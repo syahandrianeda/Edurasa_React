@@ -1,8 +1,3 @@
-import { KABUPATEN_KOTA } from "~/domain/identitas_aplikasi/identitas-aplikasi"
-import ImgStempelCom from "./img-stempel-comp"
-import ImgTtdKepsek from "./img-ttd-kepsek"
-import { formatTanggalIndonesia } from "~/lib/date-helper"
-import { getSessionApp } from "~/infrastructures/session-storage/app-session"
 import type { UserPtk } from "~/types"
 import { cn } from "~/lib/utils"
 import type { KeteranganTtdTitimangsa } from "./keterangan-titimangsa-ttd.-comp"

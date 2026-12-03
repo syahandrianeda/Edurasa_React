@@ -385,7 +385,12 @@ export default async function DispatchingResponseToStore(success:boolean, data:R
         if(detailResponse?.namaTab === namaTab('setting_raport')){
             
             store.dispatch(
-                upsertSettingRaport(data as unknown as SettingRaportSheetType[])
+                upsertSettingRaport(
+                    {
+                        jenjang,
+                        data: detailResponse?.findTab? data as SettingRaportSheetType[]: [],
+                    }
+                )
             )
         }
         

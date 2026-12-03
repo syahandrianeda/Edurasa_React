@@ -1,9 +1,12 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type { SettingRaportSheetType } from "~/types/raport/setting-raport-type";
 
-
+export type DataSettingRaportSlice = {
+    data: SettingRaportSheetType[],
+    jenjang: number
+}
 export type SettingRaportSliceType = {
-    data:SettingRaportSheetType[],
+    data:DataSettingRaportSlice[],
     name:'setting_raport',
     loaded:boolean
 }
@@ -18,21 +21,27 @@ const SettingRaportSlice = createSlice({
     name:'setting_raport',
     initialState,
     reducers:{
-        upsertSettingRaport(state, action:PayloadAction<SettingRaportSheetType[]>){
-            const newData = action.payload;
-            const dataMap = new Map(
-                state.data.map(item => [item.idbaris, item])
-            );
+        upsertSettingRaport(state, action:PayloadAction<DataSettingRaportSlice>){
+            const index = state.data.findIndex(s=>s.jenjang === action.payload.jenjang);
 
-            for (const item of newData) {
-                dataMap.set(item.idbaris, {
-                    ...dataMap.get(item.idbaris),
-                    ...item,
+                if(index === -1){
+                    state.data.push(action.payload);
+                    return;
+                }
+                
+                const dataTab = state.data[index]
+                
+                action.payload.data.forEach(newItem => {
+                    const itemIndex = dataTab.data.findIndex(
+                        item => item.idbaris === newItem.idbaris
+                    );
+
+                    if (itemIndex === -1) {
+                        dataTab.data.push(newItem);
+                    } else {
+                        dataTab.data[itemIndex] = newItem;
+                    }
                 });
-            }
-            state.name = 'setting_raport'
-            state.data = Array.from(dataMap.values());
-            state.loaded=action.payload.length>0
                             
         }
     

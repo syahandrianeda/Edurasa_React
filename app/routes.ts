@@ -155,6 +155,8 @@ export default [
                     route('setting-kktp','routes/raport/setting-kktp-route.tsx'),
                     route('refrensi-deskripsi-raport','routes/raport/refrensi-deskripsi-raport-route.tsx'),
                     route('setting-predikat','routes/raport/setting-predikat-raport-route.tsx'),
+                    route('setting-titimangsa','routes/raport/setting-titimangsa-raport-route.tsx'),
+                    route('olah-nilai-raport','routes/raport/olah-nilai-raport-route.tsx'),
                 ])
             ]),
             layout("layouts/sub-layouts/sub-tabungan-siswa.tsx",[

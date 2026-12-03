@@ -105,6 +105,8 @@ export default class BuildParamLoaded{
                     const foundRekapAkhirSemester = this.state.akhirSemester.data.find(s=>s.jenjang === jenjangNumber)
                     const foundRekapUs = this.state.us.data.find(s=>s.jenjang === jenjangNumber)
                     const foundRekapRemedialPengayaan = this.state.remdialPengayaan.data.find(s=>s.jenjang === jenjangNumber)
+
+                    const foundSettingRaportJenjang = this.state.settingRaport.data.find(s=>s.jenjang === jenjangNumber);
                     
                     if(!foundData){
                         if(tab.includes('respon_tagihan_')){
@@ -147,6 +149,10 @@ export default class BuildParamLoaded{
                     if(!foundRekapRemedialPengayaan){
                         if(tab === 'remedial_pengayaan'){
                         }
+                        this.sheetToBeParam.push(sheet);
+                        continue;
+                    }
+                    if(!foundSettingRaportJenjang){
                         this.sheetToBeParam.push(sheet);
                         continue;
                     }

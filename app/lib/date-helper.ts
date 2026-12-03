@@ -140,6 +140,7 @@ export function getParseDateYYYYMMMDD(value: unknown): number {
 
     return Number.isNaN(teks) ? 0 : Number(teks);
 }
+
 export function isSameDay(day1:Date, day2:Date):boolean{
   const h1= day1.getDate();
   const b1 =day1.getMonth();
@@ -345,3 +346,30 @@ export function getDateOfWeek( year: number, month: number, week: number, dayOfW
 
   return result;
 }
+
+export function parsingDate( value: unknown, fieldName: string ): Date {
+    try{
+      if (value instanceof Date) {
+          return value;
+      }
+
+      if ( typeof value !== 'string' && typeof value !== 'number' ) {
+          throw new Error(
+              `${fieldName} bukan tanggal yang valid.`
+          );
+      }
+
+      const date = new Date(value);
+
+      if (Number.isNaN(date.getTime())) {
+          throw new Error(
+              `${fieldName} bukan tanggal yang valid.`
+          );
+      }
+
+      return date;
+
+    }catch(er){
+      throw er
+    }
+    }

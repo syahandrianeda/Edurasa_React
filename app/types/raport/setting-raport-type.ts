@@ -4,7 +4,6 @@ import type { InterfaceMapel } from "../mapel/mapel"
 export type SettingRaportSheetType ={
     idbaris: number,
     rombel: string,
-    // kompetensi_selected?: TypeStrukturRefrenceDescription,
     titimangsa_raport: string,
     refrensi_deskripsi_mapel:string,
     kepsek_name: string, 

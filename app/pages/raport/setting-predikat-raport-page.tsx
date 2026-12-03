@@ -15,6 +15,7 @@ import {toast} from 'sonner';
 import DispatchingResponseToStore from '~/lib/dispatching-response-to-store';
 import { SettingPredikatCurrentRombel } from '~/context-reduct/selectores/setting-predikat-selector.';
 import { isEqualArrayObject } from '~/lib/isEqualArrayObject';
+import BadgeSourceSetting from './comp/badge-source-setting';
 
 export default function SettingPredikatRaportPage(){
     const rombel = useAppSelector(state=>state.fokusRombel?.value) ?? '';
@@ -46,8 +47,11 @@ export default function SettingPredikatRaportPage(){
     }, [valueSimulasi,data, getPredikatBySkor])
 
     useEffect(()=>{
-        setData(predikatServer)
-    },[predikatServer])
+        if(predikatServer && predikatServer.length>0){
+            setData(predikatServerRombel)
+
+        }
+    },[predikatServerRombel, predikatServer])
 
     const onSubmit = async ()=>{
         const dto = DtoSettingPredikat.arrayFromSheet(data);
@@ -71,16 +75,14 @@ export default function SettingPredikatRaportPage(){
             <h3 className="text-center uppercase mb-0 font-extrabold text-2xl">Setting Keterangan Predikat dan Batasan Skor Predikat</h3>
             <h4 className="font-bold mb-0 uppercase text-xl text-center">{tapel} semester {semester}</h4>
             <h4 className="font-bold mb-7 uppercase text-lg text-center">Kelas {rombel ?? ''}</h4>
-            <div className='text-[8px] print:hidden my-1'>
-                <div className='flex items-center gap-2'>
-                    <Badge variant={"default"} className={cn('rounded-full w-2 aspect-square', isFromServer? 'bg-green-300':'bg-rose-300')}/>
-                    <span>{isFromServer?'Telah':'Belum'} disimpan</span>
-                </div>
-            </div>
+            <BadgeSourceSetting isFromServer={isFromServer}/>
+            
             <TableSEttingPredikat data={data} setData={setData} onSubmit={onSubmit} isSubmitting={state.isSubmitting}/>
+            
             <div className='mt-3 w-10/12 mx-auto p-2 rounded-2xl shadow-md shadow-sky-400 text-xs'>
                 <p className='text-center uppercase font-bold'>Simulasi</p>
                 <p className='text-center'>Silakan masukkan angka untuk mengetahui predikat raport apa yang terdeteksi</p>
+            
                 <div className='flex w-full m-2 p-1 gap-2 flex-col md:flex-row md:justify-center items-center'>
                     <Input
                         type='number'
