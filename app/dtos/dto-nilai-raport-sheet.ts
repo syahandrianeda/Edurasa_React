@@ -10,7 +10,7 @@ export default class DtoNilaiRaport{
 
     static fromSheetToNilaiRaportApp(data:NilaiRaportSheetType):NilaiRaportAppType{
 
-        const dataNilai = this.getDataNilai(data);
+        const dataNilai = DtoNilaiRaport.getDataNilai(data);
         
         return {
             idbaris: resolveNumber(data.idbaris),

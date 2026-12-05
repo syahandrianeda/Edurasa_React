@@ -6,7 +6,7 @@ import { useExportTarget } from "~/layouts/exports/export-target-provider";
 import { normalizeFileName } from "~/lib/normalized-filename";
 import { cn } from "~/lib/utils";
 
-export function ButtonExportExcel({ nama_file, nameRefTargget, className, labelName }: {  nama_file:string, nameRefTargget?:string, className?:string, labelName?:string}) {
+export function ButtonExportExcel({ nama_file, nameRefTargget, className, labelName, disabled }: {  nama_file:string, nameRefTargget?:string, className?:string, labelName?:string, disabled?:boolean}) {
     const printRef = React.useRef<HTMLElement | null>(null);
     const { getTarget } = useExportTarget();
     
@@ -25,6 +25,6 @@ export function ButtonExportExcel({ nama_file, nameRefTargget, className, labelN
         });
     };
     return (
-        <ButtonCommitAwesome className={cn("px-4 py-0", className)} labelButton={labelString} onClick={handleExport} ><FileUp size={15}/></ButtonCommitAwesome>
+        <ButtonCommitAwesome disabled={disabled} className={cn("px-4 py-0", className)} labelButton={labelString} onClick={handleExport} ><FileUp size={15}/></ButtonCommitAwesome>
     );
 }

@@ -4,7 +4,9 @@ import type { SettingRaportRepositoryInterface } from "~/domain/interfaces/setti
 import type { SettingRaportSheetType } from "~/types/raport/setting-raport-type";
 
 export default class SettingRaportRepository extends AppScriptSheet implements SettingRaportRepositoryInterface{
-
+    constructor(){
+            super();
+        }
     async update(param: Record<string, any>): Promise<ApiResponse<SettingRaportSheetType>> {
         try{
             const paramUpdate = {

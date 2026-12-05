@@ -3,6 +3,7 @@ import { getSessionApp } from "~/infrastructures/session-storage/app-session";
 import { AppScriptConfig } from "./appscript-config";
 import type { UserPtk } from "~/types";
 import { getNumberFromString } from "~/lib/get-number";
+import { namaTabSheetNilaiRaport } from "~/types/raport/nilai-raport-sheet-type";
 
 
 export interface ParamRequestAppScript{
@@ -111,7 +112,8 @@ export default class AppScriptSheet extends AppScriptConfig{
 
     protected sheetNilaiTabResponTagihan:ParamRequestAppScript = {idss:'',tab:'respon_tagihan'};
 
-    protected sheetNilaiTabSettingRaport:ParamRequestAppScript = {idss:'', tab:'setting_raport'}
+    protected sheetNilaiTabSettingRaport:ParamRequestAppScript = {idss:'', tab:'setting_raport'};
+    protected sheetNilaiTabNilaiRaport:ParamRequestAppScript = {idss:'', tab:namaTabSheetNilaiRaport};
 
     protected sheetKurikulumTabSettingPredikat:ParamRequestAppScript = {idss:'', tab:'setting_predikat'}
 
@@ -736,6 +738,20 @@ export default class AppScriptSheet extends AppScriptConfig{
     get paramSheetNilaiTabSettingRaport(){
         
         return this.sheetNilaiTabSettingRaport;
+    }
+    createSheetNilaiTabNilaiRaport(rombel:string, additionalParam:Record<string, any>):void{
+        const jenjang =getNumberFromString(rombel);
+        const tab = this.isDev ? 'trial_'+namaTabSheetNilaiRaport : namaTabSheetNilaiRaport;
+        const idss = this.idssNilai(jenjang);
+        this.sheetNilaiTabNilaiRaport = {
+            idss,
+            tab,
+            ...additionalParam
+        }
+    }
+    get paramSheetNilaiTabNilaiRaport(){
+        
+        return this.sheetNilaiTabNilaiRaport;
     }
     createSheetNilaiTabResponTagihan(rombel:string, additionalParam:Record<string, any>):void{
         const jenjang = getNumberFromString(rombel);

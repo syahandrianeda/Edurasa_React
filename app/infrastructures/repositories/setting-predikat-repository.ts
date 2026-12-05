@@ -4,6 +4,9 @@ import type { SettingPredikatRespositoryInterface } from "~/domain/interfaces/se
 import type { SettingPredikatSheetType } from "~/types/raport/predikat-raport-type";
 
 export default class SettingPredikatRepository extends AppScriptSheet implements SettingPredikatRespositoryInterface {
+    constructor(){
+            super();
+        }
     async update(param: Record<string, any>): Promise<ApiResponse<SettingPredikatSheetType>> {
         // return await this.postBody(param)
         try{

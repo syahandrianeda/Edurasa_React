@@ -46,7 +46,7 @@ export default class OlahNilaiRekapRaportBuilder{
         });
 
         const ranks = calculateOlahNilaiRanks(result);
-        console.log({result})
+        
         return result
             .map(data => ({
                 ...data,

@@ -19,10 +19,11 @@ type Props = {
     updateDataRekap: Updater<DataRekapRaportOlahNilaiView[]>,
     typeSource: SourceOlahRaport,
     dataMapel: jp_mapelApp[],
-    user:UserPtk|null
+    user:UserPtk|null,
+    isSubmitting:boolean
 }
 
-export default function TableOlahNilaiRekapRaport({dataRekap, dataMapel, updateDataRekap, typeSource, user}:Props){
+export default function TableOlahNilaiRekapRaport({dataRekap, dataMapel, updateDataRekap, typeSource, user, isSubmitting}:Props){
     
     const isGuruMapel = user?.jabatan === 'Guru Mapel';
     const mapelAmpu = user?.kode_mapel_ampu;
@@ -129,7 +130,7 @@ export default function TableOlahNilaiRekapRaport({dataRekap, dataMapel, updateD
                                                             nilai.mapel.kode
                                                         )}
                                                         className="w-full text-center m-0 p-1 bg-transparent outline-none focus-visible:ring-0 focus-within:ring-0 focus-visible:outline-none focus-within:outline-none"
-                                                        disabled={isAllowedEditByUser(nilai.mapel.kode)}
+                                                        disabled={isAllowedEditByUser(nilai.mapel.kode) || isSubmitting}
                                                         />
                                                     </>
                                                 )

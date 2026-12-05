@@ -4,6 +4,9 @@ import type { KktpRepositoryInterface } from "~/domain/interfaces/kktp-resposito
 import type { KktpSheetType } from "~/types/kktp/kktp-sheet";
 
 export default class KktpRepository extends AppScriptSheet implements KktpRepositoryInterface{
+    constructor( ){
+        super()
+    }
     async update(param: Record<string, any>): Promise<ApiResponse<KktpSheetType>> {
         this.paramKurikulumKktp = param;
         

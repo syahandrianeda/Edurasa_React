@@ -4,7 +4,7 @@ import { handleExcelImport } from "~/infrastructures/excels/handle-import";
 import { ShowToasterSuccess, ShowToasterError } from "~/lib/toaster";
 import { cn } from "~/lib/utils";
 
-export function ButtonImportExcelCommon({labelName, callBack, className }: { labelName:string, callBack: (data: any) => void, className?:string }) {
+export function ButtonImportExcelCommon({labelName, callBack, className , disabled}: { labelName:string, callBack: (data: any) => void, className?:string , disabled?:boolean}) {
     const labelString = labelName || 'Import'
     const handleUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
         e.preventDefault();
@@ -33,7 +33,7 @@ export function ButtonImportExcelCommon({labelName, callBack, className }: { lab
                 <FileDown size={15}/>
                 {labelString}
             </label>
-            <input type="file" id={'upload_'} className="hidden" accept=".xlsx" onChange={handleUpload} />
+            <input type="file" id={'upload_'} disabled={disabled} className="hidden" accept=".xlsx" onChange={handleUpload} />
 
         </>
     );

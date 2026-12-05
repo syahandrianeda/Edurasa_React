@@ -2,7 +2,7 @@ import type { jp_mapelApp } from "~/types/mapel/jp_mapel";
 
 export default function ListKeteranganMapelRaport({mapel}:{mapel:jp_mapelApp[]}){
     return (
-        <ol className="list-disc list-outside ps-6 text-xs">
+        <ol className="list-disc list-outside ps-6 text-[10px]">
             {
                 mapel.map((item, iMapel)=>
                     <li key={item.kode} className="list-item">

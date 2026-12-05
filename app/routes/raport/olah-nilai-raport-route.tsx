@@ -59,7 +59,6 @@ export function clientLoader({}:Route.ComponentProps){
 
 
 export default function SettingPredikatRaportRoute() {
-
     const dataSiswa = useAppSelector(DataSiswaAktifWithValidation)
     const {value} = useFilterContext<SourceOlahRaportContextSelected>();
     const instancPaketSoal = useAppSelector(InstanceDataTagihanPenilaianSector)
@@ -80,33 +79,9 @@ export default function SettingPredikatRaportRoute() {
             raportSiap
         }
     }, [instancPaketSoal, dataSiswa, mapelRaport,nilaiRaportSheetApp])
-    
-    
 
-    const initialDataRaport: DataRekapRaportOlahNilaiView [] = useMemo(()=>{
-        
-        if( !value?.extra?.sourceRekapRaport){
-            return []
-        }
-        
-        if(value?.extra?.sourceRekapRaport === 'raportAsal'){
-           return dataNilaiRaportAsal.raportAsal
-            
-        }
-        
-        if(value?.extra?.sourceRekapRaport === 'raportSiap'){
-           return dataNilaiRaportAsal.raportSiap
-            
-        }
-        
-        return []
-
-    },[value?.extra?.sourceRekapRaport, dataNilaiRaportAsal])
-    // const initialDataRaport=   OlahNilaiRekapRaportBuilder.fromSheetKd(dataSiswa, mapelRaport ?? [], dataNilaiPerKategoriTagihan ??[])
-    console.log({nilaiRaportSheetApp});
     return(
         <OlahRekapNilaiRaportPage 
-            initialDataRaport={initialDataRaport} 
             sourceRekapRaport={value?.extra?.sourceRekapRaport ?? 'raportSiap'} 
             mapelRaport={mapelRaport?.data ?? []}
             dataSiswa={dataSiswa ?? []}
