@@ -8,6 +8,9 @@ import RadioChooseFokusStrukturKurikulum from "~/controllers/rekap-tagihan-haria
 import RadioChooseFormatKategoriAssesmen from "~/controllers/rekap-tagihan-harian/toolbar/RadioChooseFormatKategirAssesmen";
 import { KoleksiMapel } from "~/domain/mapel/koleksi-mapel";
 import type { InterfaceMapel } from "~/types/mapel/mapel";
+import ElemenToolbarInfo from "./context/elemen-toolbar-info";
+import { KopCollectionTrigger } from "~/components/toolbars/kop-ttd/kop-ttd";
+
 
 export const ConfigToolbarOlahNilai:TabsConfigProps = {
     defaultValue:'tab1',
@@ -16,14 +19,22 @@ export const ConfigToolbarOlahNilai:TabsConfigProps = {
                 value:'tab1',
                 label:'Info'
             },
-            ...TabConfigKopTtd.tabList
+            {
+                value: 'tabKop',
+                label: 'KOP'
+            },
+            
         ],
     contentList:[
             {
                 value:'tab1',
-                element:'Hello toolbar'
+                element:<ElemenToolbarInfo/>
             },
-            ...TabConfigKopTtd.contentList
+            {
+                value: 'tabKop',
+                element: <KopCollectionTrigger/>
+            },
+            
         ]
 
 }

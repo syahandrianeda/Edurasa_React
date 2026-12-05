@@ -78,7 +78,7 @@ export default function SettingTitimangsaRaportPage(){
     }
 
     return (
-        <div className="p-1">
+        <div className="p-1 h-dvh">
             <h3 className="text-2xl mb-0 text-center font-extrabold uppercase">Setting Titimangsa Raport</h3>
             <h3 className="text-xl mb-0 text-center font-extrabold uppercase">{tapel} Semester {semester}</h3>
             <h3 className="text-xl mb-7 text-center font-extrabold uppercase">kelas {rombel}</h3>

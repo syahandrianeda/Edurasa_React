@@ -485,6 +485,11 @@ export default class RekapRaportBuilder{
                    let totalInstrumen = respon_koleksiAtp.length === 0 ? 0: Decimal.sum(...respon_koleksiAtp.map(n=>n.countInstrumen))
                    let nilaiRaportBasedOnInstrumen = (koleksiTotalSkor.length === 0 || koleksiTotalSkor.every(m=>m === null))? null : Decimal.sum(...koleksiTotalSkor.map(n=>n ?? 0)).div(totalInstrumen).toNumber();
                    dataNilaiRaportResponSiswa.nilaiRaport = nilaiRaportBasedOnInstrumen;
+                   
+                   dataNilaiRaportResponSiswa.koleksiSkorTiapInstrumen = koleksiTotalSkor
+                   dataNilaiRaportResponSiswa.totalInstrumenTagihan = sheet_koleksiAtp.length === 0 ? 0 : (totalInstrumen as Decimal).toNumber()
+                   dataNilaiRaportResponSiswa.jumlahTotalSkor = sheet_koleksiAtp.length === 0 ? 0 : Decimal.sum(...koleksiTotalSkor.map(n=>n ?? 0)).toNumber()
+
                    dataNilaiRaportResponSiswa.nilaiRaportAtp =calculateNilaiRaportKompetensi(this.buildSkorKdNullable(kodeMapel, respon_koleksiAtp))
                    dataNilaiRaportResponSiswa.nilaiRaportTp =calculateNilaiRaportKompetensi(this.buildSkorKdNullable(kodeMapel, respon_koleksiTp))
                    dataNilaiRaportResponSiswa.nilaiRaportCp =calculateNilaiRaportKompetensi(this.buildSkorKdNullable(kodeMapel, respon_koleksiCp))
@@ -514,6 +519,14 @@ export default class RekapRaportBuilder{
                    let totalInstrumenSheet = sheet_koleksiAtp.length === 0 ? 0 :  Decimal.sum(...sheet_koleksiAtp.map(n=>n.countInstrumen))
                    let nilaiRaportBasedOnInstrumenSheet = (koleksiTotalSkorSheet.length === 0 || koleksiTotalSkorSheet.every(m=>m === null))? null : Decimal.sum(...koleksiTotalSkorSheet.map(n=>n ?? 0)).div(totalInstrumenSheet).toNumber();
                    dataNilaiRaportSheetKd.nilaiRaport = nilaiRaportBasedOnInstrumenSheet;
+                   dataNilaiRaportSheetKd.koleksiSkorTiapInstrumen = koleksiTotalSkorSheet
+                   dataNilaiRaportSheetKd.totalInstrumenTagihan = sheet_koleksiAtp.length === 0 ? 0 : (totalInstrumenSheet as Decimal).toNumber()
+                   dataNilaiRaportSheetKd.jumlahTotalSkor = sheet_koleksiAtp.length === 0 ? 0 : Decimal.sum(...koleksiTotalSkorSheet.map(n=>n ?? 0)).toNumber()
+                   /**
+                    * koleksiSkorTiapInstrumen?:(number|null)[],
+                    totalInstrumenTagihan?:number
+                    jumlahTotalSkor?:number
+                    */
                    
 
 

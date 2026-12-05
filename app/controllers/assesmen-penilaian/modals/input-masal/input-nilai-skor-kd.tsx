@@ -1,6 +1,5 @@
 import { TdEdura, ThEdura, TRowEdura } from "~/components/tabels/tabel-components";
 import TableWithScrolling from "~/components/tabels/table-with-scrolling";
-import TdEduraSkorKd from "../TdEduraSkorKdImport";
 import { useFormEdura } from "~/components/form-custom/form-edura";
 import type { TagihanHasDataResponse } from "~/domain/penilaian/type/tagihan-assesmen-type";
 import { useModal } from "~/components/modals/modal-provider";
@@ -53,8 +52,7 @@ export default function InputNilaiSkorKdMassal(){
         if(!konfirmasi) return;
         const jenjang = getNumberFromString(rombel);
         const param = ParameterServiceSkorKdImportBuilder.build(nilaiSkorKd, jenjang, currentData)
-        console.log({nilaiSkorKd, tipeAssesmen:currentData.tipe_assesmen, keySkorKD, param});
-        console.log('ini harus sama dengan yang di service',{param});
+        
         toast.promise(
             api.update(param), {
                 loading:'Sedang mengimport data ke server',

@@ -120,7 +120,7 @@ export default function TableSEttingPredikat({data, setData, onSubmit, isSubmitt
                                         e.target.value
                                     )
                                 }
-                                className="w-full h-full bg-transparent text-center p-1"
+                                className="w-full text-center m-0 p-1 bg-transparent outline-none focus-visible:ring-0 focus-within:ring-0 focus-visible:outline-none focus-within:outline-none"
                             />
                         </TdEdura>
                         
@@ -135,7 +135,7 @@ export default function TableSEttingPredikat({data, setData, onSubmit, isSubmitt
                                         Number(e.target.value)
                                     )
                                 }
-                                className="w-full h-full bg-transparent font-bold text-center p-1"
+                                className="w-full text-center m-0 p-1 bg-transparent outline-none focus-visible:ring-0 focus-within:ring-0 focus-visible:outline-none focus-within:outline-none"
                             />
                         </TdEdura>
 
@@ -150,7 +150,7 @@ export default function TableSEttingPredikat({data, setData, onSubmit, isSubmitt
                                         Number(e.target.value)
                                     )
                                 }
-                                className="w-full h-full bg-transparent text-center p-1"
+                                className="w-full text-center m-0 p-1 bg-transparent outline-none focus-visible:ring-0 focus-within:ring-0 focus-visible:outline-none focus-within:outline-none"
                             />
                         </TdEdura>
 
@@ -172,133 +172,3 @@ export default function TableSEttingPredikat({data, setData, onSubmit, isSubmitt
         </TableWithScrolling>
     );
 }
-
-// export default function TableSEttingPredikat(){
-//     return (
-//         <TableWithScrolling>
-//             <thead>
-//                 <TRowEdura>
-//                     <ThEdura rowSpan={2} className="text-center">No.</ThEdura>
-//                     <ThEdura rowSpan={2} className="text-center">Predikat</ThEdura>
-//                     <ThEdura colSpan={2}>Batasan Nilai/Skor</ThEdura>
-//                 </TRowEdura>
-//                 <TRowEdura>
-//                     <ThEdura>Nilai Minimal (≥) </ThEdura>
-//                     <ThEdura>Nilai Maksimal ({`<`})</ThEdura>
-//                 </TRowEdura>
-//             </thead>
-//             <tbody>
-//                 <TRowEdura>
-//                     <TdEdura className="text-center">1.</TdEdura>
-//                     <TdEdura className="p-0">
-//                         <input 
-//                             type="text" 
-//                             value="Sangat Baik" 
-//                             readOnly
-//                             className="w-full h-full bg-transparent text-center p-1"
-//                             />
-//                     </TdEdura>
-//                     <TdEdura className="p-0">
-//                         <input 
-//                             type="number" 
-//                             value={90} 
-//                             readOnly
-//                             className="w-full h-full bg-transparent text-center p-1"
-//                             />
-//                     </TdEdura>
-//                     <TdEdura className="p-0">
-//                         <input 
-//                             type="number" 
-//                             value={100} 
-//                             readOnly
-//                             className="w-full h-full bg-transparent text-center p-1"
-//                             />
-//                     </TdEdura>
-//                 </TRowEdura>
-//                 <TRowEdura>
-//                     <TdEdura className="text-center">2.</TdEdura>
-//                     <TdEdura className="p-0">
-//                         <input 
-//                             type="text" 
-//                             value="Baik" 
-//                             readOnly
-//                             className="w-full h-full bg-transparent text-center p-1"
-//                             />
-//                     </TdEdura>
-//                     <TdEdura className="p-0">
-//                         <input 
-//                             type="number" 
-//                             value={80} 
-//                             readOnly
-//                             className="w-full h-full bg-transparent text-center p-1"
-//                             />
-//                     </TdEdura>
-//                     <TdEdura className="p-0">
-//                         <input 
-//                             type="number" 
-//                             value={90} 
-//                             readOnly
-//                             className="w-full h-full bg-transparent text-center p-1"
-//                             />
-//                     </TdEdura>
-//                 </TRowEdura>
-//                 <TRowEdura>
-//                     <TdEdura className="text-center">3.</TdEdura>
-//                     <TdEdura className="p-0">
-//                         <input 
-//                             type="text" 
-//                             value="Cukup" 
-//                             readOnly
-//                             className="w-full h-full bg-transparent text-center p-1"
-//                             />
-//                     </TdEdura>
-//                     <TdEdura className="p-0">
-//                         <input 
-//                             type="number" 
-//                             value={70} 
-//                             readOnly
-//                             className="w-full h-full bg-transparent text-center p-1"
-//                             />
-//                     </TdEdura>
-//                     <TdEdura className="p-0">
-
-//                         <input 
-//                             type="number" 
-//                             value={80} 
-//                             readOnly
-//                             className="w-full h-full bg-transparent text-center p-1"
-//                             />
-//                     </TdEdura>
-//                 </TRowEdura>
-//                 <TRowEdura>
-//                     <TdEdura className="text-center">4.</TdEdura>
-//                     <TdEdura className="p-0">
-//                         <input 
-//                             type="text" 
-//                             value="Perlu Bimbingan" 
-//                             readOnly
-//                             className="w-full h-full bg-transparent text-center p-1"
-//                             />
-//                     </TdEdura>
-//                     <TdEdura className="p-0">
-//                         <input 
-//                             type="number" 
-//                             value={0} 
-//                             readOnly
-//                             className="w-full h-full bg-transparent text-center p-1"
-//                             />
-//                     </TdEdura>
-//                     <TdEdura className="p-0">
-//                         <input 
-//                             type="number" 
-//                             value={70} 
-//                             readOnly
-//                             className="w-full h-full bg-transparent text-center p-1"
-//                             />
-//                     </TdEdura>
-//                 </TRowEdura>
-//             </tbody>
-//         </TableWithScrolling>
-//     )
-
-// }

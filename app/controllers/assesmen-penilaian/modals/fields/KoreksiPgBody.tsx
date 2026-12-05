@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { TRowEdura, TdEdura } from "~/components/tabels/tabel-components";
 import { abjadToIndex, hitungSkorPgTunggal, type HandleUpdateResponKoreksi } from "~/domain/bank-soal/koreksi";
 import { cn } from "~/lib/utils";
@@ -5,90 +6,102 @@ import type { DataTemplateKoreksiSiswa } from "~/types/penilaian/DataTemplateKor
 import PopoverPreviewSoalPgKoreksian from "./popover-preview-soal-pg-koreksian";
 
 export function KoreksiPgBody({ data, handleUpdate }: { data: DataTemplateKoreksiSiswa[]; handleUpdate: HandleUpdateResponKoreksi; }) {
-    
     const countPg3 = data.every(m => m?.soal?.json_alat_jawab?.OpsiPilihanJawaban[3]?.content === '');
-    
 
     return (
         <tbody>
-            {data.map(({ soal, no_prefix, respon }, index) => {
-                const valid = soal?.json_alat_jawab?.valid as number[] | undefined;
-                const responSaatIni = respon?.respon ?? '';
-                const skorSaatIni = hitungSkorPgTunggal(valid, abjadToIndex(responSaatIni));
-                handleUpdate('pg', no_prefix, {
-                                                
-                                                skor: skorSaatIni
-                                            })
-                return (
-                    <TRowEdura key={no_prefix}>
-                        <TdEdura>{no_prefix}</TdEdura>
-                        {
-
-                            soal?.json_alat_jawab ? (soal?.json_alat_jawab?.OpsiPilihanJawaban?.map((opsi) => {
-                                const abjad = String.fromCharCode(opsi.index + 65);
-                                const isSelected = abjad === responSaatIni;
-                                const radioId = "pg_" + no_prefix + "_" + abjad;
-                                if (opsi.index >= 3 && countPg3) return null;
-
-                                return (
-                                    <TdEdura key={opsi.index} className={cn('p-0 align-middle text-center',isSelected?'bg-green-400':'bg-inherit')}>
-                                        <label htmlFor={radioId} className="p-2 text-[10px] cursor-pointer">{abjad}</label>
-                                        <input
-                                            type="radio"
-                                            id={radioId}
-                                            name={"pg_" + no_prefix}
-                                            className="hidden"
-                                            value={abjad}
-                                            checked={isSelected}
-                                            onChange={()=>handleUpdate('pg', no_prefix, {
-                                                respon: abjad,
-                                                skor: hitungSkorPgTunggal(valid, opsi.index)
-                                            })}
-                                        />
-                                    </TdEdura>
-                                );
-                            } )):(
-                                <TdEdura colSpan={countPg3?3:4}/>
-                            )
-                        }
-                        <TdEdura className={`${skorSaatIni ? 'bg-sky-300' : 'bg-rose-300'} border-x-2 border-x-double text-center`}>{responSaatIni}</TdEdura>
-                        <TdEdura className="text-center">{(valid ?? []).map(m => String.fromCharCode(m + 65)).join(',')}</TdEdura>
-
-                        <TdEdura className="text-center">{skorSaatIni}</TdEdura>
-                        <TdEdura className="text-center">
-                            {/* <Popover>
-                                <PopoverTrigger asChild>
-                                    <Button
-                                        className="py-0 px-1 text-[10px] h-4 bg-sky-600 cursor-pointer"
-                                    >
-                                        Lihat Soal
-                                    </Button>
-                                </PopoverTrigger>
-
-                                <PopoverContent className="md:w-160 md:max-h-90 text-[10px] overflow-y-auto scrol-h-custom">
-                                    <div className="space-y-3">
-                                        <h4 className="font-semibold">
-                                            Soal No. {no_prefix}
-                                        </h4>
-                                        <div className="text-wrap">
-                                            <ItemSoalPreview data={{index, no_soal:no_prefix, data_soal:soal,showStimulus:true, format_display:'vertical' }}/>
-                                            <p className="border-t-2">Jawaban: {soal?.jawaban.join('')}</p>
-                                            <div className="editor-dokument" dangerouslySetInnerHTML={{__html:soal?.pembahasan_penskoran ?? ''}}/>
-                                        </div>
-                                        {
-                                            soal && <UbahKunciJawabanDiKoreksian dataSoal={soal}/>
-                                        }
-                                    </div>
-                                </PopoverContent>
-                            </Popover> */}
-                            <PopoverPreviewSoalPgKoreksian soal={soal} no_prefix={no_prefix} index={index}/>
-                        </TdEdura>
-                    </TRowEdura>
-
-                );
-            }
-
-            )}
+            {data.map((item, index) => (
+                <KoreksiPgRow
+                    key={item.no_prefix}
+                    item={item}
+                    index={index}
+                    countPg3={countPg3}
+                    handleUpdate={handleUpdate}
+                />
+            ))}
         </tbody>
+    );
+}
+
+function KoreksiPgRow({ item, index, countPg3, handleUpdate }: {
+    item: DataTemplateKoreksiSiswa;
+    index: number;
+    countPg3: boolean;
+    handleUpdate: HandleUpdateResponKoreksi;
+}) {
+    const { soal, no_prefix, respon } = item;
+    const valid = soal?.json_alat_jawab?.valid as number[] | undefined;
+    const responSaatIni = respon?.respon ?? '';
+    const skorSaatIni = hitungSkorPgTunggal(valid, abjadToIndex(responSaatIni));
+
+    useEffect(() => {
+        if (respon?.skor === skorSaatIni) return;
+        handleUpdate('pg', no_prefix, { skor: skorSaatIni });
+    }, [handleUpdate, no_prefix, respon?.skor, skorSaatIni]);
+
+    return (
+        <TRowEdura>
+            <TdEdura>{no_prefix}</TdEdura>
+            {
+                soal?.json_alat_jawab ? (soal?.json_alat_jawab?.OpsiPilihanJawaban?.map((opsi) => {
+                    const abjad = String.fromCharCode(opsi.index + 65);
+                    const isSelected = abjad === responSaatIni;
+                    const radioId = "pg_" + no_prefix + "_" + abjad;
+                    if (opsi.index >= 3 && countPg3) return null;
+
+                    return (
+                        <TdEdura key={opsi.index} className={cn('p-0 align-middle text-center',isSelected?'bg-green-400':'bg-inherit')}>
+                            <label htmlFor={radioId} className="p-2 text-[10px] cursor-pointer">{abjad}</label>
+                            <input
+                                type="radio"
+                                id={radioId}
+                                name={"pg_" + no_prefix}
+                                className="hidden"
+                                value={abjad}
+                                checked={isSelected}
+                                onChange={()=>handleUpdate('pg', no_prefix, {
+                                    respon: abjad,
+                                    skor: hitungSkorPgTunggal(valid, opsi.index)
+                                })}
+                            />
+                        </TdEdura>
+                    );
+                } )):(
+                    <TdEdura colSpan={countPg3?3:4}/>
+                )
+            }
+            <TdEdura className={`${skorSaatIni ? 'bg-sky-300' : 'bg-rose-300'} border-x-2 border-x-double text-center`}>{responSaatIni}</TdEdura>
+            <TdEdura className="text-center">{(valid ?? []).map(m => String.fromCharCode(m + 65)).join(',')}</TdEdura>
+
+            <TdEdura className="text-center">{skorSaatIni}</TdEdura>
+            <TdEdura className="text-center">
+                {/* <Popover>
+                    <PopoverTrigger asChild>
+                        <Button
+                            className="py-0 px-1 text-[10px] h-4 bg-sky-600 cursor-pointer"
+                        >
+                            Lihat Soal
+                        </Button>
+                    </PopoverTrigger>
+
+                    <PopoverContent className="md:w-160 md:max-h-90 text-[10px] overflow-y-auto scrol-h-custom">
+                        <div className="space-y-3">
+                            <h4 className="font-semibold">
+                                Soal No. {no_prefix}
+                            </h4>
+                            <div className="text-wrap">
+                                <ItemSoalPreview data={{index, no_soal:no_prefix, data_soal:soal,showStimulus:true, format_display:'vertical' }}/>
+                                <p className="border-t-2">Jawaban: {soal?.jawaban.join('')}</p>
+                                <div className="editor-dokument" dangerouslySetInnerHTML={{__html:soal?.pembahasan_penskoran ?? ''}}/>
+                            </div>
+                            {
+                                soal && <UbahKunciJawabanDiKoreksian dataSoal={soal}/>
+                            }
+                        </div>
+                    </PopoverContent>
+                </Popover> */}
+                <PopoverPreviewSoalPgKoreksian soal={soal} no_prefix={no_prefix} index={index}/>
+            </TdEdura>
+        </TRowEdura>
     );
 }

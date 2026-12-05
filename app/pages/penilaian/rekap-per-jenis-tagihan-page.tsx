@@ -95,8 +95,8 @@ export default function RekapPerJenisTagihanPage( {raportAsal, memberMapel, mape
             const obListRaportSiswaUi= Object.create(null);
             obListRaportSiswaUi.siswa = siswa;
             obListRaportSiswaUi.data = dataSumber
-            obListRaportSiswaUi.keyKompetensi = keyKompetensi,
-            obListRaportSiswaUi
+            obListRaportSiswaUi.keyKompetensi = keyKompetensi;
+            // obListRaportSiswaUi
             // obListRaportSiswaUi
             
 

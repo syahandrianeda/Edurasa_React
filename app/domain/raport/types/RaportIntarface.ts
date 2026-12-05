@@ -72,6 +72,11 @@ export interface NilaiRaportInterface{
     collectionTp:StrukturTpType[],
     collectionCp:StrukturCpType[],
 
+    koleksiSkorTiapInstrumen?:(number|null)[],
+    totalInstrumenTagihan?:number
+    jumlahTotalSkor?:number
+
+
     // sourceKoleksiStrukturAtp?:KoleksiStrukturWithSourceSkor[]
     // sourceKoleksiStrukturTp?:KoleksiStrukturWithSourceSkor[]
     // sourceKoleksiStrukturCp?:KoleksiStrukturWithSourceSkor[]
