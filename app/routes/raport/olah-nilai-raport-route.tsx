@@ -13,6 +13,10 @@ import type { DataRekapRaportOlahNilaiView } from "~/domain/raport/types/rekap-r
 import OlahNilaiRekapRaportBuilder from "~/domain/raport/infrastructures/builder/OlahNilaiRekapRaportBuilder";
 import { useMemo } from "react";
 import { MapelRaportCurrentRombel } from "~/context-reduct/selectores/mapel-rombel-selector";
+import { refrensiSettingDeskripsiNeeded } from "~/domain/enloaded/intial-enloaded/by-route-page/kurikulum/refrensi-setting-deskripsi-needed";
+import { refrensiOlahNilaiRaportNeeded } from "~/domain/enloaded/intial-enloaded/by-route-page/kurikulum/olah-nilai-raport";
+import { NilaiRaportCurrentRombelSelector } from "~/context-reduct/selectores/nilai-raport-selector";
+
 
 export function meta({matches}: Route.MetaArgs) {
     const rootMeta = matches.find(m => m?.id === 'root')?.meta;
@@ -48,50 +52,67 @@ export function clientLoader({}:Route.ComponentProps){
         showExport:false,
         pesanLoading:'Mempersiapkan Data Pengolahan Nilai',
         addPesanRombel:{isAdd:true, type:'rombel', includeFaseName:false},
-        sheetNeeded: defineCreateItemSoalNeeded,
+        sheetNeeded: refrensiOlahNilaiRaportNeeded,
         mustLoadSheetNeedSiswaIfExist:true
     };
 }
 
 
 export default function SettingPredikatRaportRoute() {
+
     const dataSiswa = useAppSelector(DataSiswaAktifWithValidation)
     const {value} = useFilterContext<SourceOlahRaportContextSelected>();
     const instancPaketSoal = useAppSelector(InstanceDataTagihanPenilaianSector)
-    const mapelRaport = useAppSelector(MapelRaportCurrentRombel)
+    const mapelRaport = useAppSelector(MapelRaportCurrentRombel);
+    const nilaiRaportSheetApp = useAppSelector(NilaiRaportCurrentRombelSelector);
     
     const dataNilaiRaportAsal = useMemo(()=>{
-        if(!instancPaketSoal) return [];
+        if(!instancPaketSoal) return {raportAsal:[], raportSiap:[]};
 
         const dataNilaiPerKategoriTagihan = instancPaketSoal?.raporAsal ;//?.find(s=>s.type === 'harian');
         const mapelRaport = instancPaketSoal?.MapelRaport ;
             
-        return OlahNilaiRekapRaportBuilder.fromSheetKd(dataSiswa, mapelRaport, dataNilaiPerKategoriTagihan)
-        
-    }, [instancPaketSoal, dataSiswa])
+        const raportAsal =  OlahNilaiRekapRaportBuilder.fromSheetKd(dataSiswa, mapelRaport, dataNilaiPerKategoriTagihan);
+        const raportSiap:DataRekapRaportOlahNilaiView[] = OlahNilaiRekapRaportBuilder.fromSheetNilaiRaport(dataSiswa, mapelRaport, nilaiRaportSheetApp)
+
+        return { 
+            raportAsal,
+            raportSiap
+        }
+    }, [instancPaketSoal, dataSiswa, mapelRaport,nilaiRaportSheetApp])
     
+    
+
     const initialDataRaport: DataRekapRaportOlahNilaiView [] = useMemo(()=>{
+        
         if( !value?.extra?.sourceRekapRaport){
             return []
         }
+        
         if(value?.extra?.sourceRekapRaport === 'raportAsal'){
-           return dataNilaiRaportAsal
+           return dataNilaiRaportAsal.raportAsal
             
         }
-        // if(value?.extra?.sourceRekapRaport && dataSiswa && mapelRaport && dataNilaiPerKategoriTagihan){
-        // }
+        
+        if(value?.extra?.sourceRekapRaport === 'raportSiap'){
+           return dataNilaiRaportAsal.raportSiap
+            
+        }
+        
         return []
 
     },[value?.extra?.sourceRekapRaport, dataNilaiRaportAsal])
     // const initialDataRaport=   OlahNilaiRekapRaportBuilder.fromSheetKd(dataSiswa, mapelRaport ?? [], dataNilaiPerKategoriTagihan ??[])
+    console.log({nilaiRaportSheetApp});
     return(
         <OlahRekapNilaiRaportPage 
             initialDataRaport={initialDataRaport} 
             sourceRekapRaport={value?.extra?.sourceRekapRaport ?? 'raportSiap'} 
             mapelRaport={mapelRaport?.data ?? []}
             dataSiswa={dataSiswa ?? []}
-            raportAsal={dataNilaiRaportAsal}
+            raportAsal={dataNilaiRaportAsal.raportAsal}
+            raportSheet={dataNilaiRaportAsal.raportSiap}
         />
-        // <div>Helloworld</div>
+        
     )
 }

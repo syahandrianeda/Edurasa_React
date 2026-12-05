@@ -1,12 +1,12 @@
-import { setBankSoal, upsertBankSoal } from "~/context-reduct/global-state/bank-soal/bank-soal-slice";
-import { setAtp, upsertAtp } from "~/context-reduct/global-state/kurikulum/atp-slice";
-import { setCp, upsertCp } from "~/context-reduct/global-state/kurikulum/cp-slice";
-import { setFaseA, upsertFaseA } from "~/context-reduct/global-state/kurikulum/tp-fase-a";
-import { setFaseB, upsertFaseB } from "~/context-reduct/global-state/kurikulum/tp-fase-b";
-import { setFaseC, upsertFaseC } from "~/context-reduct/global-state/kurikulum/tp-fase-c";
-import { setJpMapel, upsertJpMapel } from "~/context-reduct/global-state/mapel/mapel-rombel-slice";
-import { setDataMapel, upsertDataMapel } from "~/context-reduct/global-state/mapel/mapel-slice";
-import { setAllSiswa, upsertAllSiswa, type DataSiswa } from "~/context-reduct/global-state/siswa-slice";
+import { upsertBankSoal } from "~/context-reduct/global-state/bank-soal/bank-soal-slice";
+import { upsertAtp } from "~/context-reduct/global-state/kurikulum/atp-slice";
+import { upsertCp } from "~/context-reduct/global-state/kurikulum/cp-slice";
+import { upsertFaseA } from "~/context-reduct/global-state/kurikulum/tp-fase-a";
+import { upsertFaseB } from "~/context-reduct/global-state/kurikulum/tp-fase-b";
+import { upsertFaseC } from "~/context-reduct/global-state/kurikulum/tp-fase-c";
+import { upsertJpMapel } from "~/context-reduct/global-state/mapel/mapel-rombel-slice";
+import { upsertDataMapel } from "~/context-reduct/global-state/mapel/mapel-slice";
+import { upsertAllSiswa, type DataSiswa } from "~/context-reduct/global-state/siswa-slice";
 import { store } from "~/context-reduct/redux-provider";
 import type { BankSoalSheetType } from "~/types/bank-soal/bank-soal-type";
 import type { AtpKurikulumType } from "~/types/kurikulum/atp-kurikulum";
@@ -16,56 +16,55 @@ import type { jp_mapelSheet } from "~/types/mapel/jp_mapel";
 import type { InterfaceMapelSheet } from "~/types/mapel/mapel";
 import type { SiswaType } from "~/types/siswa";
 import { namaTab } from "./nama-tab-environment";
-import { setDataJadwalPelajaran, setJadwalMapel, upsertDataJadwalPelajaran } from "~/context-reduct/global-state/mapel/jadwal-pelajaran";
+import { upsertDataJadwalPelajaran } from "~/context-reduct/global-state/mapel/jadwal-pelajaran";
 import type { jadwalMapelAccordTable } from "~/types/setting_jadwal/jadwal_mapel";
-import { setSettingJadwalMapel, upsertSettingJadwalMapel } from "~/context-reduct/global-state/mapel/setting-jadwal-mapel-slice";
+import { upsertSettingJadwalMapel } from "~/context-reduct/global-state/mapel/setting-jadwal-mapel-slice";
 import type { settingJadwalSheet } from "~/types/setting_jadwal/setting_jadwal";
-import { setDataJadwalPembiasaan, upsertDataJadwalPembiasaan } from "~/context-reduct/global-state/pembiasaan-kegiatan-sekolah/jadwal-pembiasaan";
+import { upsertDataJadwalPembiasaan } from "~/context-reduct/global-state/pembiasaan-kegiatan-sekolah/jadwal-pembiasaan";
 import type { pembiasaanSheet } from "~/types/pembiasaan/pembiasaan";
-import { setDataProta, upsertDataProta } from "~/context-reduct/global-state/prota/prota-slice";
+import { upsertDataProta } from "~/context-reduct/global-state/prota/prota-slice";
 import type { protaSheet } from "~/types/kurikulum/prota-orm";
-import {  setKaldikArray, upsertKaldik, upsertKaldikArray } from "~/context-reduct/global-state/kaldik-slice";
-import type { KaldikSheetType, KaldikType } from "~/types/kaldik";
+import {  upsertKaldikArray } from "~/context-reduct/global-state/kaldik-slice";
+import type { KaldikType } from "~/types/kaldik";
 import { IndDbSiswaRepository } from "~/infrastructures/indexDb/db-datasiswa-repository";
-import { setTaksonomiBloom, upsertTaksonomiBloom } from "~/context-reduct/global-state/taksonomi/taksonomi-slice";
+import { upsertTaksonomiBloom } from "~/context-reduct/global-state/taksonomi/taksonomi-slice";
 import type { TaksonomiSheetType } from "~/types/taksonomi/taksonomi-sheet";
 import { getSessionRombel } from "~/infrastructures/session-storage/rombel-session";
-import { setAbsensiRombel, upsertAbsensiRombel } from "~/context-reduct/global-state/absensi-slice";
+import { upsertAbsensiRombel } from "~/context-reduct/global-state/absensi-slice";
 import type { AbsensiSiswaSheetType } from "~/types/absensi-siswa";
-import { setSiswaDapodik, upsertSiswaDapodik } from "~/context-reduct/global-state/sheet-dapodik-slice";
+import { upsertSiswaDapodik } from "~/context-reduct/global-state/sheet-dapodik-slice";
 import type { SiswaDapodikAppToSheet } from "~/types/siswa-dapodik";
 import { saveIsianSiswa } from "~/infrastructures/session-storage/isian-siswa";
 import { getSessionApp } from "~/infrastructures/session-storage/app-session";
 import type { UserPtk } from "~/types";
-import { setTabunganRombel, upsertTabunganRombel } from "~/context-reduct/global-state/tabungan/tabungan-slice";
+import { setTabunganRombel } from "~/context-reduct/global-state/tabungan/tabungan-slice";
 import type { TabunganSheetType } from "~/types/tabungan/tabungan-sheet-type";
-import {  setKeuanganUser, upsertKeuanganUser } from "~/context-reduct/global-state/tabungan/keuangan-slice";
+import {  upsertKeuanganUser } from "~/context-reduct/global-state/tabungan/keuangan-slice";
 import type { KeuanganSheetType } from "~/types/tabungan/keuangan-sheet-type";
-import { setKategoriAkses_keuangan, upsertKategoriAkses_keuangan } from "~/context-reduct/global-state/tabungan/kategori-keuangan-slice";
-import type { KategoriKeuanganAppType, KategoriKeuanganSheetType } from "~/types/tabungan/kategori-keuangan-type";
+import { upsertKategoriAkses_keuangan } from "~/context-reduct/global-state/tabungan/kategori-keuangan-slice";
+import type { KategoriKeuanganSheetType } from "~/types/tabungan/kategori-keuangan-type";
 import { setFokusAksesRombelKeuangan } from "~/context-reduct/global-state/tabungan/ui-akses-keuangan-slice";
 import DtoKategoriKeuangan from "~/dtos/dto-kategori-keuangan";
 import type { SuratKeluarSheetType } from "~/types/surat/surat-keluar-sheet-type";
-import { setSuratKeluar, upsertSuratKeluar } from "~/context-reduct/global-state/surat/surat-keluar-slice";
+import { upsertSuratKeluar } from "~/context-reduct/global-state/surat/surat-keluar-slice";
 import type { RiwayatAkunSheetType } from "~/types/tendik/riwayat-akun-sheet-type";
-import { setRiwayatIdAkun, upsertRiwayatIdAkun } from "~/context-reduct/global-state/tendik/riwayat-id-akun-slice";
+import { upsertRiwayatIdAkun } from "~/context-reduct/global-state/tendik/riwayat-id-akun-slice";
 import type { SppdSheetType } from "~/types/surat/sppd-sheet-type";
-import { setSppd, upsertSppd } from "~/context-reduct/global-state/surat/sppd-slice";
-import { setPangkatGolongan, upsertPangkatGolongan } from "~/context-reduct/global-state/tendik/pangkat-golongan-slice";
+import { upsertSppd } from "~/context-reduct/global-state/surat/sppd-slice";
+import { upsertPangkatGolongan } from "~/context-reduct/global-state/tendik/pangkat-golongan-slice";
 import type { PangkatGolonganSheetType } from "~/types/tendik/pangkat-golongan-sheet-type";
-import { setSuratMasuk, upsertSuratMasuk } from "~/context-reduct/global-state/surat/surat-masuk-slice";
+import { upsertSuratMasuk } from "~/context-reduct/global-state/surat/surat-masuk-slice";
 import type { SuratMasukSheetType } from "~/types/surat/surat-masuk-sheet-type";
-import { setRiwayatRombel, upsertRiwayatRombel } from "~/context-reduct/global-state/buku-induk/riwayat-rombel-slice";
+import { upsertRiwayatRombel } from "~/context-reduct/global-state/buku-induk/riwayat-rombel-slice";
 import type { RiwayatRombelSheetType } from "~/types/buku-induk/riwayat-rombel";
-import { setSerahTerimaDokumen, upsertSerahTerimaDokumen } from "~/context-reduct/global-state/galleries/serah-terima-dokumen-slice";
+import { upsertSerahTerimaDokumen } from "~/context-reduct/global-state/galleries/serah-terima-dokumen-slice";
 import type { SerahTerimaDokumenSheetType } from "~/types/galleries/serah-terima-dokumen-sheet-type";
-import { setTransaksiSerahTerimaDokumen, upsertTransaksiSerahTerimaDokumen } from "~/context-reduct/global-state/galleries/transaksi-serah-terima-dokumen-slice";
+import { upsertTransaksiSerahTerimaDokumen } from "~/context-reduct/global-state/galleries/transaksi-serah-terima-dokumen-slice";
 import type { TransaksiSerahTerimaDokumenSheetType } from "~/types/galleries/transaksi-serah-terima-dokumen";
-import { setPaketSoal, upsertPaketSoal } from "~/context-reduct/global-state/bank-soal/paket-soal-slice";
+import { upsertPaketSoal } from "~/context-reduct/global-state/bank-soal/paket-soal-slice";
 import type { PaketSoalSheetType } from "~/types/paket-soal/paket-soal-sheet-type";
-import { setPublikasiPaket, upsertPublikasiPaket } from "~/context-reduct/global-state/bank-soal/publikasi-paket-slice";
+import { upsertPublikasiPaket } from "~/context-reduct/global-state/bank-soal/publikasi-paket-slice";
 import type { PublikasiPaketSheetType } from "~/types/publikasi-paket-soal/publikasi-paket-sheet-type";
-import { IndexDbTabNameRepository } from "~/infrastructures/iDb-vite/indexDb-tabname-repository";
 import { getNumberFromString } from "./get-number";
 import { upsertResponTagihan } from "~/context-reduct/global-state/respon-siswa/response-tagihan-slice";
 import type { NilaiSiswaSheetType } from "~/types/penilaian/nilai-siswa-sheet-type";
@@ -81,6 +80,8 @@ import { upsertSettingRaport } from "~/context-reduct/global-state/raport/settin
 import type { SettingRaportSheetType } from "~/types/raport/setting-raport-type";
 import { upsertSettingPredikat } from "~/context-reduct/global-state/raport/setting-predikat-slice";
 import type { SettingPredikatSheetType } from "~/types/raport/predikat-raport-type";
+import { namaTabSheetNilaiRaport, type NilaiRaportSheetType } from "~/types/raport/nilai-raport-sheet-type";
+import { upsertNilaiRaport } from "~/context-reduct/global-state/raport/nilai-raport-slice";
 
 
 export default async function DispatchingResponseToStore(success:boolean, data:Record<string, any>[],detailResponse:Record<string,any>, rombelAktif?:string){
@@ -389,6 +390,17 @@ export default async function DispatchingResponseToStore(success:boolean, data:R
                     {
                         jenjang,
                         data: detailResponse?.findTab? data as SettingRaportSheetType[]: [],
+                    }
+                )
+            )
+        }
+        if(detailResponse?.namaTab === namaTab(namaTabSheetNilaiRaport)){
+            
+            store.dispatch(
+                upsertNilaiRaport(
+                    {
+                        jenjang,
+                        data: detailResponse?.findTab? data as NilaiRaportSheetType[]: [],
                     }
                 )
             )

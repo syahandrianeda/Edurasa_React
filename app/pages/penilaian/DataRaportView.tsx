@@ -3,7 +3,8 @@ import type { SkorKdNullableType } from "~/domain/penilaian/type/SkorKdType";
 import type { TagihanHasDataResponse } from "~/domain/penilaian/type/tagihan-assesmen-type";
 import type { KoleksiStrukturInstrumenSkorUI } from "~/domain/raport/infrastructures/builder/KoleksiStrukturWithSourceSkor";
 import type { RaportRombelAsal } from "~/domain/raport/RekapRaportAsal";
-import type { NilaiRaportInterface, TypeStrukturRefrenceDescription } from "~/domain/raport/types/RaportIntarface";
+import type { TypeStrukturRefrenceDescription } from "~/domain/raport/types/TypeStrukturRefrenceDescription";
+import type { NilaiRaportInterface } from "~/domain/raport/types/NilaiRaportInterface";
 import type { InterfaceMapel } from "~/types/mapel/mapel";
 import type { SiswaType } from "~/types/siswa";
 

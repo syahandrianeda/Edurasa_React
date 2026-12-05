@@ -265,6 +265,11 @@ export function hydratePreloadedState(): Partial<RootState> {
       data: [],
       name: "setting_predikat",
       loaded: false
+    },
+    nilaiRaport:{
+      data:[],
+      name:'nilai_raport',
+      loaded:false
     }
 
 

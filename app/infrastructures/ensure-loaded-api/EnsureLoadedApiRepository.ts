@@ -15,7 +15,7 @@ export default class EnsureLoadedApiRepository extends AppScriptSheet implements
     async callNeeded(param: Record<string, any>): Promise<ApiResponse<Record<string, any>>> {
         try{
             const respon = await this.postBody(param);
-            
+            console.log('respon loaded', {respon})
 
             /**
              * Google kadang membalas dengan halaman HTML error

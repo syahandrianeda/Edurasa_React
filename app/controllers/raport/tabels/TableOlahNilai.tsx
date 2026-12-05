@@ -9,28 +9,30 @@ import {
 import { cn } from "~/lib/utils"
 import type { jp_mapelApp } from "~/types/mapel/jp_mapel"
 import type { SourceOlahRaport } from "../toolbar/context/olah-nilai-context"
-import { useMemo, type ChangeEvent } from "react"
+import { useCallback, useMemo, type ChangeEvent } from "react"
 import type { ResultRekapFooterOlahNilai } from "~/domain/raport/infrastructures/builder/SummaryOlahNilaiRekapRaportBuilder"
 import SummaryOlahNilaiRekapRaport from "~/domain/raport/infrastructures/builder/SummaryOlahNilaiRekapRaportBuilder"
+import type { UserPtk } from "~/types"
 
 type Props = {
     dataRekap: DataRekapRaportOlahNilaiView[], 
     updateDataRekap: Updater<DataRekapRaportOlahNilaiView[]>,
     typeSource: SourceOlahRaport,
-    dataMapel: jp_mapelApp[]
+    dataMapel: jp_mapelApp[],
+    user:UserPtk|null
 }
 
-export default function TableOlahNilaiRekapRaport({dataRekap, dataMapel, updateDataRekap, typeSource}:Props){
+export default function TableOlahNilaiRekapRaport({dataRekap, dataMapel, updateDataRekap, typeSource, user}:Props){
     
-    const handleChangeNilai = (
-        e: ChangeEvent<HTMLInputElement>,
-        siswaId: DataRekapRaportOlahNilaiView["dataSiswa"]["data"]["id"],
-        kodeMapel: jp_mapelApp["kode"]
-    ) => {
+    const isGuruMapel = user?.jabatan === 'Guru Mapel';
+    const mapelAmpu = user?.kode_mapel_ampu;
+
+    const handleChangeNilai = ( e: ChangeEvent<HTMLInputElement>, siswaId: DataRekapRaportOlahNilaiView["dataSiswa"]["data"]["id"], kodeMapel: jp_mapelApp["kode"] ) => {
         if (typeSource !== "raportSiap") return;
 
         const inputValue = e.currentTarget.value;
         const nilai = inputValue === "" ? null : e.currentTarget.valueAsNumber;
+        
 
         if (nilai !== null && !Number.isFinite(nilai)) return;
 
@@ -52,11 +54,23 @@ export default function TableOlahNilaiRekapRaport({dataRekap, dataMapel, updateD
             }
         });
     }
+
+    const isAllowedEditByUser = useCallback((kode:string)=>{
+        if(isGuruMapel){
+            if(kode === mapelAmpu){
+                return false;
+            }
+            return true
+        }
+        return false;
+    },[])
     const dataFooter:ResultRekapFooterOlahNilai[] = useMemo(()=>{
         
         return SummaryOlahNilaiRekapRaport.buildFooterRekap(dataMapel, dataRekap);
 
-    }, [dataRekap, dataMapel])
+    }, [dataRekap, dataMapel]);
+
+
 
     return (
         <TableWithScrolling className="text-[10px]">
@@ -115,6 +129,7 @@ export default function TableOlahNilaiRekapRaport({dataRekap, dataMapel, updateD
                                                             nilai.mapel.kode
                                                         )}
                                                         className="w-full text-center m-0 p-1 bg-transparent outline-none focus-visible:ring-0 focus-within:ring-0 focus-visible:outline-none focus-within:outline-none"
+                                                        disabled={isAllowedEditByUser(nilai.mapel.kode)}
                                                         />
                                                     </>
                                                 )

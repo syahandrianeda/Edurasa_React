@@ -1,0 +1,187 @@
+import type { NilaiKeyMapel, NilaiRaportAppType, NilaiRaportSheetType } from "~/types/raport/nilai-raport-sheet-type";
+import { resolveDate, resolveNumber, resolveString } from "./_resolver";
+import { KoleksiMapel } from "~/domain/mapel/koleksi-mapel";
+import { formatDateSheet } from "~/lib/date-helper";
+import type { SiswaWithValidation } from "~/context-reduct/selectores/data-siswa-aktif";
+import type { DataRekapRaportOlahNilaiView } from "~/domain/raport/types/rekap-raport-olah-nilai-view";
+import { currentTapel, currentTapelProperties } from "~/lib/current-tapel";
+
+export default class DtoNilaiRaport{
+
+    static fromSheetToNilaiRaportApp(data:NilaiRaportSheetType):NilaiRaportAppType{
+
+        const dataNilai = this.getDataNilai(data);
+        
+        return {
+            idbaris: resolveNumber(data.idbaris),
+            idsiswa: resolveNumber(data.idsiswa),
+            namasiswa: resolveString(data.namasiswa),
+            rombel: resolveString(data.rombel),
+            nis: resolveString(data.nis),
+            nisn: resolveString(data.nisn),
+            semester: resolveNumber(data.semester),
+            tapelshort: resolveNumber(data.tapelshort),
+            tempatlahir: resolveString(data.tempatlahir),
+            tanggallahir:resolveDate(data.tanggallahir),
+            dataNilai,
+        }
+    }
+    
+    static arrayFromSheetToNilaiRaportApp(data:NilaiRaportSheetType[]):NilaiRaportAppType[]{
+        return data.map(this.fromSheetToNilaiRaportApp);
+    }
+
+    static getDataNilai(data:NilaiRaportSheetType):NilaiKeyMapel|undefined{
+        const keyKode = KoleksiMapel.map(m=>m.kode);
+        const result:NilaiKeyMapel = Object.create(null)
+        
+        for(const [kode, nilai] of Object.entries(data)){
+            if(keyKode.includes(kode)){
+                result[kode] = typeof nilai === "number"
+                    ? nilai
+                    : typeof nilai === "string" && nilai.trim() !== ""
+                        ? Number.isFinite(Number(nilai)) ? Number(nilai) : null
+                        : null
+            }
+        }
+        
+        if(Object.keys(result).length > 0){
+            return result;
+        }
+
+        return;
+    }
+
+    static fromNilaiRaportAppToNilaiRaportSheet(data:NilaiRaportAppType):NilaiRaportSheetType{
+        const spreadNilai = data.dataNilai
+            ? Object.fromEntries(Object.entries(data.dataNilai))
+            : undefined
+        // const spreadNilai = this.getDataNilai(data)
+        return {
+            idbaris: data.idbaris,
+            idsiswa: data.idsiswa,
+            namasiswa: data.namasiswa,
+            rombel: data.rombel,
+            nis: data.nis,
+            nisn: data.nisn,
+            tempatlahir: data.tempatlahir,
+            tanggallahir: formatDateSheet(data.tanggallahir),
+            semester: data.semester, 
+            tapelshort: data.tapelshort,
+            ...spreadNilai
+
+        }
+    }
+    static arrayFromNilaiRaportAppToNilaiRaportSheet(data:NilaiRaportAppType[]):NilaiRaportSheetType[]{
+        return data.map(this.fromNilaiRaportAppToNilaiRaportSheet);
+    }
+
+    static fromDataRekapRaportOlahNilaiViewToNilaiRaportAppType(raportSiap:DataRekapRaportOlahNilaiView[], raportSheet:DataRekapRaportOlahNilaiView[], dataSiswa:SiswaWithValidation[]):NilaiRaportAppType[]{
+        const semesterNumber = currentTapelProperties({variant:'getSemester'});
+        const tapelshort = currentTapel({variant:'short'});
+
+        return raportSiap.map(m=>{
+            
+            let idbaris:number = m.idbaris;
+            let idsiswa = m.dataSiswa.data.id;
+            let namasiswa = m.dataSiswa.data.pd_nama;
+            let nis = m.dataSiswa.data.nis;
+            let nisn = m.dataSiswa.data.nisn;
+            let rombel = m.dataSiswa.data.nama_rombel;
+            let tempatlahir = m.dataSiswa.data.pd_tl;
+            let tanggallahir = m.dataSiswa.data.pd_tanggallahir;
+            const refrenceUpdateSiswa = dataSiswa.find(s=>s.data.id === idsiswa);
+            const refrenceUpdateSheet = raportSheet.find(s=>s.dataSiswa.data.id === idsiswa);
+            if(refrenceUpdateSheet){
+                idbaris = refrenceUpdateSheet.idbaris;
+            }
+            
+            if(refrenceUpdateSiswa){
+                namasiswa       = refrenceUpdateSiswa.data.pd_nama;
+                nis             = refrenceUpdateSiswa.data.nis;
+                nisn            = refrenceUpdateSiswa.data.nisn;
+                rombel          = refrenceUpdateSiswa.data.nama_rombel;
+                tempatlahir     = refrenceUpdateSiswa.data.pd_tl;
+                tanggallahir    = refrenceUpdateSiswa.data.pd_tanggallahir;
+            }
+            
+            /**
+             * sebarkan datanilai
+             */
+            const sebaranMapeldataNilai: NilaiKeyMapel = Object.create(null);
+            m.dataNilai.filter(s=>s.asMember).forEach(m=>{
+                sebaranMapeldataNilai[m.mapel.kode] = (typeof m.nilai === 'number') ? Math.round(m.nilai) : m.nilai
+            })
+            const dataNilai:NilaiKeyMapel|undefined = Object.keys(sebaranMapeldataNilai).length === 0 ? undefined : sebaranMapeldataNilai;
+            return {
+                idbaris,
+                semester: semesterNumber as number,
+                tapelshort: Number(tapelshort),
+                idsiswa,
+                namasiswa,
+                rombel,
+                nis,
+                nisn,
+                tempatlahir,
+                tanggallahir,
+                dataNilai
+
+            }
+        });
+    }
+    static fromDataRekapRaportOlahNilaiViewToNilaiRaportSheetType(raportSiap:DataRekapRaportOlahNilaiView[], raportSheet:DataRekapRaportOlahNilaiView[], dataSiswa:SiswaWithValidation[]):NilaiRaportSheetType[]{
+        const semesterNumber = currentTapelProperties({variant:'getSemester'});
+        const tapelshort = currentTapel({variant:'short'});
+
+        const data =  raportSiap.map(m=>{
+            
+            let idbaris:number = m.idbaris;
+            let idsiswa = m.dataSiswa.data.id;
+            let namasiswa = m.dataSiswa.data.pd_nama;
+            let nis = m.dataSiswa.data.nis;
+            let nisn = m.dataSiswa.data.nisn;
+            let rombel = m.dataSiswa.data.nama_rombel;
+            let tempatlahir = m.dataSiswa.data.pd_tl;
+            let tanggallahir = m.dataSiswa.data.pd_tanggallahir;
+            const refrenceUpdateSiswa = dataSiswa.find(s=>s.data.id === idsiswa);
+            const refrenceUpdateSheet = raportSheet.find(s=>s.dataSiswa.data.id === idsiswa);
+            if(refrenceUpdateSheet){
+                idbaris = refrenceUpdateSheet.idbaris;
+            }
+            
+            if(refrenceUpdateSiswa){
+                namasiswa       = refrenceUpdateSiswa.data.pd_nama;
+                nis             = refrenceUpdateSiswa.data.nis;
+                nisn            = refrenceUpdateSiswa.data.nisn;
+                rombel          = refrenceUpdateSiswa.data.nama_rombel;
+                tempatlahir     = refrenceUpdateSiswa.data.pd_tl;
+                tanggallahir    = refrenceUpdateSiswa.data.pd_tanggallahir;
+            }
+            
+            /**
+             * sebarkan datanilai
+             */
+            const sebaranMapeldataNilai: NilaiKeyMapel = Object.create(null);
+            m.dataNilai.filter(s=>s.asMember).forEach(m=>{
+                sebaranMapeldataNilai[m.mapel.kode] = (typeof m.nilai === 'number') ? Math.round(m.nilai) : m.nilai
+            })
+            const dataNilai:NilaiKeyMapel|undefined = Object.keys(sebaranMapeldataNilai).length === 0 ? undefined : sebaranMapeldataNilai;
+            return {
+                idbaris,
+                semester: semesterNumber as number,
+                tapelshort: Number(tapelshort),
+                idsiswa,
+                namasiswa,
+                rombel,
+                nis,
+                nisn,
+                tempatlahir,
+                tanggallahir,
+                dataNilai
+
+            }
+        });
+
+        return data.map(this.fromNilaiRaportAppToNilaiRaportSheet)
+    }
+}

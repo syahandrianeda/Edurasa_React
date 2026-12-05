@@ -1,5 +1,5 @@
 import type { StrukturAtpType, StrukturTpType, StrukturCpType } from "~/domain/trees-struktur-kurikulum";
-import type { TypeStrukturRefrenceDescription } from "../../types/RaportIntarface";
+import type { TypeStrukturRefrenceDescription } from "../../types/TypeStrukturRefrenceDescription";
 import type { ListBentukSoalType } from "~/types/bank-soal/bentuk-soal-type";
 import type { TagihanHasDataResponse } from "~/domain/penilaian/type/tagihan-assesmen-type";
 import type { RisponsePenilaianSiswa } from "~/types/penilaian/RisponsePenilaianSiswaType";

@@ -1,5 +1,5 @@
 
-import type { AtpDescriptionRefrence, CpDescriptionRefrence, MakMinAtp, MakMinCp, MakMinTp, TpDescriptionRefrence } from "~/domain/raport/types/RaportIntarface";
+import type { AtpDescriptionRefrence, CpDescriptionRefrence, MakMinAtp, MakMinCp, MakMinTp, TpDescriptionRefrence } from "~/domain/raport/types/CpDescriptionRefrence";
 
 export type MakMinRefrence = MakMinAtp|MakMinTp|MakMinCp|undefined;
 

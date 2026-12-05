@@ -1,6 +1,6 @@
 import TagihanHasDataResponseMapperBuilder from "~/domain/TagihanHasDataResponMapper/TagihanHasDataResponMapperBuilder";
 import type { MapelWithNilaiRaportRombel, RaportRombelAsal } from "../../RekapRaportAsal";
-import type { NilaiRaportInterface } from "../../types/RaportIntarface";
+import type { NilaiRaportInterface } from "../../types/NilaiRaportInterface";
 import Decimal from "node_modules/decimal.js/decimal";
 import type { StrukturAtpType, StrukturCpType, StrukturTpType } from "~/domain/trees-struktur-kurikulum";
 import type { SkorKdNullableType } from "~/domain/penilaian/type/SkorKdType";

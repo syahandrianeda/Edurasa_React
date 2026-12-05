@@ -1,6 +1,6 @@
 import type { RefrensiDeskripsiMapel, SettingRaportAppType, SettingRaportSheetType } from "~/types/raport/setting-raport-type";
 import { resolveDate, resolveNumber, resolveString } from "./_resolver";
-import type { TypeStrukturRefrenceDescription } from "~/domain/raport/types/RaportIntarface";
+import type { TypeStrukturRefrenceDescription } from "~/domain/raport/types/TypeStrukturRefrenceDescription";
 import { formatDateSheet } from "~/lib/date-helper";
 // import DtoResolverTypeClass from "./dto-resolver-class";
 

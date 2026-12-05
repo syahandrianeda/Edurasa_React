@@ -1,6 +1,8 @@
 import type { jp_mapelApp } from "~/types/mapel/jp_mapel";
 import type { KategoriTagihanHasManyPesertaMapelType } from "../kategori-tagihan/types/kategori-tagihan-hasMany-respon-siswa/KategoriTagihanHasManyPesertaMapelType";
-import type { MakMinAtp, MakMinCp, MakMinTp, NilaiRaportInterface, SourceNilaiKatetoriTagihanType } from "./types/RaportIntarface";
+import type { SourceNilaiKatetoriTagihanType } from "./types/RefrenceDescriptionNilaiRaport";
+import type { MakMinAtp, MakMinCp, MakMinTp } from "./types/CpDescriptionRefrence";
+import type { NilaiRaportInterface } from "./types/NilaiRaportInterface";
 import type { InterfaceMapel } from "~/types/mapel/mapel";
 import KoleksiKategoriAssesmenOnJenjang from "../kategori-tagihan/builder/KoleksiKategoriAssesmenOnJenjang";
 import type { KategoriTagihanType } from "../kategori-tagihan/types/entities/KategoriTagihanType";

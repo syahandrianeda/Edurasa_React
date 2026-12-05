@@ -1,4 +1,4 @@
-import type { TypeStrukturRefrenceDescription } from "~/domain/raport/types/RaportIntarface"
+import type { TypeStrukturRefrenceDescription } from "~/domain/raport/types/TypeStrukturRefrenceDescription"
 import type { InterfaceMapel } from "../mapel/mapel"
 
 export type SettingRaportSheetType ={

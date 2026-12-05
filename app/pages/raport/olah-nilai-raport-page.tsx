@@ -15,7 +15,13 @@ import { ButtonImportExcelCommon } from "~/infrastructures/excels/button-import-
 import ConverterImportOlahNilai from "~/domain/raport/infrastructures/builder/converter-data-import-olah-nilai";
 import type { SiswaWithValidation } from "~/context-reduct/selectores/data-siswa-aktif";
 import { Paperclip } from "lucide-react";
-import {toast} from 'sonner';
+import { isEqualArrayObject } from "~/lib/isEqualArrayObject";
+import BadgeSourceSetting from "./comp/badge-source-setting";
+import DtoNilaiRaport from "~/dtos/dto-nilai-raport-sheet";
+import { getSessionApp } from "~/infrastructures/session-storage/app-session";
+import type{ UserPtk } from "~/types";
+import type { NilaiRaportSheetType } from "~/types/raport/nilai-raport-sheet-type";
+import { ShowToasterError, ShowToasterSuccess } from "~/lib/toaster";
 
 type Props = {
     sourceRekapRaport:SourceOlahRaport,
@@ -23,6 +29,7 @@ type Props = {
     dataSiswa:SiswaWithValidation[],
     initialDataRaport: DataRekapRaportOlahNilaiView [],
     raportAsal: DataRekapRaportOlahNilaiView[],
+    raportSheet: DataRekapRaportOlahNilaiView[],
 
 }
 export default function OlahRekapNilaiRaportPage(
@@ -31,18 +38,25 @@ export default function OlahRekapNilaiRaportPage(
         dataSiswa, 
         mapelRaport, 
         sourceRekapRaport,
-        raportAsal
+        raportAsal,
+        raportSheet
     }:Props){
     const exportRef = useExportTarget('print-area-modal') as React.Ref<HTMLDivElement>;;
+    const user = getSessionApp<UserPtk>();
+    const isGuruMapel = user?.jabatan === 'Guru Mapel';
+    const mapelGuruBidang = user?.kode_mapel_ampu;
     const rombel = useAppSelector(state=>state.fokusRombel.value);
     const semester = currentTapelProperties({variant:'getSemesterWithGanjilGenap'});
     const tapel = currentTapel({variant:'full'});
     const judul = `Rekapitulasi Nilai Raport${sourceRekapRaport === 'raportAsal' ? ' Sementara':''}`
-    const [raportSiap, setRaportSiap] = useImmer<DataRekapRaportOlahNilaiView[]>(initialDataRaport)
+    const [raportSiap, setRaportSiap] = useImmer<DataRekapRaportOlahNilaiView[]>(initialDataRaport);
+    
+    const allNewData = raportSiap.every(s=>s.idbaris === 0);
+    const isSaved = !raportSiap.every(s=>s.idbaris === 0) && isEqualArrayObject(raportSiap, initialDataRaport) ;
 
     useEffect(() => {
         setRaportSiap(initialDataRaport);
-    }, [initialDataRaport, setRaportSiap]);
+    }, [initialDataRaport, setRaportSiap, rombel]);
 
     const handleImport = useCallback((data:any)=>{
         const convert = ConverterImportOlahNilai.buildDDataRekapRaportOlahNilaiView(data, dataSiswa, mapelRaport)
@@ -51,29 +65,76 @@ export default function OlahRekapNilaiRaportPage(
 
     const handleGetRaportAsal = useCallback(()=>{
         if(!raportAsal || raportAsal.length === 0){
-                toast.error('Anda Tidak mempunyai nilai Rekap Raport Asal (Asli)')
+                ShowToasterError('Anda Tidak mempunyai nilai Rekap Raport Asal (Asli)')
         }
         const konfirmasi = confirm('Anda yakin ingin mengambil nilai dari Rekap Raport Asli? Nilai ini akan menimpa seluruh data nilai rekap siap cetak, namun Nilai ini tidak langsung tersimpan ke server sampai Anda menyimpannya. Jika belum disimpan ke server, Anda masih dapat mengembalikan nilai raport siap cetak dengan memindahkan sumber data rekap raport.');
         if(!konfirmasi){
-            toast.error('Anda membatalkan pengambilan data raport asal (rekap asli siswa)')
+            ShowToasterError('Anda membatalkan pengambilan data raport asal (rekap asli siswa)')
             return;
         }
             
 
         if(sourceRekapRaport === 'raportSiap' && raportAsal){
-            toast.success('Berhasil mengambil data rekap raport asal (asli)')
+            ShowToasterSuccess('Berhasil mengambil data rekap raport asal (asli)')
             setRaportSiap(raportAsal)
         }
     }, [raportAsal, ])
     
+    const onSubmit = useCallback(()=>{
+        if( !raportSiap || !dataSiswa || raportSiap.length === 0 || dataSiswa.length === 0 ){
+            ShowToasterError('Tidak ada yang perlu disimpan ke server')
+            return
+        }
+        const pesanKonfirmasi = `Anda sebagai ${user?.jabatan} akan menyimpan ${isGuruMapel?' hanya satu data mata pelajaran '+ mapelGuruBidang+ ' saja': 'seluruh mata pelajaran ini'}. Anda yakin nilai ini akan dijadikan data nilai raport siap cetak?`;
+        const konfirmasi = confirm(pesanKonfirmasi);
+        if(!konfirmasi) return;
+
+        /**  
+         * pastikan siapa yang mengirimkan datanya. Jika user adalah guru mapel, maka yang dikirim hanya nilai Mata pelajarannya saja.
+        */
+        const raportGuard = isGuruMapel? raportSiap.map(m=>{
+            return {
+                ...m,
+                dataNilai: m.dataNilai.filter(s=>s.mapel.kode === mapelGuruBidang)
+            }
+            
+        }): raportSiap;
+
+       
+       // const nilaiRaportApp = DtoNilaiRaport.fromDataRekapRaportOlahNilaiViewToNilaiRaportAppType(raportSiap, raportSheet, dataSiswa)
+       // const dtoToSheet = DtoNilaiRaport.arrayFromNilaiRaportAppToNilaiRaportSheet(nilaiRaportApp);
+       const dataRealParam = DtoNilaiRaport.fromDataRekapRaportOlahNilaiViewToNilaiRaportSheetType(raportGuard,raportSheet,dataSiswa);
+       const final = isGuruMapel ? dataRealParam.map(m=>{
+            if(allNewData){
+                return m
+            }else {
+                
+                return {
+                    idbaris: m.idbaris,
+                    idsiswa: m.idsiswa,
+                    [mapelGuruBidang as keyof NilaiRaportSheetType]: m[mapelGuruBidang as keyof NilaiRaportSheetType] //as number
+                }
+            }
+       }): dataRealParam;
+       console.log({user, isGuruMapel,mapelGuruBidang, raportGuard,final})
+       // const isSame = isEqualArrayObject(final, dtoToSheet)
+        // console.log({nilaiRaportApp, dtoToSheet, final,isSame})
+        // console.log({final})
+    }, [raportSiap, raportSheet, dataSiswa])
+    console.log({raportSiap})
     return(
         <div className="relative">
+            {
+                sourceRekapRaport === 'raportSiap' && (
+                    <BadgeSourceSetting isFromServer={isSaved}/>
+                )
+            }
             <div ref={exportRef}>
                 <h3 className="text-2xl mb-0 font-extrabold uppercase text-center">{judul}</h3>
                 <h4 className="text-xl mb-0 font-extrabold uppercase text-center">Kelas {rombel} Semester {semester}</h4>
                 <h4 className="text-lg mb-7 font-extrabold uppercase text-center">{tapel}</h4>
                 
-                <TableOlahNilaiRekapRaport dataRekap={raportSiap ?? []} updateDataRekap={setRaportSiap} typeSource={sourceRekapRaport ?? 'raportSiap'} dataMapel={mapelRaport ?? []}/>
+                <TableOlahNilaiRekapRaport user={user} dataRekap={raportSiap ?? []} updateDataRekap={setRaportSiap} typeSource={sourceRekapRaport ?? 'raportSiap'} dataMapel={mapelRaport ?? []}/>
         
                 <div className="text-xs mt-2">
                     Keterangan
@@ -93,11 +154,11 @@ export default function OlahRekapNilaiRaportPage(
                             <ButtonImportExcelCommon callBack={handleImport} className="px-4 py-0 text-[12px]" labelName="Import Nilai"/>
                             {
                                 raportSiap.length > 0 && (
-                                    <ButtonExportExcel className="px-4 py-0 text-[12px]" nama_file={judul + 'kelas '+ rombel} labelName="Download Format Import" />
+                                    <ButtonExportExcel className="px-4 py-0 text-[12px]" nama_file={judul + ' kelas '+ rombel} labelName="Download Format Import" />
                                 )
                             }
                             <ButtonPrintModal className="px-4 py-0 text-[12px]" type="landscape"/>
-                            <ButtonSaveAwesome className="px-4 py-0 text-[12px]" labelButton="Simpan Server"/>
+                            <ButtonSaveAwesome className="px-4 py-0 text-[12px]" labelButton="Simpan Server" onClick={onSubmit}/>
                             <ButtonSaveAwesome className="px-4 py-0 text-[12px]" labelButton="Ambil Data Raport Asal" onClick={handleGetRaportAsal}>
                                 <Paperclip size={12}/>
                             </ButtonSaveAwesome>
