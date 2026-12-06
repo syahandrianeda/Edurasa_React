@@ -8,9 +8,11 @@ import type { SiswaType } from "~/types/siswa";
 import getOrCreateMap from "~/lib/getOrCreateMapper";
 import { MapelRaportCurrentRombel } from "~/context-reduct/selectores/mapel-rombel-selector";
 import type { jp_mapelApp } from "~/types/mapel/jp_mapel";
+import type { HalamanIsiRaportType } from "~/domain/raport/types/halaman-raport/HalamanIsiRaportType";
 
 type Props = {
-    siswa:SiswaType|null
+    // siswa:SiswaType|null
+    dataRaport:HalamanIsiRaportType | null
 }
 type DataMapelUI = {
     noUrut:number,
@@ -20,28 +22,29 @@ type KoleksiMapelUi = {
     kelompok:string,
     dataMapel:DataMapelUI[]
 }
-export default function DataNilaiRaport({siswa}:Props){
-    const mapelSelector = useAppSelector(MapelRaportCurrentRombel)?.data;
-    const koleksiMapel:KoleksiMapelUi[] = useMemo(()=>{
-        if(!mapelSelector) return [];
-        const mapelSiswa = mapelSelector?.filter(s=>s.data_students.some(peserta=>peserta.id === siswa?.id));
-        const mapperKelompok = new Map<string, DataMapelUI[]>();
-        let no:number = 1
-        for(const mapel of mapelSiswa){
-            const currentMapel = getOrCreateMap(mapperKelompok, mapel.source.grup, ()=>([]));
-            currentMapel.push({
-                noUrut:no,
-                data:mapel
-            })
-            no++;
-        }
-        return [...mapperKelompok.entries()].map(([kelompok, dataMapel])=>{
-            return {
-                kelompok, 
-                dataMapel
-            }
-        })
-    }, [mapelSelector, siswa]);
+export default function DataNilaiRaport({dataRaport}:Props){
+    const dataNilai = dataRaport?.dataNilai
+    // const mapelSelector = useAppSelector(MapelRaportCurrentRombel)?.data;
+    // const koleksiMapel:KoleksiMapelUi[] = useMemo(()=>{
+    //     if(!mapelSelector) return [];
+    //     const mapelSiswa = mapelSelector?.filter(s=>s.data_students.some(peserta=>peserta.id === siswa?.id));
+    //     const mapperKelompok = new Map<string, DataMapelUI[]>();
+    //     let no:number = 1
+    //     for(const mapel of mapelSiswa){
+    //         const currentMapel = getOrCreateMap(mapperKelompok, mapel.source.grup, ()=>([]));
+    //         currentMapel.push({
+    //             noUrut:no,
+    //             data:mapel
+    //         })
+    //         no++;
+    //     }
+    //     return [...mapperKelompok.entries()].map(([kelompok, dataMapel])=>{
+    //         return {
+    //             kelompok, 
+    //             dataMapel
+    //         }
+    //     })
+    // }, [mapelSelector, siswa]);
 
     return(
         <TableWithScrolling className="w-full">
@@ -55,7 +58,26 @@ export default function DataNilaiRaport({siswa}:Props){
             </thead>
             <tbody>
                 {
-                    koleksiMapel.map((mapel, iMapel)=>
+                    dataNilai?.map((kelompok, iKelompok)=>
+                        <Fragment key={kelompok.namaGrup}>
+                            <TRowEdura>
+                                <TdEdura colSpan={4} className="font-bold">Kelompok {kelompok.namaGrup}</TdEdura>
+                            </TRowEdura>
+                            {
+                                kelompok.data.map((mapel, iMapel)=>
+                                    <TRowEdura key={mapel.noUrut}>
+                                        <TdEdura>{mapel.noUrut}</TdEdura>
+                                        <TdEdura>{mapel.mapelName}</TdEdura>
+                                        <TdEdura className="text-center">{mapel.nilaiRaportMapel}</TdEdura>
+                                        <TdEdura>{mapel.deskripsiRaportMapel}</TdEdura>
+                                    </TRowEdura>
+                                )
+                            }
+                        </Fragment>
+                    )
+                }
+                {/* {
+                    dataNilai.map((mapel, iMapel)=>
                         mapel.dataMapel.map((dataMapel, iData)=>
 
                         <Fragment key={mapel.kelompok + iMapel + dataMapel.noUrut + iData}>
@@ -75,7 +97,7 @@ export default function DataNilaiRaport({siswa}:Props){
                         </Fragment>
                         )
                     )
-                }
+                } */}
             </tbody>
         </TableWithScrolling>
     )

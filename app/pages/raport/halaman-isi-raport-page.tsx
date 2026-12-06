@@ -19,15 +19,23 @@ import DataSaran from "./comp-isi/data-Saran";
 import DataTanggapanOrangTua from "./comp-isi/data-tanggapan-orangtua";
 import TtdRaport from "./comp-isi/ttd-raport";
 import { currentTapelProperties } from "~/lib/current-tapel";
+import { MapelRaportCurrentRombel } from "~/context-reduct/selectores/mapel-rombel-selector";
+import { NilaiRaportCurrentRombelSelector } from "~/context-reduct/selectores/nilai-raport-selector";
+import HalamanIsiRapotBuilder from "~/domain/raport/infrastructures/builder/HalamanIsiRaporBuilder";
+import type { HalamanIsiRaportType } from "~/domain/raport/types/halaman-raport/HalamanIsiRaportType";
 
 export default function HalamanIsiRaportPage(){
     const exportRef = useExportTarget('print-area-modal') as React.Ref<HTMLDivElement>;;
     const dataSiswa = useAppSelector(DataSiswaAktifRombel);
-    
+    const mapelRombel = useAppSelector(MapelRaportCurrentRombel);
+    const nilaiRaport = useAppSelector(NilaiRaportCurrentRombelSelector);
+    const buildData = HalamanIsiRapotBuilder.build(nilaiRaport,mapelRombel.data, dataSiswa);
+    console.log({buildData, nilaiRaport})
     const [showTtd, setShowTtd] = useState<boolean>(true)
     const [showTtdWalas, setShowTtdWalas] = useState<boolean>(true)
     const [showStempel, setShowStempel] = useState<boolean>(true)
-    const [siswa, setSiswa] = useState<SiswaType|null>(dataSiswa[0]??null);
+    const [siswa, setSiswa] = useState<SiswaType|null>(dataSiswa.at(0)??null);
+    const [dataRaport, setDataRaport] = useState<HalamanIsiRaportType|null>(buildData.at(0)??null);
     const semester = currentTapelProperties({variant:'getSemester'})
 
     return (
@@ -39,7 +47,7 @@ export default function HalamanIsiRaportPage(){
                     <ol className="list-[upper-alpha] list-outside pl-5 mt-3 marker:font-bold">
                         <li className="list-item flex-col mb-2">
                             <p className="font-bold">Nilai dan Capaian Kompetensi</p>
-                            <DataNilaiRaport siswa={siswa}/>
+                            <DataNilaiRaport dataRaport={dataRaport}/>
                         </li>
                         <li className="list-item flex-col mb-2">
                             <p className="font-bold">Kokurikuler</p>
@@ -119,11 +127,11 @@ export default function HalamanIsiRaportPage(){
                     </FieldContent>
                 </FieldGroup>
                 <SelectionNavigator
-                    options={dataSiswa?? []}
-                    value={siswa}
-                    getValue={(item)=>String(item?.id)}
-                    getLabel={(item=>item?.pd_nama ?? '')}
-                    onValueChange={setSiswa}
+                    options={buildData ?? []}
+                    value={dataRaport}
+                    getValue={(item)=>String(item?.dataSiswa.id)}
+                    getLabel={(item=>item?.dataSiswa.pd_nama ?? '')}
+                    onValueChange={setDataRaport}
                 />
                 <ButtonPrintModal className="m-0 px-4 py-0" type="portrait"/>
                     

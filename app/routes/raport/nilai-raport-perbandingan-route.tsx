@@ -1,6 +1,6 @@
 import type { controlDropdownKelas } from "~/components/dropdowns/rombel-dropdown";
 import type { Route } from "./+types/nilai-raport-perbandingan-route";
-import { olahNilaiPerbandinganNeeded } from "~/domain/enloaded/intial-enloaded/by-route-page/kurikulum/olah-nilai-perbandingan-needed";
+import { olahNilaiPerbandinganNeeded } from "~/domain/enloaded/intial-enloaded/by-route-page/raport/olah-nilai-perbandingan-needed";
 import OlahNilaiPerbandinganPage from "~/pages/raport/olah-nilai-perbandingan-page";
 
 

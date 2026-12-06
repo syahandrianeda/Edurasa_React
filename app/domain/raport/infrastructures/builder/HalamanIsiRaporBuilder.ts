@@ -1,0 +1,85 @@
+import type { NilaiKeyMapel, NilaiRaportAppType } from "~/types/raport/nilai-raport-sheet-type";
+import type { SettingRaportAppType } from "~/types/raport/setting-raport-type";
+import type { DataItemNilaiRaport, HalamanIsiRaportType, KelompokDataItemNilaiRaport } from "../../types/halaman-raport/HalamanIsiRaportType";
+import type { SiswaType } from "~/types/siswa";
+import type { jp_mapelApp } from "~/types/mapel/jp_mapel";
+import getOrCreateMap from "~/lib/getOrCreateMapper";
+
+export default class HalamanIsiRapotBuilder{
+    static build(
+        nilaiRaportAppType:NilaiRaportAppType[], 
+        mapelRombel:jp_mapelApp[],
+        dataSiswa: SiswaType[]
+    ):HalamanIsiRaportType[]{
+        const results: HalamanIsiRaportType[] = [];
+        
+        for(const siswa of dataSiswa){
+            const result:HalamanIsiRaportType = Object.create(null);
+            
+            const foundDataNilai = nilaiRaportAppType.find(s=>s.idsiswa === siswa.id);
+            const dataItemRaport = this.buildDataItemNilaiRaport(siswa,mapelRombel, foundDataNilai?.dataNilai)
+            const dataNilai = this.buildKelompokDataItemNilaiRaport(dataItemRaport)
+
+            result.dataSiswa = siswa;
+            result.dataNilai = dataNilai;
+            results.push(result);
+        }
+        return results
+    };
+    private static buildDataItemNilaiRaport(siswa:SiswaType, mapelRombel:jp_mapelApp[], dataNilai?:NilaiKeyMapel):DataItemNilaiRaport[]{
+        return mapelRombel.filter(s=>s.data_students.some(t=>t.id === siswa.id)).map((itemNilai, index)=>{;
+                const kode = itemNilai.kode;
+                const kodeDeskirpsi = itemNilai.kode +'_deskripsi';
+                return {
+                    kelompok: itemNilai.source.grup,
+                    noUrut: index+1,
+                    isAgama: itemNilai.source.kelompok === 'Agama',
+                    mapelName: itemNilai.nama_mapel,
+                    nilaiRaportMapel: (dataNilai as unknown as Record<string, number|null>)?.[kode] ?? null,
+                    deskripsiRaportMapel: ''//(foundDataNilai. as unknown as Record<string, string>)?.[kodeDeskirpsi] ?? ''
+                }
+            });
+    }
+    private static buildKelompokDataItemNilaiRaport(data:DataItemNilaiRaport[]):KelompokDataItemNilaiRaport[]{
+        // const result:KelompokDataItemNilaiRaport[] = [];
+        const map = new Map<string, DataItemNilaiRaport[]>();
+        for(const item of data){
+            const kelompok = getOrCreateMap(map, item.kelompok, ()=>([]));
+            kelompok.push(item)
+        }
+        return [...map.entries()].map(([namaGrup, data])=>({namaGrup, data}))
+    }
+
+    // private static groupingMapelHalamanRaport(mapelRombel:jp_mapelApp[]) {
+    //     const mapGroup = new Map<string, Map<string, jp_mapelApp[]>>();
+    //     for(const mapel of mapelRombel){
+    //         const {source} = mapel;
+    //         const grup = getOrCreateMap(mapGroup, source.grup, ()=>(
+    //             new Map<string, jp_mapelApp[]>
+    //         ));
+
+    //         const nextMap = getOrCreateMap(grup, source.kelompok, ()=>([]));
+    //         nextMap.push(mapel)
+    //     }
+
+    //     return [...mapGroup.entries()].map(([grup, mapMapel])=>{
+    //         const kelompok = [...mapMapel.entries()].map(([kelompok, dataMapel])=>{
+    //             const mapelChecker = dataMapel.map(cekkerMapel=>{
+    //                 const asMember = (idSiswa: number):boolean => cekkerMapel.data_students.findIndex(s=>s.id === idSiswa) !== -1;
+    //                 return {
+    //                     ...cekkerMapel,
+    //                     asMember
+    //                 }
+    //             })
+    //             return {
+    //                 nama: kelompok,
+    //                 mapelChecker
+    //             }
+    //         })
+    //         return {
+    //             grup,
+    //             kelompok
+    //         }
+    //     })
+    // }
+}

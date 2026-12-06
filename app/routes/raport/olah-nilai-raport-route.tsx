@@ -11,7 +11,7 @@ import type { DataRekapRaportOlahNilaiView } from "~/domain/raport/types/rekap-r
 import OlahNilaiRekapRaportBuilder from "~/domain/raport/infrastructures/builder/OlahNilaiRekapRaportBuilder";
 import { useMemo } from "react";
 import { MapelRaportCurrentRombel } from "~/context-reduct/selectores/mapel-rombel-selector";
-import { refrensiOlahNilaiRaportNeeded } from "~/domain/enloaded/intial-enloaded/by-route-page/kurikulum/olah-nilai-raport";
+import { refrensiOlahNilaiRaportNeeded } from "~/domain/enloaded/intial-enloaded/by-route-page/raport/olah-nilai-raport";
 import { NilaiRaportCurrentRombelSelector } from "~/context-reduct/selectores/nilai-raport-selector";
 import { CurrentSettingRaportRombel } from "~/context-reduct/selectores/setting-raport-selector";
 

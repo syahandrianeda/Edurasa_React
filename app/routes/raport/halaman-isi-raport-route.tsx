@@ -1,8 +1,7 @@
 import type { controlDropdownKelas } from "~/components/dropdowns/rombel-dropdown";
 import type { Route } from "./+types/sampul-raport-route";
-import { sheetAkun_dataSiswa } from "~/domain/enloaded/intial-enloaded/by-sheet/akun";
 import HalamanIsiRaportPage from "~/pages/raport/halaman-isi-raport-page";
-import { JadwalPelajaranNeeded } from "~/domain/enloaded/intial-enloaded/by-route-page/kurikulum/jadwal-pelajaran-needed";
+import { halamanIsiRaportNeeded } from "~/domain/enloaded/intial-enloaded/by-route-page/raport/halalman-isi-raport-needed";
 
 
 export function meta({matches}: Route.MetaArgs) {
@@ -39,7 +38,7 @@ export function clientLoader({}:Route.ComponentProps){
         showExport:false,
         pesanLoading:'Mempersiapkan Data Nilai Raport',
         addPesanRombel:{isAdd:true, type:'jenjang', includeFaseName:false},
-        sheetNeeded: [sheetAkun_dataSiswa, ...JadwalPelajaranNeeded],
+        sheetNeeded: halamanIsiRaportNeeded,
         mustLoadSheetNeedSiswaIfExist:true
         
                 

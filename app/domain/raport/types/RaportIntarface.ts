@@ -13,16 +13,16 @@ export interface RaportIntarface {
     dataNilaiRaportSheetKd: NilaiRaportInterface[],
     dataNilaiRaport:NilaiRaportInterface[],
     /** data isi keterangan lainnya di raport */
-    dataTinggiBadan:TinggiBadanRaportInterface[]
-    dataBeratBadan: BeratBadanRaportInterface[]
-    dataPrestasi: PrestasiRaportInterface[]
-    dataEkstrakurikuler: EkstrakurikulerRaportInterface[]
-    dataKesehatan: KesehatanRaportInterface[];
-    waliKelasNama:string,
-    waliKelasNip:string,
-    kepsekNama:string,
-    nipKepsek:string,
-    kurikulum:JenisKurikulumType
-    saran:string,
-    titimangsaRapor:Date
+    // dataTinggiBadan:TinggiBadanRaportInterface[]
+    // dataBeratBadan: BeratBadanRaportInterface[]
+    // dataPrestasi: PrestasiRaportInterface[]
+    // dataEkstrakurikuler: EkstrakurikulerRaportInterface[]
+    // dataKesehatan: KesehatanRaportInterface[];
+    // waliKelasNama:string,
+    // waliKelasNip:string,
+    // kepsekNama:string,
+    // nipKepsek:string,
+    // kurikulum:JenisKurikulumType
+    // saran:string,
+    // titimangsaRapor:Date
 }
