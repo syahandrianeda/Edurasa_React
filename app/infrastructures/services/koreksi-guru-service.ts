@@ -29,7 +29,7 @@ export default class KoreksiGuruService implements KoreksiGuruServiceInterface{
         // const paramCheckKeyLanjutan  = this.helperMergeParamLanjutan(tipe_assesmen, paramLanjutan)
         const paramCheckKeyLanjutan  = helperCreateTypeNumberFormatSpreadsheetFromStore(tipe_assesmen, paramLanjutan)
         const formatParamLanjutan = helperFormatNumberInKategoriTagihan(paramCheckKeyLanjutan );
-        console.log({paramCheckKeyLanjutan, formatParamLanjutan})
+        
         const data = [
             {
                 idss,
@@ -64,7 +64,7 @@ export default class KoreksiGuruService implements KoreksiGuruServiceInterface{
             action: 'upsertMultipleTab',
             data:JSON.stringify(data)
         }
-        console.log({parameter})
+        
         return await this.Repo.update(parameter)
     }
 

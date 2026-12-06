@@ -82,6 +82,8 @@ import { upsertSettingPredikat } from "~/context-reduct/global-state/raport/sett
 import type { SettingPredikatSheetType } from "~/types/raport/predikat-raport-type";
 import { namaTabSheetNilaiRaport, type NilaiRaportSheetType } from "~/types/raport/nilai-raport-sheet-type";
 import { upsertNilaiRaport } from "~/context-reduct/global-state/raport/nilai-raport-slice";
+import { upsertBukuInduk } from "~/context-reduct/global-state/buku-induk/buku-induk-slilce";
+import type { BukuIndukSheetType } from "~/types/buku-induk/buku-induk-sheet-type";
 
 
 export default async function DispatchingResponseToStore(success:boolean, data:Record<string, any>[],detailResponse:Record<string,any>, rombelAktif?:string){
@@ -406,7 +408,15 @@ export default async function DispatchingResponseToStore(success:boolean, data:R
             )
         }
         
-
+        if(detailResponse?.namafile?.toLowerCase()?.includes('induk_')){
+            const tapel = getNumberFromString(detailResponse?.namafile);
+            
+            store.dispatch(upsertBukuInduk({
+                tapel,
+                data: data as BukuIndukSheetType[],
+                objekKosong:detailResponse?.objKosong
+            }))
+        }
         //indexDb
         if(detailResponse?.namaTab === namaTab('kkmkktp')){
             store.dispatch(

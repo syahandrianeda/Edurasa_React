@@ -17,7 +17,7 @@ export default class BankSoalRepository extends AppScriptSheet implements BankSo
         try{
             this.paramSheetBankSoalTabBankSoal = param
             const respon =  await this.postBody(this.paramSheetBankSoalTabBankSoal);
-            console.log({respon})
+            
             return this.responActionRead(respon);
         }catch(er){
             console.log(er);

@@ -68,7 +68,7 @@ export  function createParamEnloaded(state:RootState , data:DataSheetNeeeded[]=[
     })
 
     const needCall = param.length>0;
-    // console.log({KeyOfState, idss:AppSheet.sheetKurikulum}, shouldBeCall, testFindIndex)
+    
 
     return {unStated, needCall,param,stateNotLaoded, notProvidedState, dataAbsensiKelasIni }
 }

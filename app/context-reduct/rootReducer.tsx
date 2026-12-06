@@ -58,6 +58,7 @@ import kktpReducers from './global-state/kktp/kktp-slice';
 import settingRaportReducer from './global-state/raport/setting-raport-slice';
 import settingPredikatReducer from "./global-state/raport/setting-predikat-slice";
 import nilaiRaportReducer from "./global-state/raport/nilai-raport-slice";
+import bukuIndukReducer from "./global-state/buku-induk/buku-induk-slilce"
 
 const rootReducer = combineReducers({
     auth: authReducer,
@@ -109,7 +110,8 @@ const rootReducer = combineReducers({
     kktp: kktpReducers,
     settingRaport: settingRaportReducer,
     settingPredikat: settingPredikatReducer,
-    nilaiRaport: nilaiRaportReducer
+    nilaiRaport: nilaiRaportReducer,
+    bukuInduk: bukuIndukReducer
 })
 
 export default rootReducer

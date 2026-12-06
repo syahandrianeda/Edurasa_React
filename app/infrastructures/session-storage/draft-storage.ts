@@ -3,6 +3,7 @@ export function saveDraft<T>(
     data: T
 ): void {
     try {
+        
         localStorage.setItem(
             key,
             JSON.stringify(data)

@@ -24,7 +24,7 @@ export default class NilaiRaportRepository extends AppScriptSheet implements Nil
             }
             this.createSheetNilaiTabNilaiRaport(param.rombel, paramUpdate);
             const respon =  await this.postBody(this.paramSheetNilaiTabNilaiRaport);
-            console.log('repository',{respon})
+            
             return this.responActionRead(respon)
 
         }catch(er){
@@ -42,7 +42,7 @@ export default class NilaiRaportRepository extends AppScriptSheet implements Nil
             }
             this.createSheetNilaiTabNilaiRaport(param.rombel, paramUpdate);
             const respon =  await this.postBody(this.sheetNilaiTabSettingRaport);
-            console.log('repository',{respon})
+            
             return this.responActionRead(respon)
 
         }catch(er){

@@ -27,6 +27,7 @@ import {toast} from 'sonner'
 import DispatchingResponseToStore from "~/lib/dispatching-response-to-store";
 import { Field, FieldContent, FieldGroup } from "~/components/ui/field";
 import TtdRekapRaport from "./comp/ttd-rekap-raport";
+import type { SettingRaportAppType } from "~/types/raport/setting-raport-type";
 
 type Props = {
     sourceRekapRaport:SourceOlahRaport,
@@ -35,6 +36,7 @@ type Props = {
     // initialDataRaport: DataRekapRaportOlahNilaiView [],
     raportAsal: DataRekapRaportOlahNilaiView[],
     raportSheet: DataRekapRaportOlahNilaiView[],
+    settingRaport?: SettingRaportAppType
 
 }
 export default function OlahRekapNilaiRaportPage(
@@ -44,7 +46,8 @@ export default function OlahRekapNilaiRaportPage(
         mapelRaport, 
         sourceRekapRaport,
         raportAsal,
-        raportSheet
+        raportSheet,
+        settingRaport
     }:Props){
     const exportRef = useExportTarget('print-area-modal') as React.Ref<HTMLDivElement>;
     const {actions, state} = useCrudNilaiRaport();
@@ -102,7 +105,25 @@ export default function OlahRekapNilaiRaportPage(
             ShowToasterSuccess('Berhasil mengambil data rekap raport asal (asli)')
             setRaportSiap(raportAsal)
         }
+
     }, [raportAsal,sourceRekapRaport ])
+    const handleGetRaportSheet = useCallback(()=>{
+        if(!raportSheet || raportSheet.length === 0){
+                ShowToasterError('Anda Tidak mempunyai nilai Rekap Raport Server')
+        }
+        const konfirmasi = confirm('Anda yakin ingin mengambil nilai dari Rekap Raport Server? Nilai terakhir akan ditimpa. Namun, masih belum tersimpan hingga Anda menyimpannya?');
+        if(!konfirmasi){
+            ShowToasterError('Anda membatalkan pengambilan data raport server')
+            return;
+        }
+            
+
+        if(sourceRekapRaport === 'raportSiap' && raportSheet){
+            ShowToasterSuccess('Anda berhasil mengambil data raport server yang terakhir disimpan')
+            setRaportSiap(raportSheet)
+        }
+
+    }, [raportSheet,sourceRekapRaport ])
     
     const onSubmit = useCallback(async()=>{
         if( !raportSiap || !dataSiswa || raportSiap.length === 0 || dataSiswa.length === 0 ){
@@ -127,7 +148,7 @@ export default function OlahRekapNilaiRaportPage(
        
        // const nilaiRaportApp = DtoNilaiRaport.fromDataRekapRaportOlahNilaiViewToNilaiRaportAppType(raportSiap, raportSheet, dataSiswa)
        // const dtoToSheet = DtoNilaiRaport.arrayFromNilaiRaportAppToNilaiRaportSheet(nilaiRaportApp);
-       const dataRealParam = DtoNilaiRaport.fromDataRekapRaportOlahNilaiViewToNilaiRaportSheetType(raportGuard,raportSheet,dataSiswa);
+       const dataRealParam = DtoNilaiRaport.fromDataRekapRaportOlahNilaiViewToNilaiRaportSheetType(raportGuard,raportSheet,dataSiswa, settingRaport);
        const final = isGuruMapel ? dataRealParam.map(m=>{
             if(allNewData){
                 return m
@@ -145,6 +166,7 @@ export default function OlahRekapNilaiRaportPage(
             idbaris:'number',
             idsiswa:'number',
             tanggallahir:'date',
+            TITIMANGSA_RAPORT: 'date',
             semester:'number',
             tapelshort:'number',
             ...mapelRaport.map(m=>({[m.kode]:'number'}))
@@ -212,7 +234,7 @@ export default function OlahRekapNilaiRaportPage(
                         </>
                     ):(
                         <>
-                        <FieldGroup className="w-1/3 p-1 bg-sky-100 rounded-xl gap-0">
+                        <FieldGroup className="w-1/5 p-1 bg-sky-100 rounded-xl gap-0">
                             <FieldContent>
                                 <Field orientation={'horizontal'} className="text-[10px] w-fit">
                                     <input
@@ -274,7 +296,10 @@ export default function OlahRekapNilaiRaportPage(
                             <ButtonSaveAwesome disabled={state.isSubmitting} className="px-4 py-0 text-[12px]" labelButton="Simpan" onClick={onSubmit}>
                                 {state.isSubmitting && <Loader className="animate-spin" size={8}/>}
                             </ButtonSaveAwesome>
-                            <ButtonSaveAwesome disabled={state.isSubmitting} className="px-4 py-0 text-[12px]" labelButton="ambil Rekap Asli" onClick={handleGetRaportAsal}>
+                            <ButtonSaveAwesome disabled={state.isSubmitting} className="px-4 py-0 text-[12px]" labelButton="Ambil Rekap Asli" onClick={handleGetRaportAsal}>
+                                <Paperclip size={12}/>
+                            </ButtonSaveAwesome>
+                            <ButtonSaveAwesome disabled={state.isSubmitting} className="px-4 py-0 text-[12px]" labelButton="Data Server" onClick={handleGetRaportSheet}>
                                 <Paperclip size={12}/>
                             </ButtonSaveAwesome>
                             

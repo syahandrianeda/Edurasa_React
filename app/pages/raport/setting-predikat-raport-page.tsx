@@ -1,15 +1,13 @@
-import {useCallback, useEffect, useMemo, useState, type ChangeEvent} from 'react';
+import {useEffect, useMemo, useState} from 'react';
 import  {useImmer} from 'use-immer';
-import { Badge } from '~/components/ui/badge';
 import { Input } from '~/components/ui/input';
 import { useAppSelector } from "~/context-reduct/hook"
 import { useCrudSettingPredikat } from '~/controllers/raport/crud/crud-setting-predikat';
 import TableSEttingPredikat from "~/controllers/raport/tabels/TableSettingPredikat";
 import { getPredikatBySkor } from '~/domain/raport/value-default/get-predikat-by-skor';
-import { initialDataSettingPredikat, useSettingPredikatData } from '~/domain/raport/value-default/setting-predikat-data';
+import { initialDataSettingPredikat } from '~/domain/raport/value-default/setting-predikat-data';
 import DtoSettingPredikat from '~/dtos/dto-setting-predikat';
 import { currentTapel, currentTapelProperties } from "~/lib/current-tapel";
-import { cn } from '~/lib/utils';
 import type { SettingPredikatSheetType } from "~/types/raport/predikat-raport-type";
 import {toast} from 'sonner';
 import DispatchingResponseToStore from '~/lib/dispatching-response-to-store';

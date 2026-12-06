@@ -1,0 +1,191 @@
+import { useAppSelector } from "~/context-reduct/hook";
+import TitleOlahPerbandingan from "./comp/title-olah-perbandingan";
+import { NilaiRaportCurrentRombelSelector } from "~/context-reduct/selectores/nilai-raport-selector";
+import { LastBukuIndukCurrentRombel } from "~/context-reduct/selectores/buku-induk-selector";
+import { DataSiswaAktifRombel, DataSiswaAktifWithValidation } from "~/context-reduct/selectores/data-siswa-aktif";
+import {useCallback, useEffect, useMemo} from 'react';
+import OlahNilaiRekapRaportBuilder from "~/domain/raport/infrastructures/builder/OlahNilaiRekapRaportBuilder";
+import { MapelRaportCurrentRombel } from "~/context-reduct/selectores/mapel-rombel-selector";
+import { InstanceDataTagihanPenilaianSector } from "~/context-reduct/selectores/daftar-tagihan-penilaian-selector";
+import type { OlahNilaiPerbandinganDataType } from "~/types/raport/OlahNilaiPerbandingan";
+import TableOlahNilaiPerbandingan from "~/controllers/raport/tabels/TablePerbandingan";
+import { useImmer } from "use-immer";
+import {toast} from 'sonner';
+import ButtonSaveAwesome from "~/components/button-awesome/save-button";
+import { Loader, Paperclip } from "lucide-react";
+import { isEqualArrayObject } from "~/lib/isEqualArrayObject";
+import { useCrudNilaiRaport } from "~/controllers/raport/crud/crud-nilai-raport";
+import BadgeSourceSetting from "./comp/badge-source-setting";
+import { CurrentSettingRaportRombel } from "~/context-reduct/selectores/setting-raport-selector";
+import type { DataRekapRaportOlahNilaiView } from "~/domain/raport/types/rekap-raport-olah-nilai-view";
+import { ShowToasterError, ShowToasterSuccess } from "~/lib/toaster";
+import { getSessionApp } from "~/infrastructures/session-storage/app-session";
+import type { UserPtk } from "~/types";
+import DtoNilaiRaport from "~/dtos/dto-nilai-raport-sheet";
+import type { NilaiRaportSheetType } from "~/types/raport/nilai-raport-sheet-type";
+import DispatchingResponseToStore from "~/lib/dispatching-response-to-store";
+
+export default function OlahNilaiPerbandinganPage(){
+    const {actions, state} = useCrudNilaiRaport();
+    const user = getSessionApp<UserPtk>();
+    const isGuruMapel = user?.jabatan === 'Guru Mapel';
+    const mapelGuruBidang = user?.kode_mapel_ampu;
+    
+    const nilaiRaportSheetApp = useAppSelector(NilaiRaportCurrentRombelSelector);
+    const instancPaketSoal = useAppSelector(InstanceDataTagihanPenilaianSector)
+    const dataInduk = useAppSelector(LastBukuIndukCurrentRombel);
+    const rombel = useAppSelector(state=>state.fokusRombel.value);
+    const dataSiswa = useAppSelector(DataSiswaAktifWithValidation);
+    const mapelRaport = useAppSelector(MapelRaportCurrentRombel);
+    const settingRaportServer = useAppSelector(CurrentSettingRaportRombel);
+    
+    const {raportAsal, raportSheet} = useMemo(()=>{
+        if(!instancPaketSoal) return {raportAsal:[], raportSheet:[]};
+
+        const dataNilaiPerKategoriTagihan = instancPaketSoal?.raporAsal ;//?.find(s=>s.type === 'harian');
+        const mapelRaport = instancPaketSoal?.MapelRaport ;
+            
+        const raportAsal =  OlahNilaiRekapRaportBuilder.perbandinganRaportNilaiAsal(dataSiswa, mapelRaport, dataNilaiPerKategoriTagihan, dataInduk);
+        const raportSheet = OlahNilaiRekapRaportBuilder.perbandinganRaport(dataSiswa, mapelRaport, nilaiRaportSheetApp, dataInduk)
+
+        return { 
+            raportAsal,
+            raportSheet
+        }
+    }, [instancPaketSoal, dataSiswa, mapelRaport,nilaiRaportSheetApp])
+    
+    const data:OlahNilaiPerbandinganDataType[] = useMemo(()=>{
+        if(mapelRaport.data.length > 0 || dataSiswa.length > 0 || nilaiRaportSheetApp.length > 0) {
+            return OlahNilaiRekapRaportBuilder.perbandinganRaport(dataSiswa, mapelRaport.data ?? [], nilaiRaportSheetApp, dataInduk)
+        }
+        return []
+    }, [dataSiswa, mapelRaport.data, nilaiRaportSheetApp, dataInduk, OlahNilaiRekapRaportBuilder, rombel]);
+
+    const [rekapData, setRekapData] = useImmer<OlahNilaiPerbandinganDataType[]>(data);
+    
+    useEffect(() => {
+    
+            setRekapData(data);
+        }, [data, setRekapData]);
+
+    const allNewData = rekapData.every(s=>s.idbaris === 0);
+    const isSaved = !rekapData.every(s=>s.idbaris === 0) && isEqualArrayObject(rekapData, data) ;
+
+     const onSubmit = useCallback(async()=>{
+            if( !rekapData || !dataSiswa || rekapData.length === 0 || dataSiswa.length === 0 ){
+                ShowToasterError('Tidak ada yang perlu disimpan ke server')
+                return
+            }
+            const pesanKonfirmasi = `Anda sebagai ${user?.jabatan} akan menyimpan ${isGuruMapel?' hanya satu data mata pelajaran '+ mapelGuruBidang+ ' saja': 'seluruh mata pelajaran ini'}. Anda yakin nilai ini akan dijadikan data nilai raport siap cetak?`;
+            const konfirmasi = confirm(pesanKonfirmasi);
+            if(!konfirmasi) return;
+    
+            /**  
+             * pastikan siapa yang mengirimkan datanya. Jika user adalah guru mapel, maka yang dikirim hanya nilai Mata pelajarannya saja.
+            */
+            const raportGuard = isGuruMapel? rekapData.map(m=>{
+                return {
+                    ...m,
+                    dataNilai: m.dataNilai.filter(s=>s.mapel.kode === mapelGuruBidang)
+                }
+                
+            }): rekapData;
+            
+            const dataRealParam = DtoNilaiRaport.fromDataOlahNilaiPerbandignanToNilaiRaportSheetType(raportGuard,raportSheet,dataSiswa);
+           
+            const final = isGuruMapel ? dataRealParam.map(m=>{
+                if(allNewData){
+                    return m
+                }else {
+                    
+                    return {
+                        idbaris: m.idbaris,
+                        idsiswa: m.idsiswa,
+                        [mapelGuruBidang as keyof NilaiRaportSheetType]: m[mapelGuruBidang as keyof NilaiRaportSheetType] //as number
+                    }
+                }
+           }): dataRealParam;
+    
+           const schema= {
+                idbaris:'number',
+                idsiswa:'number',
+                tanggallahir:'date',
+                TITIMANGSA_RAPORT: 'date',
+                semester:'number',
+                tapelshort:'number',
+                ...mapelRaport?.data.map(m=>({[m.kode]:'number'}))
+           }
+           
+           toast.promise(actions.update({data:final, rombel, schema:schema}), {
+                loading:'Sedang mengirimkan data',
+                success:(dataRespon)=>{
+                    const {success, data, detailResponse} = dataRespon
+                    DispatchingResponseToStore(success, data as NilaiRaportSheetType[], detailResponse!, rombel);
+                    if(success){
+                        return 'Berhasil mengirimkan data'
+                    }
+                    return 'Gagal dengan pesan '+ dataRespon?.message
+                },
+                error:(err)=>{
+                    return 'Gagal Mengirimkan Data ' + err
+                }
+           })
+           
+        }, [rekapData, raportSheet, dataSiswa])
+        
+
+    const handleGetRaportAsal = useCallback(()=>{
+        if(!raportAsal || raportAsal.length === 0){
+                ShowToasterError('Anda Tidak mempunyai nilai Rekap Raport Asal (Asli)')
+        }
+        const konfirmasi = confirm('Anda yakin ingin mengambil nilai dari Rekap Raport Asli? Nilai ini akan menimpa seluruh data nilai rekap siap cetak, namun Nilai ini tidak langsung tersimpan ke server sampai Anda menyimpannya. Jika belum disimpan ke server, Anda masih dapat mengembalikan nilai raport siap cetak dengan memindahkan sumber data rekap raport.');
+        if(!konfirmasi){
+            ShowToasterError('Anda membatalkan pengambilan data raport asal (rekap asli siswa)')
+            return;
+        }
+            
+
+        
+        ShowToasterSuccess('Berhasil mengambil data rekap raport asal (asli)')
+        setRekapData(raportAsal)
+    },[]);
+    const handleGetRaportSheet = useCallback(()=>{
+        if(!raportSheet || raportSheet.length === 0){
+                ShowToasterError('Anda Tidak mempunyai nilai Rekap Raport Server')
+        }
+        const konfirmasi = confirm('Anda yakin ingin mengambil nilai dari Rekap Raport Server? Nilai terakhir akan ditimpa. Namun, masih belum tersimpan hingga Anda menyimpannya?');
+        if(!konfirmasi){
+            ShowToasterError('Anda membatalkan pengambilan data raport server')
+            return;
+        }
+            
+
+        
+        ShowToasterSuccess('Anda berhasil mengambil data raport server yang terakhir disimpan')
+        setRekapData(raportSheet)
+
+    }, [raportSheet, setRekapData ])
+
+    return (
+        <div className="p-1 relative">
+            <BadgeSourceSetting isFromServer={isSaved} className="sticky top-14 z-50"/>
+            <TitleOlahPerbandingan rombel={rombel ?? ''}/>
+            <TableOlahNilaiPerbandingan
+                isSubmitting={state.isSubmitting} 
+                isGuruMapel={isGuruMapel}
+                mapelAmpu={mapelGuruBidang ?? ''}
+                rombel={rombel??''} updateDataRekap={setRekapData} data={rekapData} dataMapel={mapelRaport.data ?? []}/>
+            <div className="border print:hidden z-50 sticky bottom-0 flex flex-row justify-center items-center rounded-t-xl p-2 bg-linear-to-b from-sky-300 to-sky-200 gap-2">
+                <ButtonSaveAwesome disabled={state.isSubmitting} className="px-4 py-0 text-[12px]" labelButton="Ambil Rekap Asli" onClick={handleGetRaportAsal}>
+                    <Paperclip size={12}/>
+                </ButtonSaveAwesome>
+                <ButtonSaveAwesome disabled={state.isSubmitting} className="px-4 py-0 text-[12px]" labelButton="Ambil Data Server" onClick={handleGetRaportSheet}>
+                    <Paperclip size={12}/>
+                </ButtonSaveAwesome>
+                <ButtonSaveAwesome disabled={state.isSubmitting} className="px-4 py-0 text-[12px]" labelButton="Simpan Server" onClick={onSubmit}>
+                    {state.isSubmitting && <Loader className="animate-spin" size={8}/>}
+                </ButtonSaveAwesome>
+            </div>
+        </div>
+    )
+}

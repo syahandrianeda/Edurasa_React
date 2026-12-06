@@ -1,8 +1,6 @@
 import type { FilterValues } from "./type";
 
 
-
-
 function isEmptyFilterValue(value: unknown): boolean {
     if (value === undefined || value === null || value === '') {
         return true;

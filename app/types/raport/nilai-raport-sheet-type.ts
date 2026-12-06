@@ -1,3 +1,4 @@
+import type { TitimangsaRaportBukuInduk, TitimangsaRaportBukuIndukSheet } from "../buku-induk/buku-induk-sheet-type";
 import type { InterfaceMapel } from "../mapel/mapel"
 
 /** tipe data yang ditujukan untk spreadsheet nilai masing-masing jenjang pada tab 'nilai_raport' */
@@ -22,13 +23,14 @@ export interface NilaiKeyMapel{
 }
 
 
-export interface NilaiRaportSheetType extends IdentitasRaport, SemesterTapelRaport{
+export interface NilaiRaportSheetType extends IdentitasRaport, SemesterTapelRaport,TitimangsaRaportBukuIndukSheet{
     idbaris:number,
     [key: InterfaceMapel['kode']] : number|string
 }
-export interface NilaiRaportAppType extends Omit<IdentitasRaport, 'tanggallahir'>, SemesterTapelRaport{
+export interface NilaiRaportAppType extends Omit<IdentitasRaport, 'tanggallahir'>, SemesterTapelRaport, Partial<TitimangsaRaportBukuInduk>{
     idbaris:number,
     tanggallahir: Date|null,
-    dataNilai?:NilaiKeyMapel
+    dataNilai?:NilaiKeyMapel,
+    
 
 }

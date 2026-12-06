@@ -15,22 +15,6 @@ export default [
     layout("layouts/menu-layout.tsx",[
         route("menu","routes/app-menu.tsx"), 
     ]),
-        // route('menu-siswa', "route/app-menu-siswa.tsx")
-    
-    // layout("layouts/provider-layout/provider-layout-siswa.tsx", [
-    //     layout("layouts/menu-siswa-layout.tsx",[
-    //         route('menu-siswa', "routes/app-menu-siswa.tsx")
-    //     ]),
-    //     layout("layouts/sub-layouts/examination-fitur.tsx",[
-    //        route("examining/:paketSoalId/mengerjakan", "routes/siswa/examining-route.tsx")
-    //     ]),
-    //     /**
-    //      layoutes()
-    //      */
- 
-    // ]),
-
-    
     
     layout("layouts/app-layout.tsx",[
 
@@ -157,6 +141,7 @@ export default [
                     route('setting-predikat','routes/raport/setting-predikat-raport-route.tsx'),
                     route('setting-titimangsa','routes/raport/setting-titimangsa-raport-route.tsx'),
                     route('olah-nilai-raport','routes/raport/olah-nilai-raport-route.tsx'),
+                    route('nilai-raport-perbandingan','routes/raport/nilai-raport-perbandingan-route.tsx'),
                 ])
             ]),
             layout("layouts/sub-layouts/sub-tabungan-siswa.tsx",[

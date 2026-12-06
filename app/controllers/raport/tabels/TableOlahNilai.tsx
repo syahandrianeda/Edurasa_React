@@ -13,6 +13,7 @@ import { useCallback, useMemo, type ChangeEvent } from "react"
 import type { ResultRekapFooterOlahNilai } from "~/domain/raport/infrastructures/builder/SummaryOlahNilaiRekapRaportBuilder"
 import SummaryOlahNilaiRekapRaport from "~/domain/raport/infrastructures/builder/SummaryOlahNilaiRekapRaportBuilder"
 import type { UserPtk } from "~/types"
+import { Loader } from "lucide-react"
 
 type Props = {
     dataRekap: DataRekapRaportOlahNilaiView[], 
@@ -72,6 +73,9 @@ export default function TableOlahNilaiRekapRaport({dataRekap, dataMapel, updateD
     }, [dataRekap, dataMapel]);
 
 
+    if(dataRekap.length === 0){
+        return <Loader className="animate-spin" size={8}/>
+    }
 
     return (
         <TableWithScrolling className="text-[10px]">

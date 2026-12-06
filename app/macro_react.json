@@ -10,7 +10,6 @@
                     "ss_tabungan"           : "18p4JDE1av0_NOe_iR-XhOzVaqjzY-btVyyH2DbYS004",
                     "ss_surat"              : "1ISD0X0PMPK-jS1rSMx6UtzuqOg9Cdwmsb0SSOQ7HzhA",
                     "ss_tendik"             : "1Qa0c5uuNuALwE6RschBS-Uq2n0XxaK8xVQ5EBvRZz4M",
-                    "ss_master_induk"       : "1QC1Bt6ZqhYy5UKv_M8fUQX5LibwGBsr1nDxuHzk7LiU",
                     "ss_gallery"            : "1T8zMMVlyDBfRNWm7vOMIJTRPNST2KOVG0N6VQNdtjbU",
                     "ss_nilai_1"            : "1V3lU-LJ0xsI9HN95kIkOlYViMHhqJubhFW7VxtNuX_0",
                     "ss_nilai_2"            : "1bNFHMu0Z77wFig9tqMwGSyJACy6bu80a-w-2GNbUQ1s",
@@ -24,7 +23,26 @@
                     "exec_crud_3"           : "AKfycbxnTVcd6ZH4RGgFoc9TIdKZX6hmsaVFu1mcuwQexRdwjUrD2_boPDIOZ6_sE85eRhqO",
                     "exec_crud_4"           : "AKfycbxdm4FhrPoLffbG6MxVXvy5al8ue_xyFUNZay6AL0p25BOmz4_Af_abGp_ZjwISw6rgpA",
                     "exec_crud_5"           : "AKfycbwE5P5xz9rx7oo8NM2j8hWB_Gpdse9V7TDVIeCYhcYTuMbPm3GdWZcQ4WlEHAZFCOWdUA",
-                    "exec_crud_6"           : "AKfycbwE5P5xz9rx7oo8NM2j8hWB_Gpdse9V7TDVIeCYhcYTuMbPm3GdWZcQ4WlEHAZFCOWdUA"
+                    "exec_crud_6"           : "AKfycbwE5P5xz9rx7oo8NM2j8hWB_Gpdse9V7TDVIeCYhcYTuMbPm3GdWZcQ4WlEHAZFCOWdUA",
+                    
+                    "ss_master_induk"       : "1QC1Bt6ZqhYy5UKv_M8fUQX5LibwGBsr1nDxuHzk7LiU",
+                    "ss_induk_2829"         :"1UR2-sZamukFeco5FDLcgAR2ElX0t7VaolB2QHc9RjWc",
+                    "ss_induk_2728"         :"1BYlBi3CqN2powewF4NegoRE4NuIVgxMavH4lb7cvoqg",
+                    "ss_induk_2627"         :"1uKNoc_Iwtf8-SxG_mA6aezO_qGgVV90GvvtA4QEPdkg",
+                    "ss_induk_2526"         :"1uQISFu5BwgFWb08JYHeHnKiZd30YZcxMdp30_V1N4aY",
+                    "ss_induk_2425"         :"1D9FXC4rr3Jmw9ifAd3U5NgmDNdB46j7NRys9PED69kg",
+                    "ss_induk_2324"         :"1YSOCVKmFxUcMs9eSaV8uUMLyFPyzpv3INiozb8sWj78",
+                    "ss_induk_2223"         :"1GsvYdlBTwGX6_6vgSGUtfSg5iRlqsiTY8QnJzCqYbZE",
+                    "ss_induk_2122"         :"1URPIM22N6oC_z4HH6df5zYulL3u_73iyh23MaR2N_po",
+                    "ss_induk_2021"         :"1H7BigaYVwE-3ldC_bgtzZC_L2mFA1gmn7NUwmmcr3gU",
+                    "ss_induk_1920"         :"1EBBkniX1o0O2R0Y_MtZdhZUo2vb1jAW3lgG_gL_4BX4",
+                    "ss_induk_1819"         :"1HHgQn-UdpzqdITQilTQpzKjLdVevkuN-7LitOvsVAD4",
+                    "ss_induk_1718"         :"1eVDJI8ard7WCUF4cMsnLS2znQOdDyN8kiQKEm-Z2MEg",
+                    "ss_induk_1617"         :"1Pvc5G3Ui9KWCrS2SP1y_wLrObZp-m-YnUltoCVGsuoU",
+                    "ss_induk_1516"         :"1NsGMNfDGvcP4E6_c9wa5UEHCt8YLoFLYEcb7-Dnghws",
+                    "ss_induk_1415"         :"1wNIeJT3KNwwtzlMCXzIPN9abUK1YMIpsltXB0sUrvK8",
+                    "ss_induk_1314"         :"15tDxLwYWHVJaWFKJ7RZsMoYmSDouDBz8ckqVwRmxyYQ"
+                    
                     
                     
                 },

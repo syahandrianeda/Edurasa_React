@@ -6,8 +6,10 @@ import { namaTabSheetNilaiRaport } from "~/types/raport/nilai-raport-sheet-type"
 export function refrensiOlahNilaiRaportNeeded(rombel:string):DataSheetNeeeded[]{
     const dataSheetTab = defineDataInTab(rombel, namaTabSheetNilaiRaport);
     const dataAsal = defineCreateItemSoalNeeded(rombel);
+     const stting_Raport = defineDataInTab(rombel, 'setting_raport')
     return [
         ...dataAsal,
         dataSheetTab,
+        stting_Raport
     ]
 }

@@ -17,10 +17,10 @@ export default class AuthSiswaServiceImplements implements AuthSiswaServiceInter
 
     async login(token:string, type:string) {
         const user = await this.repo.login(token, type);
-        console.log('repository',{user})
+        
         if (user.success && user.data) {
             const currentData = DTOUserSiswa.fromResponAkun(user.data);
-            console.log(currentData)
+            
             saveSessionApp(currentData);
         } else {
             clearSessionApp();

@@ -3,6 +3,7 @@ import AppScriptSheet from "~/configs/appscript-sheet";
 import type { dataAbsensiTypeSlice } from "~/context-reduct/global-state/absensi-slice";
 import type { RootState } from "~/context-reduct/store";
 import type { DataSheetNeeeded } from "~/domain/enloaded/data-sheet-needed-type";
+import { getNumberFromString } from "~/lib/get-number";
 
 export interface ResultParamEnloade{
     unStated:DataSheetNeeeded[], 
@@ -33,6 +34,25 @@ export default class BuildParamLoaded{
             'nilai_4',
             'nilai_5',
             'nilai_6',
+
+            
+            'induk_1314',
+            'induk_1415',
+            'induk_1516',
+            'induk_1617',
+            'induk_1718',
+            'induk_1819',
+            'induk_1920',
+            'induk_2021',
+            'induk_2122',
+            'induk_2223',
+            'induk_2324',
+            'induk_2425',
+            'induk_2526',
+            'induk_2627',
+            'induk_2728',
+            'induk_2829',
+            
         ]
         this.sheetToBeParam = [];
         this.reqParam =[]
@@ -107,6 +127,7 @@ export default class BuildParamLoaded{
                     const foundRekapRemedialPengayaan = this.state.remdialPengayaan.data.find(s=>s.jenjang === jenjangNumber)
 
                     const foundSettingRaportJenjang = this.state.settingRaport.data.find(s=>s.jenjang === jenjangNumber);
+                    const foundNilaiRaport = this.state.nilaiRaport.data.find(s=>s.jenjang === jenjangNumber);
                     
                     if(!foundData){
                         if(tab.includes('respon_tagihan_')){
@@ -156,8 +177,23 @@ export default class BuildParamLoaded{
                         this.sheetToBeParam.push(sheet);
                         continue;
                     }
+                    if(!foundNilaiRaport){
+                        this.sheetToBeParam.push(sheet);
+                        continue;
+                    }
                     
 
+                }
+
+                if(sheetRequest.includes('induk_')){
+                    
+                    const tapel = getNumberFromString(sheetRequest);
+                    //** nanti buatkan state redux untuk buku induk */
+                    const foundtapel = this.state.bukuInduk.data.find(s=>s.tapel === tapel);
+                    if(!foundtapel){
+                        this.sheetToBeParam.push(sheet);
+                    }
+                    // if(found)
                 }
 
             }else{

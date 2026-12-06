@@ -13,7 +13,7 @@ export default class KoreksiGuruRepository extends AppScriptSheet implements Kor
     async update(param: Record<string, any>): Promise<ApiResponse<NilaiSiswaSheetType>> {
         try{
             const respon = await this.postBody(param);
-            console.log({respon})
+            
              if(respon.collections){
                 return respon.collections.map(this.responActionRead);
             }else{

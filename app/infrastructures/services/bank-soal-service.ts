@@ -55,9 +55,8 @@ export default class BanksoalService implements BankSoalServiceInterface{
             // filter: JSON.stringify({idbaris:3})
             // key_return: JSON.stringify(['idbaris'])
         }
-        console.log({param, parameter})
+        
         const respon = this.repo.update(parameter);
-        console.log(respon);
         return respon
         // return await this.repo.update(parameter)
     }

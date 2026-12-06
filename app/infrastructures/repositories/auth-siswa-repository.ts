@@ -24,13 +24,11 @@ export default class AuthSiswaRepository extends AppScriptSheet implements AuthS
               };
           this.paramSheetAkunTabSiswa=param;
           const data = await this.postBody(this.paramSheetAkunTabSiswa);
-          console.log('authRepository',{data})
+          
         //   return this.responLoginSuccess(data);
           return data;
 
-        // }catch(er){
-        //     console.log(er)
-        // }
+       
     }
     
     responLoginSuccess(respon: Record<string, any>): ApiResponse<AkunSiswaSheet> {

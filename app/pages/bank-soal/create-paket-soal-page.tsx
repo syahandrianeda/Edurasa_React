@@ -25,6 +25,7 @@ import { toast } from "sonner";
 import DispatchingResponseToStore from "~/lib/dispatching-response-to-store";
 import { getSessionRombel } from "~/infrastructures/session-storage/rombel-session";
 import { createInitialSetting } from "./intialPaketSoal";
+import { ShowToasterError, ShowToasterSuccess } from "~/lib/toaster";
 
 
 
@@ -177,6 +178,17 @@ export default function CreatePaketSoalPage(){
         actions.open('PREVIEW KUNCI JAWABAN PAKET SOAL', paketSoal, {closeOnOutsideClick:false})
         
     }
+    const handleSaveDraft = useCallback(()=>{
+            if(paketSoal){
+                saveDraft(paketSoal);
+                ShowToasterSuccess('Berhasil menyimpan draft')
+            }else{
+                // alert('Draft belum siap')}
+                ShowToasterError('Draft belum siap')
+                
+            }
+         } ,[paketSoal, saveDraft])
+                        
     
     return (
         <div className="p-1">
@@ -303,15 +315,7 @@ export default function CreatePaketSoalPage(){
                     </ButtonCommitAwesome>
                 </TooltipComp>
                 <TooltipComp content="Jadikan Draft, Anda tinggal kerjakan nanti">
-                    <ButtonCommitAwesome labelButton="Draft" className="px-4 py-0 mb-2" onClick={()=>{
-                        if(paketSoal){
-                            saveDraft(paketSoal)
-                            
-                        }else{
-                            alert('Draft belum siap')}
-                            
-                        } 
-                        }>
+                    <ButtonCommitAwesome labelButton="Draft" className="px-4 py-0 mb-2" onClick={handleSaveDraft}>
                             <SaveIcon size={14}/></ButtonCommitAwesome>
                 </TooltipComp>
             </div>

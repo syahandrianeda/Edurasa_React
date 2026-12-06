@@ -1,5 +1,4 @@
 import type { controlDropdownKelas } from "~/components/dropdowns/rombel-dropdown";
-import { sheetKurikulum_settingPredikat } from "~/domain/enloaded/intial-enloaded/by-sheet/kurikulum";
 import type { Route } from "./+types/setting-titimangsa-raport-route";
 import SettingTitimangsaRaportPage from "~/pages/raport/setting-titimangsa-raport-page";
 import { refrensiSettingDeskripsiNeeded } from "~/domain/enloaded/intial-enloaded/by-route-page/kurikulum/refrensi-setting-deskripsi-needed";

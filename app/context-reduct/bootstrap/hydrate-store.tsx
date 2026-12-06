@@ -270,6 +270,11 @@ export function hydratePreloadedState(): Partial<RootState> {
       data:[],
       name:'nilai_raport',
       loaded:false
+    },
+    bukuInduk: {
+      data:[],
+      name:'bukuInduk',
+      loaded:false
     }
 
 

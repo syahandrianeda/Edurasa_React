@@ -1,9 +1,7 @@
 import type { controlDropdownKelas } from "~/components/dropdowns/rombel-dropdown";
-import { sheetKurikulum_settingPredikat } from "~/domain/enloaded/intial-enloaded/by-sheet/kurikulum";
 import type { Route } from "./+types/olah-nilai-raport-route";
 import { ConfigToolbarOlahNilai } from "~/controllers/raport/toolbar/config-toolbar-olah-nilai";
 import OlahRekapNilaiRaportPage from "~/pages/raport/olah-nilai-raport-page";
-import { defineCreateItemSoalNeeded } from "~/domain/enloaded/intial-enloaded/by-route-page/banksoal/create-item-soal-needed";
 import { useAppSelector } from "~/context-reduct/hook";
 import { useFilterContext } from "~/components/toolbars/state-toolbar/state-toolbar";
 import { DataSiswaAktifWithValidation } from "~/context-reduct/selectores/data-siswa-aktif";
@@ -13,9 +11,9 @@ import type { DataRekapRaportOlahNilaiView } from "~/domain/raport/types/rekap-r
 import OlahNilaiRekapRaportBuilder from "~/domain/raport/infrastructures/builder/OlahNilaiRekapRaportBuilder";
 import { useMemo } from "react";
 import { MapelRaportCurrentRombel } from "~/context-reduct/selectores/mapel-rombel-selector";
-import { refrensiSettingDeskripsiNeeded } from "~/domain/enloaded/intial-enloaded/by-route-page/kurikulum/refrensi-setting-deskripsi-needed";
 import { refrensiOlahNilaiRaportNeeded } from "~/domain/enloaded/intial-enloaded/by-route-page/kurikulum/olah-nilai-raport";
 import { NilaiRaportCurrentRombelSelector } from "~/context-reduct/selectores/nilai-raport-selector";
+import { CurrentSettingRaportRombel } from "~/context-reduct/selectores/setting-raport-selector";
 
 
 export function meta({matches}: Route.MetaArgs) {
@@ -64,6 +62,7 @@ export default function SettingPredikatRaportRoute() {
     const instancPaketSoal = useAppSelector(InstanceDataTagihanPenilaianSector)
     const mapelRaport = useAppSelector(MapelRaportCurrentRombel);
     const nilaiRaportSheetApp = useAppSelector(NilaiRaportCurrentRombelSelector);
+     const settingRaportServer = useAppSelector(CurrentSettingRaportRombel);
     
     const dataNilaiRaportAsal = useMemo(()=>{
         if(!instancPaketSoal) return {raportAsal:[], raportSiap:[]};
@@ -79,7 +78,7 @@ export default function SettingPredikatRaportRoute() {
             raportSiap
         }
     }, [instancPaketSoal, dataSiswa, mapelRaport,nilaiRaportSheetApp])
-
+    
     return(
         <OlahRekapNilaiRaportPage 
             sourceRekapRaport={value?.extra?.sourceRekapRaport ?? 'raportSiap'} 
@@ -87,6 +86,7 @@ export default function SettingPredikatRaportRoute() {
             dataSiswa={dataSiswa ?? []}
             raportAsal={dataNilaiRaportAsal.raportAsal}
             raportSheet={dataNilaiRaportAsal.raportSiap}
+            settingRaport={settingRaportServer}
         />
         
     )

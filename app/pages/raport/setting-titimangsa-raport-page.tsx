@@ -68,7 +68,7 @@ export default function SettingTitimangsaRaportPage(){
                 success:(dataRespon)=>{
                     const {success, data, detailResponse} = dataRespon;
                     DispatchingResponseToStore(success, data as unknown as SettingRaportSheetType[], detailResponse!, rombel );
-                    console.log({dataRespon});
+                    
                     return 'Berhasil menyimpan data';
                 },
                 error:(err)=>err

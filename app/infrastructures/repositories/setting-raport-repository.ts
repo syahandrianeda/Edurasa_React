@@ -25,7 +25,7 @@ export default class SettingRaportRepository extends AppScriptSheet implements S
             }
             this.createSheetNilaiTabSettingRaport(param.rombel, paramUpdate);
             const respon =  await this.postBody(this.sheetNilaiTabSettingRaport);
-            console.log('repository',{respon})
+            
             return this.responActionRead(respon)
 
         }catch(er){
