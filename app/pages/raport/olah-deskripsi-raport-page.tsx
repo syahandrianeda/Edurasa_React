@@ -20,6 +20,8 @@ import { functionGetDescriptionString, type DataSettingOlahDeskripsiType, type S
 import type { SettingPredikatSheetType } from "~/types/raport/predikat-raport-type"
 import { useImmer } from "use-immer"
 import ButtonSaveAwesome from "~/components/button-awesome/save-button"
+import { isEqualArrayObject } from "~/lib/isEqualArrayObject"
+import BadgeSourceSetting from "./comp/badge-source-setting"
 
 type Props = {
     siswa:SiswaWithValidation[],
@@ -86,9 +88,12 @@ export default function OlahDeskripsiRaportPage({siswa, rombel, raportAsal, rapo
             const kompetensiMaks = foundDeskripsiAsal?.find(s=>s.isMax)
             const kompetensiMin = foundDeskripsiAsal?.find(s=>s.isMin);
             const deskripsi = functionGetDescriptionString(kompetensiMaks?.predikat ?? '',  kompetensiMaks?.description ?? '',  kompetensiMin?.predikat ?? '',kompetensiMin?.description ?? '')
-            const data:SettingMapelDeskripsi = (dataSiap?.id_max === null && dataSiap?.id_min == null) ? Object.assign({},dataSiap, {
-                idMax: kompetensiMaks?.id ?? null,
-                idMin: kompetensiMin?.id ?? null,
+            const hasNoCompetencySelection =
+                (dataSiap?.id_max === null || dataSiap?.id_max === undefined) &&
+                (dataSiap?.id_min === null || dataSiap?.id_min === undefined);
+            const data:SettingMapelDeskripsi = hasNoCompetencySelection ? Object.assign({},dataSiap, {
+                id_max: kompetensiMaks?.id ?? null,
+                id_min: kompetensiMin?.id ?? null,
                 predikat_max: kompetensiMaks?.predikat ?? '',
                 predikat_min: kompetensiMin?.predikat ?? '',
                 description_max: kompetensiMaks?.description ?? '',
@@ -117,8 +122,16 @@ export default function OlahDeskripsiRaportPage({siswa, rombel, raportAsal, rapo
         setUpdateDeskripsi(initialUpdateRaport)
     }, [initialUpdateRaport, setUpdateDeskripsi])
     console.log({initialUpdateRaport, sourceRaportAsal,  raportAsal});
+    const   statusSaveServer  =  !updateDeskripsi.every(s=>s.idbaris === 0)  && 
+                            isEqualArrayObject(initialUpdateRaport, updateDeskripsi)  && updateDeskripsi.every(s=>s.deskripsiExist)
+    const  onSubmit  =  ()=> {
+
+        console.log(updateDeskripsi)
+        alert (' Maaf, fitur segera launching')
+    }
     return (
         <div className="p-1 relative">
+            <BadgeSourceSetting isFromServer={statusSaveServer} className="sticky top-14 z-50"/>
             <div className="h-full mb-7">
                 <h3 className="text-2xl mb-0 text-center uppercase font-extrabold">Pengolahan Predikat dan Deskripsi Raport</h3>
                 <h3 className="text-xl mb-0 text-center uppercase font-extrabold">Mata Pelajaran {mapel?.nama_mapel ?? '(Silakan Pilih Mapel)'} </h3>
@@ -126,7 +139,7 @@ export default function OlahDeskripsiRaportPage({siswa, rombel, raportAsal, rapo
                 <div className="mb-7">
                     <RefrensiDeskripsiOlehTagihan sourceRaportAsal={sourceRaportAsal}/>
                 </div>
-                <TableOlahDeskripsi data={updateDeskripsi} setData={setUpdateDeskripsi} optionPredikat={settingPredikat}/>
+                <TableOlahDeskripsi data={updateDeskripsi}  optionDeskripsi ={sourceRaportAsal?.resource_description  ??[]} setData={setUpdateDeskripsi} optionPredikat={settingPredikat}/>
             </div>
             <div className="border print:hidden z-50 sticky bottom-0 flex flex-row justify-evenly items-center rounded-t-xl p-2 bg-linear-to-b from-sky-400 via-rose-200 to-purple-500 gap-2">
                 <RadioGroup 
@@ -161,7 +174,7 @@ export default function OlahDeskripsiRaportPage({siswa, rombel, raportAsal, rapo
                     />
                 </div>
                 <div className="w-full border border-black">
-                     <ButtonSaveAwesome className="px-4 py-0" labelButton="Simpan" />
+                     <ButtonSaveAwesome className="px-4 py-0" labelButton="Simpan" onClick={onSubmit}/>
                 </div>
             </div>
         </div>
