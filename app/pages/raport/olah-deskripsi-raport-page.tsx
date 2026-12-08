@@ -79,9 +79,10 @@ export default function OlahDeskripsiRaportPage({siswa, rombel, raportAsal, rapo
     const initialUpdateRaport:DataSettingOlahDeskripsiType[] = useMemo(()=>{
         // if(!mapel) return []
         
-        return siswa.map(m=>{
-            const {data:dataCurrentSiswa, validation} = m;
-            const foundDeskripsiAsal = sourceRaportAsal?.refrence_descriptionMapper?.get(m.data.id)
+        return mapelRaport.find(s=>s.kode === mapel?.kode)?.data_students.map(mapelr=>{
+            const findSiswa  = siswa.find(s=>s.data.id === mapelr.id)!
+            const {data:dataCurrentSiswa, validation} = findSiswa;
+            const foundDeskripsiAsal = sourceRaportAsal?.refrence_descriptionMapper?.get(dataCurrentSiswa.id)
             const foundDataDeskripsiCurrentSiswa = raportSiap.find(s=>s.idsiswa === dataCurrentSiswa.id);//?.dataDeskripsi;
             const dataSiap:SettingMapelDeskripsi = { mapel: mapel||undefined, kompetensi_selected:kompetensiSelected,  ...foundDataDeskripsiCurrentSiswa?.dataDeskripsi?.find(s=>s.kode === mapel?.kode)!} ;
             const deskripsiExist = !(dataSiap?.id_max === null && dataSiap?.id_min == null);
@@ -106,14 +107,14 @@ export default function OlahDeskripsiRaportPage({siswa, rombel, raportAsal, rapo
 
             
             return {
-                siswa:m,
+                siswa:findSiswa,
                 data,//:foundDataDeskripsiCurrentSiswa
                 idbaris: foundDataDeskripsiCurrentSiswa?.idbaris ?? 0,
                 foundDeskripsiAsal,
                 deskripsiExist,
                 getDescriptionRaport:functionGetDescriptionString
             }
-        })
+        })  ?? [];
     }, [mapelRaport, raportSiap, siswa, kompetensiSelected, mapel, sourceRaportAsal?.refrence_descriptionMapper]);
 
     const [updateDeskripsi, setUpdateDeskripsi] = useImmer<DataSettingOlahDeskripsiType[]>(initialUpdateRaport)
@@ -173,7 +174,7 @@ export default function OlahDeskripsiRaportPage({siswa, rombel, raportAsal, rapo
 
                     />
                 </div>
-                <div className="w-full border border-black">
+                <div className="w-full flex justify-center flex-row">
                      <ButtonSaveAwesome className="px-4 py-0" labelButton="Simpan" onClick={onSubmit}/>
                 </div>
             </div>
