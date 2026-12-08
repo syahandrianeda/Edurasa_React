@@ -19,6 +19,7 @@ import type { SiswaType } from "~/types/siswa"
 import { functionGetDescriptionString, type DataSettingOlahDeskripsiType, type SettingMapelDeskripsi } from "~/domain/raport/types/olah-deskripsi/setting-olah-deskripsi"
 import type { SettingPredikatSheetType } from "~/types/raport/predikat-raport-type"
 import { useImmer } from "use-immer"
+import ButtonSaveAwesome from "~/components/button-awesome/save-button"
 
 type Props = {
     siswa:SiswaWithValidation[],
@@ -37,7 +38,7 @@ export default function OlahDeskripsiRaportPage({siswa, rombel, raportAsal, rapo
     const intialKodeMapel = isGuruMapel ? user.kode_mapel_ampu : 'PKN';
     const initialMapel = mapelRaport.find(s=>s.kode === intialKodeMapel);
     const initialKompetensiSelected = setting?.refrensi_deskripsi_mapel?.find(s=>s.kode_mapel === intialKodeMapel)?.kompetensi ?? 'tp';
-    const initialRaportAsal = raportAsal.find(s=>s.mapel.kode === intialKodeMapel);
+    // const initialRaportAsal = raportAsal.find(s=>s.mapel.kode === intialKodeMapel);
     const initialOptionsControl = isGuruMapel ? mapelRaport.filter(s=>s.kode === intialKodeMapel): mapelRaport;
     const [mapel, setMapel] = useState<jp_mapelApp|null>(initialMapel||null);
     
@@ -125,7 +126,7 @@ export default function OlahDeskripsiRaportPage({siswa, rombel, raportAsal, rapo
                 <div className="mb-7">
                     <RefrensiDeskripsiOlehTagihan sourceRaportAsal={sourceRaportAsal}/>
                 </div>
-                <TableOlahDeskripsi data={updateDeskripsi}/>
+                <TableOlahDeskripsi data={updateDeskripsi} setData={setUpdateDeskripsi} optionPredikat={settingPredikat}/>
             </div>
             <div className="border print:hidden z-50 sticky bottom-0 flex flex-row justify-evenly items-center rounded-t-xl p-2 bg-linear-to-b from-sky-400 via-rose-200 to-purple-500 gap-2">
                 <RadioGroup 
@@ -159,7 +160,9 @@ export default function OlahDeskripsiRaportPage({siswa, rombel, raportAsal, rapo
 
                     />
                 </div>
-                <div className="w-full border border-black">Hello</div>
+                <div className="w-full border border-black">
+                     <ButtonSaveAwesome className="px-4 py-0" labelButton="Simpan" />
+                </div>
             </div>
         </div>
     )

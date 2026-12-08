@@ -25,9 +25,10 @@ export interface DataSettingOlahDeskripsiType {
     idbaris:number,
     deskripsiExist:boolean
 }
-
-export function functionGetDescriptionString(predikatMax:string, deskripsiMax:string, predikatMin:string, deskripsiMin:string):string{
-    const text1 = `Mencapai kompetensi dengan `;
-    const sparatorText =` dalam hal `
-    return text1 + predikatMax + sparatorText + deskripsiMax+',\r ' + predikatMin + sparatorText + deskripsiMax
+export const textPrefixDeskripsi = `Mencapai kompetensi dengan `;
+export const textSparatorDeskripsi = ` dalam hal `;
+export function functionGetDescriptionString(predikatMax:string, deskripsiMax:string, predikatMin:string, deskripsiMin:string):string {
+                 
+     
+    return textPrefixDeskripsi + predikatMax +  textSparatorDeskripsi + deskripsiMax+',\r ' + predikatMin +  textSparatorDeskripsi + deskripsiMin
 }

@@ -2,11 +2,16 @@ import { TdEdura, ThEdura, TRowEdura } from "~/components/tabels/tabel-component
 import TableWithScrolling from "~/components/tabels/table-with-scrolling"
 import type { SiswaWithValidation } from "~/context-reduct/selectores/data-siswa-aktif"
 import type { DataSettingOlahDeskripsiType } from "~/domain/raport/types/olah-deskripsi/setting-olah-deskripsi"
+import { VisualisasiPengolahanTeksDeskripsi } from "./visualisasi-pengolahan-teks-deskripsi"
+import type { Updater } from "node_modules/use-immer/dist/index.mjs"
+import type { SettingPredikatType } from "~/types/raport/predikat-raport-type"
 
 type Props = {
-    data:DataSettingOlahDeskripsiType[]
+    data:DataSettingOlahDeskripsiType[],
+    setData : Updater<DataSettingOlahDeskripsiType[]>,
+    optionPredikat :  SettingPredikatType[]
 }
-export default function TableOlahDeskripsi({data}:Props){
+export default function TableOlahDeskripsi({data, setData}:Props){
     return (
         <TableWithScrolling className="text-[10px]">
             <thead>
@@ -31,12 +36,23 @@ export default function TableOlahDeskripsi({data}:Props){
                         <TRowEdura key={itemData.idbaris +"_"+iData}>
                             <TdEdura className="text-center">{iData+1}</TdEdura>
                             <TdEdura>{itemData.siswa.data.pd_nama}</TdEdura>
-                            <TdEdura>{itemData.data.nilai_raport}</TdEdura>
-                            <TdEdura>{itemData.data.predikat_max}</TdEdura>
+                            <TdEdura className="text-center font-bold">{itemData.data.nilai_raport}</TdEdura>
+                            <TdEdura>
+
+                                {itemData.data.predikat_max}
+                            </TdEdura>
                             <TdEdura className="text-wrap max-w-24 truncate">{itemData.data.description_max}</TdEdura>
                             <TdEdura>{itemData.data.predikat_min}</TdEdura>
                             <TdEdura className="text-wrap max-w-24 truncate">{itemData.data.description_min}</TdEdura>
-                            <TdEdura className="text-wrap max-w-24 truncate text-[8px]">{itemData.data.deskripsi}</TdEdura>
+                            <TdEdura className="text-wrap max-w-24 truncate text-[8px]">
+                                 <VisualisasiPengolahanTeksDeskripsi
+                                    predikatMax= {itemData.data.predikat_max}
+                                    predikatMin= {itemData.data.predikat_min}
+                                    deskripsiMaks= {itemData.data.description_max ??''}
+                                    deskripsiMin= {itemData.data.description_min ??''}
+                                    />
+                                
+                            </TdEdura>
                         </TRowEdura>
                     )
                 }
