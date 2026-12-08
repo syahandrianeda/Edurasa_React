@@ -1,4 +1,6 @@
-import type { TitimangsaRaportBukuInduk, TitimangsaRaportBukuIndukSheet } from "../buku-induk/buku-induk-sheet-type";
+import type { TypeStrukturRefrenceDescription } from "~/domain/raport/types/TypeStrukturRefrenceDescription";
+import type { DeskripsiMapelIndukType, NilaiMapelIndukType, PredikatMapelIndukType, TitimangsaRaportBukuInduk, TitimangsaRaportBukuIndukSheet } from "../buku-induk/buku-induk-sheet-type";
+import type { KompetensiTerrendahIndukType, KompetensiTertitnggiIndukType, PredikatTerendahKompetensiIndukType, PredikatTertinggiKompetensiIndukType } from "../buku-induk/PredikatTertinggiKompetensiIndukType";
 import type { InterfaceMapel } from "../mapel/mapel"
 
 /** tipe data yang ditujukan untk spreadsheet nilai masing-masing jenjang pada tab 'nilai_raport' */
@@ -22,15 +24,44 @@ export interface NilaiKeyMapel{
     [key: InterfaceMapel['kode']] : number|null|undefined
 }
 
+export interface DataDeskripsiRaportSheetType extends NilaiMapelIndukType, PredikatMapelIndukType,PredikatTertinggiKompetensiIndukType,
+    PredikatTerendahKompetensiIndukType,
+    KompetensiTertitnggiIndukType,
+    KompetensiTerrendahIndukType, DeskripsiMapelIndukType {
 
-export interface NilaiRaportSheetType extends IdentitasRaport, SemesterTapelRaport,TitimangsaRaportBukuIndukSheet{
-    idbaris:number,
-    [key: InterfaceMapel['kode']] : number|string
+    }
+
+export interface NilaiRaportSheetType extends 
+    IdentitasRaport, 
+    SemesterTapelRaport,
+    TitimangsaRaportBukuIndukSheet,
+    // Partial<NilaiMapelIndukType>,
+    Partial<DataDeskripsiRaportSheetType>
+    {
+        idbaris:number,
+        
+}
+
+export interface DeskripsiRaportAppType {
+    kode: string,
+    nilai_raport:number|null,
+    id_max:number|null,
+    id_min:number|null,
+    predikat_max:string,
+    predikat_min:string,
+    description_max?:string,
+    description_min?:string,
+    kompetensi_type?:TypeStrukturRefrenceDescription
+    predikat_mapel:string,
+    deskripsi:string
 }
 export interface NilaiRaportAppType extends Omit<IdentitasRaport, 'tanggallahir'>, SemesterTapelRaport, Partial<TitimangsaRaportBukuInduk>{
     idbaris:number,
     tanggallahir: Date|null,
+    /** dataNilai adalah data yang ada dimana key dan value sama persis seperti di spreadsheet nilai raport,  */
     dataNilai?:NilaiKeyMapel,
+    dataDeskripsiSpreadSheet?:Partial<DataDeskripsiRaportSheetType>,
+    dataDeskripsi?:DeskripsiRaportAppType[]
     
 
 }

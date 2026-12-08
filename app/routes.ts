@@ -142,6 +142,7 @@ export default [
                     route('setting-titimangsa','routes/raport/setting-titimangsa-raport-route.tsx'),
                     route('olah-nilai-raport','routes/raport/olah-nilai-raport-route.tsx'),
                     route('nilai-raport-perbandingan','routes/raport/nilai-raport-perbandingan-route.tsx'),
+                    route('olah-deskripsi-raport','routes/raport/olah-deskripsi-raport-route.tsx'),
                 ])
             ]),
             layout("layouts/sub-layouts/sub-tabungan-siswa.tsx",[

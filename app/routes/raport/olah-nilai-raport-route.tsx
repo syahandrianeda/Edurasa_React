@@ -57,12 +57,12 @@ export function clientLoader({}:Route.ComponentProps){
 
 
 export default function SettingPredikatRaportRoute() {
-    const dataSiswa = useAppSelector(DataSiswaAktifWithValidation)
     const {value} = useFilterContext<SourceOlahRaportContextSelected>();
+    const dataSiswa = useAppSelector(DataSiswaAktifWithValidation)
     const instancPaketSoal = useAppSelector(InstanceDataTagihanPenilaianSector)
-    const mapelRaport = useAppSelector(MapelRaportCurrentRombel);
     const nilaiRaportSheetApp = useAppSelector(NilaiRaportCurrentRombelSelector);
-     const settingRaportServer = useAppSelector(CurrentSettingRaportRombel);
+    const settingRaportServer = useAppSelector(CurrentSettingRaportRombel);
+    const mapelRaport = useAppSelector(MapelRaportCurrentRombel);
     
     const dataNilaiRaportAsal = useMemo(()=>{
         if(!instancPaketSoal) return {raportAsal:[], raportSiap:[]};

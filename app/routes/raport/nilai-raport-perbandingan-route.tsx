@@ -32,7 +32,7 @@ export function clientLoader({}:Route.ComponentProps){
         
 
     return {
-        titleTambahan:'Olah Nilai',
+        titleTambahan:'Olah Nilai Perbandingan',
         controlKelas: settingRombel,
         toolbarTabs: undefined,// ConfigToolbarDesainPraSoal,//ConfigToolbarSelectMapel
         showExport:false,

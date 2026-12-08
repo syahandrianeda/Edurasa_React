@@ -5,6 +5,7 @@ import {
 } from "lucide-react";
 import { Button } from "../ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
+import { cn } from "~/lib/utils";
 
 type SelectionNavigatorProps<T> = {
   options: T[];
@@ -12,6 +13,9 @@ type SelectionNavigatorProps<T> = {
   getValue: (item: T) => string;
   getLabel: (item: T) => string;
   onValueChange: (item: T) => void;
+  classNames?:string
+  className?:string
+  placeholder?:string
 };
 
 export function SelectionNavigator<T>({
@@ -19,6 +23,9 @@ export function SelectionNavigator<T>({
   value,
   getValue,
   getLabel,
+  classNames,
+  className,
+  placeholder,
   onValueChange,
 }: SelectionNavigatorProps<T>) {
   const currentIndex = options.findIndex( (item) => value !== null && getValue(item) === getValue(value) );
@@ -40,7 +47,7 @@ export function SelectionNavigator<T>({
   };
 
   return (
-    <div className="flex items-center gap-2 w-full">
+    <div className={cn("flex items-center gap-2 w-full",classNames)}>
       <Button
         type="button"
         variant="outline"
@@ -57,9 +64,10 @@ export function SelectionNavigator<T>({
         }
         onValueChange={handleSelect}
         disabled={options.length === 0}
+        
       >
-        <SelectTrigger className="flex-1 bg-white dark:text-black">
-          <SelectValue placeholder="Pilih data" />
+        <SelectTrigger className={cn("flex-1 bg-white dark:text-black", className)}>
+          <SelectValue placeholder={placeholder ?? "Pilih data"} />
         </SelectTrigger>
 
         <SelectContent>

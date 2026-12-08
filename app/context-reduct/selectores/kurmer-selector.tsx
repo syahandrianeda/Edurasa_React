@@ -8,6 +8,7 @@ import OrmKurikulum from "~/domain/kurikulum/orm-kurikulum";
 import { getNumberFromString } from "~/lib/get-number";
 import { DtoMapelAllSelector } from "./mapel-selector";
 import { getSessionRombel } from "~/infrastructures/session-storage/rombel-session";
+import getFaseByRombel from "~/lib/get-fase-by-rombel";
 
 // export const KurmerPureSelector = (state:RootState)=>state.kurmer;
 
@@ -48,7 +49,8 @@ export const KurmerDtoSelector = createSelector(
             atp: DTOAtp.arrayFromSheet(atp)
         } as resourcesKurikulum
     }
-)
+);
+
 export const DataKurikulumSelector = createSelector(
     [
         KurmerDtoSelector,
@@ -59,6 +61,7 @@ export const DataKurikulumSelector = createSelector(
     }
     
 )
+
 export const PropertyKurikulumMapelAktifSelector = createSelector(
     [
         DataKurikulumSelector,
@@ -72,6 +75,28 @@ export const PropertyKurikulumMapelAktifSelector = createSelector(
             ...data.find(s=>s.mapel_kode === kode),
             currentFase:data.find(s=>s.mapel_kode === kode)?.fase.find(s=>s.memberJenjang.includes(jenjang))
         } as currentFase
+    }
+    
+    
+)
+
+export const PropertyKurikulumCurrentJenjang= createSelector(
+    [
+        DataKurikulumSelector,
+        (state:RootState)=>state.fokusRombel.value
+    ],
+    (data,kelas)=>{
+        const kelasLocal = getSessionRombel();
+        const namaFase = getFaseByRombel(kelas ?? '')
+        const jenjang = getNumberFromString(kelas??kelasLocal);
+        // data.filter(s=>s.fase.some(j=>j.faseName === namaFase && j.memberJenjang.includes(jenjang)))
+        return data.map(kurikulum=>{
+            const fase = kurikulum.fase.filter(fase=>fase.faseName === namaFase);
+            return {
+                ...kurikulum,
+                fase
+            }
+        })
     }
     
     

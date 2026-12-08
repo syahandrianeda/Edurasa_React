@@ -1,4 +1,4 @@
-import type { NilaiKeyMapel, NilaiRaportAppType, NilaiRaportSheetType } from "~/types/raport/nilai-raport-sheet-type";
+import type { DataDeskripsiRaportSheetType, DeskripsiRaportAppType, NilaiKeyMapel, NilaiRaportAppType, NilaiRaportSheetType } from "~/types/raport/nilai-raport-sheet-type";
 import { resolveDate, resolveNumber, resolveString } from "./_resolver";
 import { KoleksiMapel } from "~/domain/mapel/koleksi-mapel";
 import { formatDateSheet } from "~/lib/date-helper";
@@ -6,12 +6,16 @@ import type { SiswaWithValidation } from "~/context-reduct/selectores/data-siswa
 import type { DataRekapRaportOlahNilaiView } from "~/domain/raport/types/rekap-raport-olah-nilai-view";
 import { currentTapel, currentTapelProperties } from "~/lib/current-tapel";
 import type { SettingRaportAppType } from "~/types/raport/setting-raport-type";
+import getOrCreateMap from "~/lib/getOrCreateMapper";
+import DtoNilaiPengetahuanRaport from "./dto-nilai-pengetahuan-raport";
 
 export default class DtoNilaiRaport{
 
     static fromSheetToNilaiRaportApp(data:NilaiRaportSheetType):NilaiRaportAppType{
 
         const dataNilai = DtoNilaiRaport.getDataNilai(data);
+        const dataDeskripsi:DeskripsiRaportAppType[]=  DtoNilaiPengetahuanRaport.fromSheetToDataRaportAppType(data)
+        const dataDeskripsiSpreadSheet:Partial<DataDeskripsiRaportSheetType>|undefined = DtoNilaiPengetahuanRaport.fromSheetToDataDeskripsiRaportSheetType(data);
         const TITIMANGSA_RAPORT = resolveDate(data.TITIMANGSA_RAPORT) || undefined;
         
         return {
@@ -26,7 +30,9 @@ export default class DtoNilaiRaport{
             tempatlahir: resolveString(data.tempatlahir),
             tanggallahir:resolveDate(data.tanggallahir),
             dataNilai,
-            TITIMANGSA_RAPORT
+            dataDeskripsiSpreadSheet,
+            dataDeskripsi,
+            TITIMANGSA_RAPORT,
         }
     }
     
@@ -54,12 +60,11 @@ export default class DtoNilaiRaport{
 
         return;
     }
-
     static fromNilaiRaportAppToNilaiRaportSheet(data:NilaiRaportAppType):NilaiRaportSheetType{
         const spreadNilai = data.dataNilai
             ? Object.fromEntries(Object.entries(data.dataNilai))
             : undefined
-        // const spreadNilai = this.getDataNilai(data)
+        const spreadDeskripsiPengetahuan = data.dataDeskripsiSpreadSheet && Object.fromEntries(Object.entries(data.dataDeskripsiSpreadSheet));
         const TITIMANGSA_RAPORT = formatDateSheet(data.TITIMANGSA_RAPORT)
         return {
             idbaris: data.idbaris,
@@ -74,8 +79,8 @@ export default class DtoNilaiRaport{
             tapelshort: data.tapelshort,
             TITIMANGSA_RAPORT,
 
-            ...spreadNilai
-
+            ...spreadNilai,
+            ...spreadDeskripsiPengetahuan
         }
     }
     static arrayFromNilaiRaportAppToNilaiRaportSheet(data:NilaiRaportAppType[]):NilaiRaportSheetType[]{
@@ -130,8 +135,7 @@ export default class DtoNilaiRaport{
                 nisn,
                 tempatlahir,
                 tanggallahir,
-                dataNilai
-
+                dataNilai,
             }
         });
     }
@@ -168,10 +172,15 @@ export default class DtoNilaiRaport{
              * sebarkan datanilai
              */
             const sebaranMapeldataNilai: NilaiKeyMapel = Object.create(null);
+            const sebaranDeskripsi:DeskripsiRaportAppType = Object.create(null);
             m.dataNilai.filter(s=>s.asMember).forEach(m=>{
-                sebaranMapeldataNilai[m.mapel.kode] = (typeof m.nilai === 'number') ? Math.round(m.nilai) : m.nilai
+                const keyKode = m.mapel.kode;
+                const kk = m.mapel.kode
+                sebaranMapeldataNilai[m.mapel.kode] = (typeof m.nilai === 'number') ? Math.round(m.nilai) : m.nilai;
+
             })
             const dataNilai:NilaiKeyMapel|undefined = Object.keys(sebaranMapeldataNilai).length === 0 ? undefined : sebaranMapeldataNilai;
+            
             return {
                 idbaris,
                 semester: semesterNumber as number,
@@ -184,7 +193,8 @@ export default class DtoNilaiRaport{
                 tempatlahir,
                 tanggallahir,
                 dataNilai,
-                TITIMANGSA_RAPORT
+                TITIMANGSA_RAPORT,
+                
 
             }
         });
@@ -240,8 +250,6 @@ export default class DtoNilaiRaport{
                 tempatlahir,
                 tanggallahir,
                 dataNilai,
-                
-
             }
         });
 
