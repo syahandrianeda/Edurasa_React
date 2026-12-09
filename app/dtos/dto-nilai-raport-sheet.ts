@@ -64,7 +64,7 @@ export default class DtoNilaiRaport{
         const spreadNilai = data.dataNilai
             ? Object.fromEntries(Object.entries(data.dataNilai))
             : undefined
-        const spreadDeskripsiPengetahuan = data.dataDeskripsiSpreadSheet && Object.fromEntries(Object.entries(data.dataDeskripsiSpreadSheet));
+        // const spreadDeskripsiPengetahuan = data.dataDeskripsiSpreadSheet && Object.fromEntries(Object.entries(data.dataDeskripsiSpreadSheet));
         const TITIMANGSA_RAPORT = formatDateSheet(data.TITIMANGSA_RAPORT)
         return {
             idbaris: data.idbaris,
@@ -80,7 +80,7 @@ export default class DtoNilaiRaport{
             TITIMANGSA_RAPORT,
 
             ...spreadNilai,
-            ...spreadDeskripsiPengetahuan
+            // ...spreadDeskripsiPengetahuan
         }
     }
     static arrayFromNilaiRaportAppToNilaiRaportSheet(data:NilaiRaportAppType[]):NilaiRaportSheetType[]{

@@ -1,4 +1,4 @@
-import type { NilaiKeyMapel, NilaiRaportAppType } from "~/types/raport/nilai-raport-sheet-type";
+import type { DataDeskripsiRaportSheetType, NilaiKeyMapel, NilaiRaportAppType } from "~/types/raport/nilai-raport-sheet-type";
 import type { SettingRaportAppType } from "~/types/raport/setting-raport-type";
 import type { DataItemNilaiRaport, HalamanIsiRaportType, KelompokDataItemNilaiRaport } from "../../types/halaman-raport/HalamanIsiRaportType";
 import type { SiswaType } from "~/types/siswa";
@@ -17,7 +17,7 @@ export default class HalamanIsiRapotBuilder{
             const result:HalamanIsiRaportType = Object.create(null);
             
             const foundDataNilai = nilaiRaportAppType.find(s=>s.idsiswa === siswa.id);
-            const dataItemRaport = this.buildDataItemNilaiRaport(siswa,mapelRombel, foundDataNilai?.dataNilai)
+            const dataItemRaport = this.buildDataItemNilaiRaport(siswa,mapelRombel, foundDataNilai?.dataDeskripsiSpreadSheet);//foundDataNilai?.dataNilai)
             const dataNilai = this.buildKelompokDataItemNilaiRaport(dataItemRaport)
 
             result.dataSiswa = siswa;
@@ -26,17 +26,19 @@ export default class HalamanIsiRapotBuilder{
         }
         return results
     };
-    private static buildDataItemNilaiRaport(siswa:SiswaType, mapelRombel:jp_mapelApp[], dataNilai?:NilaiKeyMapel):DataItemNilaiRaport[]{
+    private static buildDataItemNilaiRaport(siswa:SiswaType, mapelRombel:jp_mapelApp[], dataNilai?:Partial<DataDeskripsiRaportSheetType>):DataItemNilaiRaport[]{
         return mapelRombel.filter(s=>s.data_students.some(t=>t.id === siswa.id)).map((itemNilai, index)=>{;
                 const kode = itemNilai.kode;
                 const kodeDeskirpsi = itemNilai.kode +'_deskripsi';
+                const nilai = dataNilai as unknown as Record<string, number | null> | undefined;
+                const deskripsi = dataNilai as unknown as Record<string, string | null> | undefined;
                 return {
                     kelompok: itemNilai.source.grup,
                     noUrut: index+1,
                     isAgama: itemNilai.source.kelompok === 'Agama',
                     mapelName: itemNilai.nama_mapel,
-                    nilaiRaportMapel: (dataNilai as unknown as Record<string, number|null>)?.[kode] ?? null,
-                    deskripsiRaportMapel: ''//(foundDataNilai. as unknown as Record<string, string>)?.[kodeDeskirpsi] ?? ''
+                    nilaiRaportMapel: nilai?.[kode] ?? null,
+                    deskripsiRaportMapel: deskripsi?.[kodeDeskirpsi] ?? null,
                 }
             });
     }

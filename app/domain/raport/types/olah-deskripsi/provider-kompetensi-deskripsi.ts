@@ -39,6 +39,7 @@ export interface ProviderKompetensi {
     tagihan:TagihanHasDataResponse[],
     resource_description:OptionRespource[],
     refrence_descriptionMapper:Map<number, RefrencePredikatFromRaportAsal[]>
+    nilaiRaportMapper:Map<number, number|null>
 }
 
 
@@ -54,8 +55,10 @@ export function createProviderKompetensiDeskripsi(
         const foundRaportAsalCurrentMapel = raportAsal.find(s=>s.mapel.kode === mapel.kode);
         const foundKurikulum = kurikulum.find(s=>s.mapel_kode === mapel.kode)?.fase;
         const mapperSiswaWithRefrence = new Map<number, RefrencePredikatFromRaportAsal[]>()
+        const nilaiRaportMapper = new Map<number, number|null>();
         foundRaportAsalCurrentMapel?.raportSiswa?.forEach(siswa=>{
             const id = siswa.dataSiswa.id;
+            nilaiRaportMapper.set(id, siswa.dataNilaiRaportSheetKd.nilaiRaport);
             const ref:RefrencePredikatFromRaportAsal[] = [];
             switch(kompetensiSelected){
                 case 'atp':{
@@ -208,7 +211,8 @@ export function createProviderKompetensiDeskripsi(
             atp_tagihan,
             tagihan,
             resource_description,
-            refrence_descriptionMapper: mapperSiswaWithRefrence
+            refrence_descriptionMapper: mapperSiswaWithRefrence,
+            nilaiRaportMapper
 
         }
 

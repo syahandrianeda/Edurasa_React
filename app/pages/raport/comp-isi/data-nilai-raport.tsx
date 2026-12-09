@@ -69,7 +69,7 @@ export default function DataNilaiRaport({dataRaport}:Props){
                                         <TdEdura>{mapel.noUrut}</TdEdura>
                                         <TdEdura>{mapel.mapelName}</TdEdura>
                                         <TdEdura className="text-center">{mapel.nilaiRaportMapel}</TdEdura>
-                                        <TdEdura>{mapel.deskripsiRaportMapel}</TdEdura>
+                                        <TdEdura className="text-wrap">{mapel.deskripsiRaportMapel}</TdEdura>
                                     </TRowEdura>
                                 )
                             }

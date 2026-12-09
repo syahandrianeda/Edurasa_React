@@ -30,13 +30,13 @@ export default function HalamanIsiRaportPage(){
     const mapelRombel = useAppSelector(MapelRaportCurrentRombel);
     const nilaiRaport = useAppSelector(NilaiRaportCurrentRombelSelector);
     const buildData = HalamanIsiRapotBuilder.build(nilaiRaport,mapelRombel.data, dataSiswa);
-    console.log({buildData, nilaiRaport})
     const [showTtd, setShowTtd] = useState<boolean>(true)
     const [showTtdWalas, setShowTtdWalas] = useState<boolean>(true)
     const [showStempel, setShowStempel] = useState<boolean>(true)
     const [siswa, setSiswa] = useState<SiswaType|null>(dataSiswa.at(0)??null);
     const [dataRaport, setDataRaport] = useState<HalamanIsiRaportType|null>(buildData.at(0)??null);
     const semester = currentTapelProperties({variant:'getSemester'})
+    console.log({buildData, nilaiRaport})
 
     return (
         <>

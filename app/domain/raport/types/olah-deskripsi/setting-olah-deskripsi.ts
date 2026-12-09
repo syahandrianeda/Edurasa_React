@@ -29,6 +29,6 @@ export const textPrefixDeskripsi = `Mencapai kompetensi dengan `;
 export const textSparatorDeskripsi = ` dalam hal `;
 export function functionGetDescriptionString(predikatMax:string, deskripsiMax:string, predikatMin:string, deskripsiMin:string):string {
                  
-     
+     if(predikatMax==='' || deskripsiMax === '' || predikatMin === '' || predikatMin === '') return '';
     return textPrefixDeskripsi + predikatMax +  textSparatorDeskripsi + deskripsiMax+',\r ' + predikatMin +  textSparatorDeskripsi + deskripsiMin
 }

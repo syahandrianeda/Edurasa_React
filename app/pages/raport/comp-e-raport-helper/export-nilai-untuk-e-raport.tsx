@@ -23,7 +23,7 @@ export default function ExportNilaiUntukERaport({siswa}:Props){
             <tbody>
                     {
                         siswa.map((data, iData)=>
-                            <TRowEdura key={data.id}>
+                            <TRowEdura key={data.id +'_'+iData}>
                                 <TdEdura className="text-center w-12">{iData+1}.</TdEdura>
                                 <TdEdura>{data.nisn}</TdEdura>
                                 <TdEdura>{data.pd_nama}</TdEdura>

@@ -8,6 +8,7 @@ type  Props ={
 
 }
 export function VisualisasiPengolahanTeksDeskripsi( {predikatMax, deskripsiMaks, predikatMin, deskripsiMin} : Props){
+    if(predikatMax==='' || deskripsiMaks === '' || predikatMin === '' || predikatMin === '') return null
     return (
         <div className="text-[8px]">
              <p>{textPrefixDeskripsi}<strong className="text-green-500">{predikatMax}</strong>{textSparatorDeskripsi}<span className="text-sky-500" >{deskripsiMaks}</span></p>

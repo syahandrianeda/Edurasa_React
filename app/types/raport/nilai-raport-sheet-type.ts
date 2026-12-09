@@ -2,6 +2,8 @@ import type { TypeStrukturRefrenceDescription } from "~/domain/raport/types/Type
 import type { DeskripsiMapelIndukType, NilaiMapelIndukType, PredikatMapelIndukType, TitimangsaRaportBukuInduk, TitimangsaRaportBukuIndukSheet } from "../buku-induk/buku-induk-sheet-type";
 import type { KompetensiTerrendahIndukType, KompetensiTertitnggiIndukType, PredikatTerendahKompetensiIndukType, PredikatTertinggiKompetensiIndukType } from "../buku-induk/PredikatTertinggiKompetensiIndukType";
 import type { InterfaceMapel } from "../mapel/mapel"
+import type { DeskripsiKdTerrendahType, DeskripsiKdTertinggiType } from "../buku-induk/DeskripsiKdTertinggiTerrendahType";
+import type { RefrenceKompetensiMapelIndukType } from "../buku-induk/refrensi-deskripsi-buku-induk-type";
 
 /** tipe data yang ditujukan untk spreadsheet nilai masing-masing jenjang pada tab 'nilai_raport' */
 export const namaTabSheetNilaiRaport:string = 'nilai_raport'; /// tanpa embel-embel rombel/jenjang
@@ -24,11 +26,18 @@ export interface NilaiKeyMapel{
     [key: InterfaceMapel['kode']] : number|null|undefined
 }
 
-export interface DataDeskripsiRaportSheetType extends NilaiMapelIndukType, PredikatMapelIndukType,PredikatTertinggiKompetensiIndukType,
+export interface DataDeskripsiRaportSheetType extends NilaiMapelIndukType, 
+    PredikatMapelIndukType,
+    PredikatTertinggiKompetensiIndukType,
     PredikatTerendahKompetensiIndukType,
     KompetensiTertitnggiIndukType,
-    KompetensiTerrendahIndukType, DeskripsiMapelIndukType {
-
+    KompetensiTerrendahIndukType, 
+    DeskripsiMapelIndukType,
+    DeskripsiKdTertinggiType,
+    DeskripsiKdTerrendahType,
+    RefrenceKompetensiMapelIndukType
+    {
+        
     }
 
 export interface NilaiRaportSheetType extends 

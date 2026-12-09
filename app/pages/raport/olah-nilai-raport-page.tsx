@@ -41,7 +41,6 @@ type Props = {
 }
 export default function OlahRekapNilaiRaportPage(
     {
-        // initialDataRaport,
         dataSiswa, 
         mapelRaport, 
         sourceRekapRaport,
@@ -58,6 +57,7 @@ export default function OlahRekapNilaiRaportPage(
     const semester = currentTapelProperties({variant:'getSemesterWithGanjilGenap'});
     const tapel = currentTapel({variant:'full'});
     const judul = `Rekapitulasi Nilai Raport${sourceRekapRaport === 'raportAsal' ? ' Sementara':''}`;
+
     const [showTandatangan, setShowTandatangan] = useState<boolean>(true)
     const [showTtd, setShowTtd] = useState<boolean>(true)
     const [showTtdWalas, setShowTtdWalas] = useState<boolean>(true)

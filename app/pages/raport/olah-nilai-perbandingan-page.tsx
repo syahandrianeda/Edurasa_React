@@ -17,7 +17,6 @@ import { isEqualArrayObject } from "~/lib/isEqualArrayObject";
 import { useCrudNilaiRaport } from "~/controllers/raport/crud/crud-nilai-raport";
 import BadgeSourceSetting from "./comp/badge-source-setting";
 import { CurrentSettingRaportRombel } from "~/context-reduct/selectores/setting-raport-selector";
-import type { DataRekapRaportOlahNilaiView } from "~/domain/raport/types/rekap-raport-olah-nilai-view";
 import { ShowToasterError, ShowToasterSuccess } from "~/lib/toaster";
 import { getSessionApp } from "~/infrastructures/session-storage/app-session";
 import type { UserPtk } from "~/types";
@@ -52,7 +51,7 @@ export default function OlahNilaiPerbandinganPage(){
             raportAsal,
             raportSheet
         }
-    }, [instancPaketSoal, dataSiswa, mapelRaport,nilaiRaportSheetApp])
+    }, [instancPaketSoal, dataSiswa, mapelRaport,nilaiRaportSheetApp,dataInduk,OlahNilaiRekapRaportBuilder])
     
     const data:OlahNilaiPerbandinganDataType[] = useMemo(()=>{
         if(mapelRaport.data.length > 0 || dataSiswa.length > 0 || nilaiRaportSheetApp.length > 0) {
@@ -74,6 +73,10 @@ export default function OlahNilaiPerbandinganPage(){
      const onSubmit = useCallback(async()=>{
             if( !rekapData || !dataSiswa || rekapData.length === 0 || dataSiswa.length === 0 ){
                 ShowToasterError('Tidak ada yang perlu disimpan ke server')
+                return
+            }
+            if (!rombel) {
+                ShowToasterError('Pilih rombel sebelum menyimpan data ke server')
                 return
             }
             const pesanKonfirmasi = `Anda sebagai ${user?.jabatan} akan menyimpan ${isGuruMapel?' hanya satu data mata pelajaran '+ mapelGuruBidang+ ' saja': 'seluruh mata pelajaran ini'}. Anda yakin nilai ini akan dijadikan data nilai raport siap cetak?`;
@@ -106,32 +109,63 @@ export default function OlahNilaiPerbandinganPage(){
                 }
            }): dataRealParam;
     
-           const schema= {
+           const schemaByField:Record<string, string> = {
                 idbaris:'number',
                 idsiswa:'number',
                 tanggallahir:'date',
                 TITIMANGSA_RAPORT: 'date',
                 semester:'number',
                 tapelshort:'number',
-                ...mapelRaport?.data.map(m=>({[m.kode]:'number'}))
+                ...Object.fromEntries(mapelRaport.data.map(m=>[m.kode, 'number']))
            }
+           const submittedFields = new Set(final.flatMap(row => Object.keys(row)));
+           const schema = Object.fromEntries(
+                Object.entries(schemaByField).filter(([field]) => submittedFields.has(field))
+           );
            
-           toast.promise(actions.update({data:final, rombel, schema:schema}), {
+           const request = actions.update({data:final, rombel, schema}).then(async dataRespon => {
+                if (!dataRespon.success) {
+                    const message = typeof dataRespon.message === 'string'
+                        ? dataRespon.message
+                        : 'Server menolak penyimpanan data raport';
+                    throw new Error(message);
+                }
+                if (!dataRespon.data || !dataRespon.detailResponse) {
+                    throw new Error('Respons penyimpanan data raport tidak lengkap');
+                }
+
+                const savedRows = Array.isArray(dataRespon.data)
+                    ? dataRespon.data
+                    : [dataRespon.data];
+                await DispatchingResponseToStore(
+                    dataRespon.success,
+                    savedRows as NilaiRaportSheetType[],
+                    dataRespon.detailResponse,
+                    rombel,
+                );
+                return dataRespon;
+           });
+
+           toast.promise(request, {
                 loading:'Sedang mengirimkan data',
-                success:(dataRespon)=>{
-                    const {success, data, detailResponse} = dataRespon
-                    DispatchingResponseToStore(success, data as NilaiRaportSheetType[], detailResponse!, rombel);
-                    if(success){
-                        return 'Berhasil mengirimkan data'
-                    }
-                    return 'Gagal dengan pesan '+ dataRespon?.message
-                },
+                success:'Berhasil mengirimkan data',
                 error:(err)=>{
                     return 'Gagal Mengirimkan Data ' + err
                 }
            })
            
-        }, [rekapData, raportSheet, dataSiswa])
+        }, [
+            actions,
+            allNewData,
+            dataSiswa,
+            isGuruMapel,
+            mapelGuruBidang,
+            mapelRaport.data,
+            raportSheet,
+            rekapData,
+            rombel,
+            user,
+        ])
         
 
     const handleGetRaportAsal = useCallback(()=>{
@@ -148,7 +182,8 @@ export default function OlahNilaiPerbandinganPage(){
         
         ShowToasterSuccess('Berhasil mengambil data rekap raport asal (asli)')
         setRekapData(raportAsal)
-    },[]);
+    },[raportAsal, setRekapData]);
+
     const handleGetRaportSheet = useCallback(()=>{
         if(!raportSheet || raportSheet.length === 0){
                 ShowToasterError('Anda Tidak mempunyai nilai Rekap Raport Server')

@@ -1,7 +1,9 @@
 import { KoleksiMapel } from "~/domain/mapel/koleksi-mapel";
+import { keySpreadSheetNilaiRaportSiap } from "~/domain/raport/types/olah-deskripsi/key-mapel-sheet-nilai-raport";
 import type { TypeStrukturRefrenceDescription } from "~/domain/raport/types/TypeStrukturRefrenceDescription";
 import getOrCreateMap from "~/lib/getOrCreateMapper";
 import type { DeskripsiMapelIndukType, NilaiMapelIndukType, PredikatMapelIndukType } from "~/types/buku-induk/buku-induk-sheet-type";
+import type { DeskripsiKdTerrendahType, DeskripsiKdTertinggiType } from "~/types/buku-induk/DeskripsiKdTertinggiTerrendahType";
 import type { KompetensiTerrendahIndukType, KompetensiTertitnggiIndukType, PredikatTerendahKompetensiIndukType, PredikatTertinggiKompetensiIndukType } from "~/types/buku-induk/PredikatTertinggiKompetensiIndukType";
 import type { DataDeskripsiRaportSheetType, DeskripsiRaportAppType, NilaiRaportSheetType } from "~/types/raport/nilai-raport-sheet-type";
 
@@ -12,26 +14,22 @@ export default class DtoNilaiPengetahuanRaport{
             return dataArray.filter(Boolean).reduce((a,b)=>({...a,...b}))
         }
     }
-    static keySpreadSheet(kode:string):Record<string, string>{
-        return {
-            mapel_predikat: `${kode}_predikat`,
-            mapel_deskripsi: `${kode}_deskripsi`,
-            mapel_kdmin: `kdmin_${kode}`,
-            mapel_kdmaks: `kdmaks_${kode}`,
-            mapel_predikat_kdmaks: `predikat_kdmaks_${kode}`,
-            mapel_predikat_kdmin:  `predikat_kdmin_${kode}`,
-            mapel_refrence:`${kode}_kompetensi`
-        }
-    }
+   
+    
     static fromSheetToArrayDataDeskripsiRaportSheetType(data:NilaiRaportSheetType):Partial<DataDeskripsiRaportSheetType>[]{
         const keyKode = KoleksiMapel.map(m=>m.kode);
-        const keyKode_predikatMapel = KoleksiMapel.map(m=>this.keySpreadSheet(m.kode).mapel_predikat);
-        const keyKode_kompetensi = KoleksiMapel.map(m=>this.keySpreadSheet(m.kode).mapel_predikat);
-        const keyKode_deskripsi = KoleksiMapel.map(m=>this.keySpreadSheet(m.kode).mapel_deskripsi);
-        const keyKode_kdmin = KoleksiMapel.map(m=>this.keySpreadSheet(m.kode).mapel_kd_min);
-        const keyKode_kdmax = KoleksiMapel.map(m=>this.keySpreadSheet(m.kode).mapel_kdmaks);
-        const keyKode_kdmin_predikat = KoleksiMapel.map(m=>this.keySpreadSheet(m.kode).mapel_predikat_kdmin);
-        const keyKode_kdmaks_predikat = KoleksiMapel.map(m=>this.keySpreadSheet(m.kode).mapel_predikat_kdmaks);
+        const keyKode_predikatMapel = KoleksiMapel.map(m=>keySpreadSheetNilaiRaportSiap(m.kode).mapel_predikat);
+        const keyKode_kompetensi = KoleksiMapel.map(m=>keySpreadSheetNilaiRaportSiap(m.kode).mapel_refrence);
+        const keyKode_deskripsi = KoleksiMapel.map(m=>keySpreadSheetNilaiRaportSiap(m.kode).mapel_deskripsi);
+        const keyKode_kdmin = KoleksiMapel.map(m=>keySpreadSheetNilaiRaportSiap(m.kode).mapel_kdmin);
+        const keyKode_kdmax = KoleksiMapel.map(m=>keySpreadSheetNilaiRaportSiap(m.kode).mapel_kdmaks);
+        const keyKode_kdmin_predikat = KoleksiMapel.map(m=>keySpreadSheetNilaiRaportSiap(m.kode).mapel_predikat_kdmin);
+        const keyKode_kdmaks_predikat = KoleksiMapel.map(m=>keySpreadSheetNilaiRaportSiap(m.kode).mapel_predikat_kdmaks);
+        const keyKode_deskripsi_kdmaks = KoleksiMapel.map(m=>keySpreadSheetNilaiRaportSiap(m.kode).mapel_deskripsi_kdmaks)
+        const keyKode_deskripsi_kdmin = KoleksiMapel.map(m=>keySpreadSheetNilaiRaportSiap(m.kode).mapel_deskripsi_kdmin)
+
+        // const keyKode_kdmin_predikat = KoleksiMapel.map(m=>keySpreadSheetNilaiRaportSiap(m.kode).mapel_predikat_kdmin);
+        // const keyKode_kdmaks_predikat = KoleksiMapel.map(m=>keySpreadSheetNilaiRaportSiap(m.kode).mapel_predikat_kdmaks);
                 // const keyKode_predikatMapel = KoleksiMapel.map(m=>m.kode + '_predikat');
                 // const keyKode_deskripsi = KoleksiMapel.map(m=>m.kode + '_deskripsi');
                 // const keyKode_kdmin = KoleksiMapel.map(m=>'kdmin_'+m.kode);
@@ -52,10 +50,10 @@ export default class DtoNilaiPengetahuanRaport{
                     }
          
                     if(keyKode_deskripsi.includes(kode)){
-                        (result as unknown as Record<string, string|undefined>)[kode] = typeof nilai === 'string' ? nilai :undefined;
+                        (result as unknown as Record<string, string|undefined>)[kode] = typeof nilai === 'string' && nilai !=='' ? nilai :undefined;
                     }
                     if(keyKode_kompetensi.includes(kode)){
-                        (result as unknown as Record<string, string|undefined>)[kode] = typeof nilai === 'string' ? nilai :undefined;
+                        (result as unknown as Record<string, string|undefined>)[kode] = typeof nilai === 'string' && nilai !=='' ? nilai :undefined;
                     }
          
                     if(keyKode_kdmin.includes(kode)){
@@ -73,13 +71,19 @@ export default class DtoNilaiPengetahuanRaport{
                                 : undefined;
                     }
                     if(keyKode_kdmin_predikat.includes(kode)){
-                        (result as unknown as Record<string, string|undefined>)[kode] = typeof nilai === 'string' ? nilai :undefined;
+                        (result as unknown as Record<string, string|undefined>)[kode] = typeof nilai === 'string' && nilai !=='' ? nilai :undefined;
                     }
                     if(keyKode_kdmaks_predikat.includes(kode)){
-                        (result as unknown as Record<string, string|undefined>)[kode] = typeof nilai === 'string' ? nilai :undefined;
+                        (result as unknown as Record<string, string|undefined>)[kode] = typeof nilai === 'string' && nilai !=='' ? nilai :undefined;
                     }
                     if(keyKode_predikatMapel.includes(kode)){
-                        (result as unknown as Record<string, string|undefined>)[kode] = typeof nilai === 'string' ? nilai :undefined;
+                        (result as unknown as Record<string, string|undefined>)[kode] = typeof nilai === 'string' && nilai !=='' ? nilai :undefined;
+                    }
+                    if(keyKode_deskripsi_kdmaks.includes(kode)){
+                        (result as unknown as Record<string, string|undefined>)[kode] = typeof nilai === 'string' && nilai !=='' ? nilai :undefined;
+                    }
+                    if(keyKode_deskripsi_kdmin.includes(kode)){
+                        (result as unknown as Record<string, string|undefined>)[kode] = typeof nilai === 'string' && nilai !=='' ? nilai :undefined;
                     }
                     if(Object.keys(result).length>0){
                         results.push(result);
@@ -114,13 +118,16 @@ export default class DtoNilaiPengetahuanRaport{
                 const keyKode_kdmaks_predikat = KoleksiMapel.map(m=>'predikat_kdmaks_'+m.kode);
              */
             const keyNilaiMapel         = kode as keyof NilaiMapelIndukType;
-            const key_idMax             = this.keySpreadSheet(`kdmaks_${kode}`).mapel_kdmaks as keyof KompetensiTertitnggiIndukType;
-            const key_idMin             = this.keySpreadSheet(`kdmaks_${kode}`).mapel_kdmin as keyof KompetensiTerrendahIndukType;
-            const key_predikat_max      = this.keySpreadSheet(`kdmaks_${kode}`).mapel_predikat_kdmaks as keyof PredikatTertinggiKompetensiIndukType;
-            const key_predikat_min      = this.keySpreadSheet(`kdmaks_${kode}`).mapel_predikat_kdmin as keyof PredikatTerendahKompetensiIndukType;
-            const key_predikat_mapel    = this.keySpreadSheet(`kdmaks_${kode}`).mapel_predikat as keyof PredikatMapelIndukType;
-            const key_deskripsi_raport = this.keySpreadSheet(`kdmaks_${kode}`).mapel_description as keyof DeskripsiMapelIndukType;
-            const keyKode_kompetensi = this.keySpreadSheet(`kdmaks_${kode}`).mapel_refrence;// as keyof TypeStrukturRefrenceDescription;
+            const key_idMax             = keySpreadSheetNilaiRaportSiap(kode).mapel_kdmaks as keyof KompetensiTertitnggiIndukType;
+            const key_idMin             = keySpreadSheetNilaiRaportSiap(kode).mapel_kdmin as keyof KompetensiTerrendahIndukType;
+            const key_predikat_max      = keySpreadSheetNilaiRaportSiap(kode).mapel_predikat_kdmaks as keyof PredikatTertinggiKompetensiIndukType;
+            const key_predikat_min      = keySpreadSheetNilaiRaportSiap(kode).mapel_predikat_kdmin as keyof PredikatTerendahKompetensiIndukType;
+            const key_predikat_mapel    = keySpreadSheetNilaiRaportSiap(kode).mapel_predikat as keyof PredikatMapelIndukType;
+            const key_deskripsi_raport = keySpreadSheetNilaiRaportSiap(kode).mapel_deskripsi as keyof DeskripsiMapelIndukType;
+            const keyKode_kompetensi = keySpreadSheetNilaiRaportSiap(kode).mapel_refrence;// 
+            const key_deskripsi_maks    = keySpreadSheetNilaiRaportSiap(kode).mapel_deskripsi_kdmaks as keyof DeskripsiKdTertinggiType
+            const key_deskripsi_min    = keySpreadSheetNilaiRaportSiap(kode).mapel_deskripsi_kdmin as keyof DeskripsiKdTerrendahType
+
             
             // const keyNilaiMapel = kode as keyof NilaiMapelIndukType;
             // const key_idMax = `kdmaks_${kode}` as keyof KompetensiTertitnggiIndukType;
@@ -138,15 +145,16 @@ export default class DtoNilaiPengetahuanRaport{
                 id_min: (dataObjek as unknown as  KompetensiTerrendahIndukType)?.[key_idMin] ?? null, 
                 predikat_max: (dataObjek as PredikatTertinggiKompetensiIndukType)?.[key_predikat_max] ?? '',
                 predikat_min: (dataObjek as PredikatTerendahKompetensiIndukType)?.[key_predikat_min] ?? '',
-                // description_max:'',
-                // description_min:'',
+                description_max:(dataObjek as  DeskripsiKdTertinggiType)?.[key_deskripsi_maks] ?? '',
+                description_min:(dataObjek as DeskripsiKdTerrendahType)?.[key_deskripsi_min] ?? '',
                 kompetensi_type:(dataObjek as Record<string, TypeStrukturRefrenceDescription>)?.[keyKode_kompetensi] ?? 'tp',
                 predikat_mapel: (dataObjek as PredikatMapelIndukType)?.[key_predikat_mapel] ?? '',
                 deskripsi: (dataObjek as DeskripsiMapelIndukType)?.[key_deskripsi_raport] ?? ''
 
                 
             }
-        })
+        });
+        console.log({result, dataDeskripsiPengetahuan, mappingKey})
         return result;
     }
 }

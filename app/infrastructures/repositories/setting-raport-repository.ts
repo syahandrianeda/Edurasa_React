@@ -9,18 +9,23 @@ export default class SettingRaportRepository extends AppScriptSheet implements S
         }
     async update(param: Record<string, any>): Promise<ApiResponse<SettingRaportSheetType>> {
         try{
+            const schemaByField:Record<string, string> = {
+                idbaris: 'number',
+                useTtd_walas: 'number',
+                useTtd_kepsek: 'number',
+                useStempel: 'number',
+                hasRegisteredMapel: 'number',
+                refrensi_deskripsi_mapel: 'text',
+                titimangsa_raport:'date'
+            };
+            const schema = Object.fromEntries(
+                Object.entries(schemaByField).filter(([field]) => Object.hasOwn(param, field))
+            );
             const paramUpdate = {
                 data: JSON.stringify([param]),
                 key_match:'idbaris',
                 key_index:'idbaris',
-                schema:JSON.stringify({
-                    idbaris: 'number',
-                    useTtd_walas: 'number',
-                    useTtd_kepsek: 'number',
-                    useStempel: 'number',
-                    hasRegisteredMapel: 'number',
-                    titimangsa_raport:'date'
-                }),
+                schema:JSON.stringify(schema),
                 action:'upsertBaru'
             }
             this.createSheetNilaiTabSettingRaport(param.rombel, paramUpdate);

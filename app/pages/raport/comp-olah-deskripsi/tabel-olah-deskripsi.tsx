@@ -1,6 +1,5 @@
 import { TdEdura, ThEdura, TRowEdura } from "~/components/tabels/tabel-components"
 import TableWithScrolling from "~/components/tabels/table-with-scrolling"
-import type { SiswaWithValidation } from "~/context-reduct/selectores/data-siswa-aktif"
 import type { DataSettingOlahDeskripsiType } from "~/domain/raport/types/olah-deskripsi/setting-olah-deskripsi"
 import { VisualisasiPengolahanTeksDeskripsi } from "./visualisasi-pengolahan-teks-deskripsi"
 import type { Updater } from "node_modules/use-immer/dist/index.mjs"
@@ -101,6 +100,7 @@ export default function TableOlahDeskripsi({data, setData,optionPredikat, option
                                     name= "predikat_max"
                                     onChange={e => handleChangePredikat(e, itemData.siswa.data.id)}
                                     >
+                                        <option value="">Silalkan Pilih</option>
                                      {
                                         optionPredikat.map((opt,iOpt)=>
                                             <option key={opt.index} value={opt.predikat}>{opt.predikat}</option>
@@ -111,17 +111,17 @@ export default function TableOlahDeskripsi({data, setData,optionPredikat, option
                             </TdEdura>
                             <TdEdura className="text-wrap max-w-26 p-0 truncate">
                                   <Select
-                                    value={itemData.data.id_max == null ? "" : String(itemData.data.id_max)}
+                                    value={itemData.data.id_max == null ? '' : String(itemData.data.id_max)}
                                     onValueChange={id => handleChangeDeskripsi(itemData.siswa.data.id, "max", id)}
                                     
                                     >
-                                     <SelectTrigger className="p-0 m-0 w-full shadow-xs shadow-green-300 mb-2 overflow-hidden text-start text-[8px] " size="sm">
+                                     <SelectTrigger className="p-0 m-0 w-full shadow-xs shadow-sky-300 mb-2 overflow-hidden text-start text-[8px] " size="sm">
                                          <SelectValue placeholder="pilih kompetensi" className="align-top w-full "/>
                                      </SelectTrigger>
                                      <SelectContent
                                         position="popper"
                                         align="start"
-                                        className="w-[90vw] min-w-[33vw] max-w-[32rem]"
+                                        className="w-[90vw] min-w-[33vw] max-w-lg"
                                      >
                                          {
                                             optionDeskripsi.map( (opt, iOpt)=>
@@ -131,7 +131,7 @@ export default function TableOlahDeskripsi({data, setData,optionPredikat, option
                                                     className="h-auto items-start whitespace-normal"
                                                  >
                                                      <div className={cn("h-3 rounded-full aspect-square shrink-0", opt.isFromTagihan ?'bg-green-300' :'bg-slate-300')}></div>
-                                                      <div className="min-w-0 flex-1 whitespace-normal break-words">{opt.description}</div>
+                                                      <div className="min-w-0 flex-1 whitespace-normal wrap-break-words">[{opt.id}] {opt.description}</div>
 
                                                   </SelectItem>
                                             )
@@ -140,7 +140,7 @@ export default function TableOlahDeskripsi({data, setData,optionPredikat, option
                                  </Select>
                                                 
                                 <div className="p-1 text-[10px]">
-                                    {itemData.data.description_max} 
+                                    [{itemData.data.id_max}] {itemData.data.description_max} 
                                  </div> 
                                 
                             </TdEdura>
@@ -151,6 +151,7 @@ export default function TableOlahDeskripsi({data, setData,optionPredikat, option
                                     name= "predikat_min"
                                     onChange={e => handleChangePredikat(e, itemData.siswa.data.id)}
                                     >
+                                        <option value="">Silalkan Pilih</option>
                                      {
                                         optionPredikat.map((opt,iOpt)=>
                                             <option key={opt.index} value={opt.predikat}>{opt.predikat}</option>
@@ -163,15 +164,14 @@ export default function TableOlahDeskripsi({data, setData,optionPredikat, option
                                   <Select
                                     value={itemData.data.id_min == null ? "" : String(itemData.data.id_min)}
                                     onValueChange={id => handleChangeDeskripsi(itemData.siswa.data.id, "min", id)}
-                                    
                                     >
-                                     <SelectTrigger className="p-1 m-0 shadow-md shadow-sky-300 mb-2   overflow-hidden text-start text-[8px] ">
+                                     <SelectTrigger className="p-1 m-0 shadow-md shadow-rose-300 mb-2 w-full  overflow-hidden text-start text-[8px] ">
                                          <SelectValue placeholder="pilih kompetensi" className="w-full"/>
                                      </SelectTrigger>
                                      <SelectContent
                                         position="popper"
                                         align="start"
-                                        className="w-[90vw] min-w-[33vw] max-w-[32rem]"
+                                        className="w-[90vw] min-w-[33vw] max-w-lg"
                                      >
                                          {
                                             optionDeskripsi.map( (opt, iOpt)=>
@@ -181,15 +181,14 @@ export default function TableOlahDeskripsi({data, setData,optionPredikat, option
                                                     className="h-auto items-start whitespace-normal text-[10px]"
                                                  >
                                                      <div className={cn("h-3 rounded-full aspect-square shrink-0", opt.isFromTagihan ?'bg-green-300' :'bg-slate-300')}></div>
-                                                      <div className="min-w-0 flex-1 whitespace-normal break-words">{opt.description}</div>
-
+                                                      <div className="min-w-0 flex-1 whitespace-normal wrap-break-words">[{opt.id}]{opt.description}</div>
                                                   </SelectItem>
                                             )
                                          }
                                      </SelectContent>
                                  </Select>                  
                                 <div className="p-1 text-[10px]">
-                                    {itemData.data.description_min}
+                                    [{itemData.data.id_min}] {itemData.data.description_min}
                                  </div>               
                                                       
                             </TdEdura>

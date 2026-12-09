@@ -78,3 +78,5 @@ export interface KompetensiTerrendahIndukType {
     kdmin_BING: number,
     kdmin_KODING: number,
 }
+
+

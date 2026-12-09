@@ -6,7 +6,7 @@ export interface DataItemNilaiRaport {
     noUrut: number,
     mapelName: string,
     nilaiRaportMapel: number|null,
-    deskripsiRaportMapel: string
+    deskripsiRaportMapel: string | null
 }
 export interface KelompokDataItemNilaiRaport{
     namaGrup: string,
