@@ -154,7 +154,7 @@ export default class DtoNilaiPengetahuanRaport{
                 
             }
         });
-        console.log({result, dataDeskripsiPengetahuan, mappingKey})
+        
         return result;
     }
 }

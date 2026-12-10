@@ -75,8 +75,10 @@ export default function SettingPredikatRaportPage(){
             <h4 className="font-bold mb-7 uppercase text-lg text-center">Kelas {rombel ?? ''}</h4>
             <BadgeSourceSetting isFromServer={isFromServer}/>
             
+            <div className='border my-2 text-[10px] p-1'>
+                <strong>Tips: </strong>Jika Anda ingin mengatur deskripsi raport untuk predikat terendah adalah `cukup` {data.at(-2)?.predikat}, Anda coba masukkan angka `Nilai Minimal` = -1 dan `Nilai Maksimal`=0. Sehingga saat mengatur deskirpsi raport, predikat komptensi terendah akan otommatis menjadi `Cukup` ({data.at(-2)?.predikat}), dengan kata lain Anda tidak akan menjumpai predikat `Perlu Bimbingan ({data.at(-1)?.predikat})`
+            </div>
             <TableSEttingPredikat data={data} setData={setData} onSubmit={onSubmit} isSubmitting={state.isSubmitting}/>
-            
             <div className='mt-3 w-10/12 mx-auto p-2 rounded-2xl shadow-md shadow-sky-400 text-xs'>
                 <p className='text-center uppercase font-bold'>Simulasi</p>
                 <p className='text-center'>Silakan masukkan angka untuk mengetahui predikat raport apa yang terdeteksi</p>

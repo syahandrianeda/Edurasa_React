@@ -60,7 +60,7 @@ export default function SettingTitimangsaRaportPage(){
     }, [rombel, sourceDateTimestamp]);
 
     const onSubmit = async ()=>{
-        const mergeData = {...settingRaport, titimangsa_raport: titimangsa};
+        const mergeData = {...settingRaportDefault,...settingRaport, titimangsa_raport: titimangsa};
         const dto = DtoSettingRaport.toSheet(mergeData);
         toast.promise(
             actions.update(dto), {

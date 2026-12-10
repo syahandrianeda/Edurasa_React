@@ -101,6 +101,17 @@ export default function OlahDeskripsiRaportPage({siswa, rombel, raportAsal, rapo
 
     const selectedMapel = mapel ? mapelRaportByKode.get(mapel.kode) : undefined;
 
+    useEffect(()=>{
+        if(!mapel) return;
+        const kompetensiSettingSelectected = setting?.refrensi_deskripsi_mapel?.find(s=>s.kode_mapel === mapel?.kode)?.kompetensi ?? 'tp';;
+        const kompetensiSettterSelected = updateSetting.refrensi_deskripsi_mapel?.find(s=>s.kode_mapel === mapel?.kode)?.kompetensi ;
+        
+        if(kompetensiSettingSelectected !== kompetensiSettterSelected){
+            setKompetensiSelected(kompetensiSettingSelectected)
+        }
+        // setKompetensiSelected(kompetensiSettingSelectected);
+    },[updateSetting, setting,  mapel?.kode]);
+    
     useEffect(() => {
         if (!mapel) return;
 
@@ -201,7 +212,7 @@ export default function OlahDeskripsiRaportPage({siswa, rombel, raportAsal, rapo
     useEffect(()=>{
         setUpdateDeskripsi(initialUpdateRaport)
     }, [initialUpdateRaport])
-    console.log({initialUpdateRaport, sourceRaportAsal, raportSiap,  raportAsal});
+    
     
     const statusSaveServer  =  !updateDeskripsi.every(s=>s.idbaris === 0)  && 
                             isEqualArrayObject(initialUpdateRaport, updateDeskripsi)  && updateDeskripsi.every(s=>s.deskripsiExist)
@@ -239,7 +250,7 @@ export default function OlahDeskripsiRaportPage({siswa, rombel, raportAsal, rapo
                 }
             }
         )
-        console.log({updateDeskripsi, dto, schema})
+        
         
     },[updateDeskripsi]);
 
