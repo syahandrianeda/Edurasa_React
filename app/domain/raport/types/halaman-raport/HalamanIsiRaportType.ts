@@ -1,3 +1,4 @@
+import type { EkskrakurikurikulerDataType } from "~/domain/ekstrakurikuler/ekstrakurikuler-type";
 import type { SiswaType } from "~/types/siswa";
 
 export interface DataItemNilaiRaport {
@@ -15,6 +16,7 @@ export interface KelompokDataItemNilaiRaport{
 export interface HalamanIsiRaportType {
     dataSiswa: SiswaType,
     dataNilai: KelompokDataItemNilaiRaport[],
+    dataEkskul: EkskrakurikurikulerDataType['nilaiEkskul']
     kokurikuler: any,
     perkembanganFisik: any,
     perkembanganKesehatan:any

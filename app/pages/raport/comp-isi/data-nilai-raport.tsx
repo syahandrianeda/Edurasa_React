@@ -11,7 +11,6 @@ import type { jp_mapelApp } from "~/types/mapel/jp_mapel";
 import type { HalamanIsiRaportType } from "~/domain/raport/types/halaman-raport/HalamanIsiRaportType";
 
 type Props = {
-    // siswa:SiswaType|null
     dataRaport:HalamanIsiRaportType | null
 }
 type DataMapelUI = {
@@ -69,7 +68,7 @@ export default function DataNilaiRaport({dataRaport}:Props){
                                         <TdEdura>{mapel.noUrut}</TdEdura>
                                         <TdEdura>{mapel.mapelName}</TdEdura>
                                         <TdEdura className="text-center">{mapel.nilaiRaportMapel}</TdEdura>
-                                        <TdEdura className="text-wrap">{mapel.deskripsiRaportMapel}</TdEdura>
+                                        <TdEdura className="text-wrap whitespace-pre-line">{mapel.deskripsiRaportMapel?.replace(/\r\n|\r/g, '\n')}</TdEdura>
                                     </TRowEdura>
                                 )
                             }

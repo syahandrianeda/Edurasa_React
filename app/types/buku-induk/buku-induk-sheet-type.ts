@@ -165,12 +165,15 @@ export interface DeskripsiKeterampilanMapelIndukType {
     KODING_K_deskripsi: string
 }
 export interface EkstrukurikulerBukuIndukType{
-    EKSKUL_1_NAMA	:string,
-    EKSKUL_1_NILAI	:string,
-    EKSKUL_1_KETERANGAN	:string
-    EKSKUL_2_NAMA	: string
-    EKSKUL_2_NILAI	: string
-    EKSKUL_2_KETERANGAN : string
+    EKSKUL_1_NAMA	            :string,
+    EKSKUL_1_NILAI	            :string,
+    EKSKUL_1_KETERANGAN	        :string
+    EKSKUL_2_NAMA	            : string
+    EKSKUL_2_NILAI	            : string
+    EKSKUL_2_KETERANGAN         : string
+    EKSKUL_3_NAMA	            : string
+    EKSKUL_3_NILAI	            : string
+    EKSKUL_3_KETERANGAN         : string
 }
 export interface TitimangsaRaportBukuInduk {
     TITIMANGSA_RAPORT: Date 
@@ -219,7 +222,6 @@ export interface BukuIndukSheetType extends IdentitasBukuIndukType,
         Partial<TinggiBadangIndukType>,
         Partial<BeratBadanIndukType>,
         Partial<KondisiKesehatanBukuIndukType>,
-        Partial<EkstrukurikulerBukuIndukType>,
         Partial<EkstrukurikulerBukuIndukType>,
         Partial<TitimangsaRaportBukuInduk>,
         Partial<RekapAbsensiBukuIndukType>,

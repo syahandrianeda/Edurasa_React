@@ -36,14 +36,14 @@ export default function HalamanIsiRaportPage(){
     const [siswa, setSiswa] = useState<SiswaType|null>(dataSiswa.at(0)??null);
     const [dataRaport, setDataRaport] = useState<HalamanIsiRaportType|null>(buildData.at(0)??null);
     const semester = currentTapelProperties({variant:'getSemester'})
-    console.log({buildData, nilaiRaport})
+    
 
     return (
         <>
             <div ref={exportRef}  className="flex flex-col gap-1 mb-5">
                 <div className="border w-[210mm] print:w-[210mm] print:px-4 print:py-3 mb-12 break-inside-avoid print:border-0 min-h-[297mm] p-2 flex flex-col justify-start mx-auto" >
                     <h3 className="font-extrabold text-center text-2xl uppercase mb-7">Laporan Hasil Belajar</h3>
-                    <DataProfilRaport siswa={siswa}/>
+                    <DataProfilRaport dataRaport={dataRaport}/>
                     <ol className="list-[upper-alpha] list-outside pl-5 mt-3 marker:font-bold">
                         <li className="list-item flex-col mb-2">
                             <p className="font-bold">Nilai dan Capaian Kompetensi</p>
@@ -55,7 +55,7 @@ export default function HalamanIsiRaportPage(){
                         </li>
                         <li className="list-item flex-col mb-2">
                             <p className="font-bold">Ekstrakurikuler</p>
-                            <DataEkstraKurikuler/>
+                            <DataEkstraKurikuler  dataRaport={dataRaport}/>
                         </li>
                         <li className="list-item flex-col mb-2">
                             <p className="font-bold">Perkembangan Fisik (Tinggi dan Berat Badan)</p>

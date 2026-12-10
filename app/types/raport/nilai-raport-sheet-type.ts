@@ -1,9 +1,10 @@
 import type { TypeStrukturRefrenceDescription } from "~/domain/raport/types/TypeStrukturRefrenceDescription";
-import type { DeskripsiMapelIndukType, NilaiMapelIndukType, PredikatMapelIndukType, TitimangsaRaportBukuInduk, TitimangsaRaportBukuIndukSheet } from "../buku-induk/buku-induk-sheet-type";
+import type { DeskripsiMapelIndukType, EkstrukurikulerBukuIndukType, NilaiMapelIndukType, PredikatMapelIndukType, TitimangsaRaportBukuInduk, TitimangsaRaportBukuIndukSheet } from "../buku-induk/buku-induk-sheet-type";
 import type { KompetensiTerrendahIndukType, KompetensiTertitnggiIndukType, PredikatTerendahKompetensiIndukType, PredikatTertinggiKompetensiIndukType } from "../buku-induk/PredikatTertinggiKompetensiIndukType";
 import type { InterfaceMapel } from "../mapel/mapel"
 import type { DeskripsiKdTerrendahType, DeskripsiKdTertinggiType } from "../buku-induk/DeskripsiKdTertinggiTerrendahType";
 import type { RefrenceKompetensiMapelIndukType } from "../buku-induk/refrensi-deskripsi-buku-induk-type";
+import type { EkskrakurikurikulerDataType } from "~/domain/ekstrakurikuler/ekstrakurikuler-type";
 
 /** tipe data yang ditujukan untk spreadsheet nilai masing-masing jenjang pada tab 'nilai_raport' */
 export const namaTabSheetNilaiRaport:string = 'nilai_raport'; /// tanpa embel-embel rombel/jenjang
@@ -45,7 +46,8 @@ export interface NilaiRaportSheetType extends
     SemesterTapelRaport,
     TitimangsaRaportBukuIndukSheet,
     // Partial<NilaiMapelIndukType>,
-    Partial<DataDeskripsiRaportSheetType>
+    Partial<DataDeskripsiRaportSheetType>,
+    Partial<EkstrukurikulerBukuIndukType>
     {
         idbaris:number,
         
@@ -64,6 +66,7 @@ export interface DeskripsiRaportAppType {
     predikat_mapel:string,
     deskripsi:string
 }
+
 export interface NilaiRaportAppType extends Omit<IdentitasRaport, 'tanggallahir'>, SemesterTapelRaport, Partial<TitimangsaRaportBukuInduk>{
     idbaris:number,
     tanggallahir: Date|null,
@@ -71,6 +74,6 @@ export interface NilaiRaportAppType extends Omit<IdentitasRaport, 'tanggallahir'
     dataNilai?:NilaiKeyMapel,
     dataDeskripsiSpreadSheet?:Partial<DataDeskripsiRaportSheetType>,
     dataDeskripsi?:DeskripsiRaportAppType[]
-    
+    dataEkskul?: EkskrakurikurikulerDataType
 
 }

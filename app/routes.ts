@@ -143,6 +143,8 @@ export default [
                     route('olah-nilai-raport','routes/raport/olah-nilai-raport-route.tsx'),
                     route('nilai-raport-perbandingan','routes/raport/nilai-raport-perbandingan-route.tsx'),
                     route('olah-deskripsi-raport','routes/raport/olah-deskripsi-raport-route.tsx'),
+                    route('anggota-ekskul','routes/raport/anggota-ekskul-route.tsx'),
+                    route('ekskul-nilai','routes/raport/ekskul-nilai-route.tsx'),
                 ])
             ]),
             layout("layouts/sub-layouts/sub-tabungan-siswa.tsx",[

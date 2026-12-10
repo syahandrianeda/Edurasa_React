@@ -4,11 +4,13 @@ import type { SiswaType } from "~/types/siswa"
 import {useMemo} from 'react';
 import getFaseByRombel from "~/lib/get-fase-by-rombel";
 import { currentTapel, currentTapelProperties } from "~/lib/current-tapel";
+import type { HalamanIsiRaportType } from "~/domain/raport/types/halaman-raport/HalamanIsiRaportType";
 
 type Props = {
-    siswa:SiswaType|null
+     dataRaport:HalamanIsiRaportType | null
 }
-export default function DataProfilRaport({siswa}:Props){
+export default function DataProfilRaport({dataRaport}:Props){
+    const siswa = dataRaport?.dataSiswa
     const tapel = currentTapel({variant:'onlyTapel'})
     const semester = currentTapelProperties({variant:'getSemesterWithGanjilGenap'})
     return (

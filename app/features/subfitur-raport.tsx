@@ -1,4 +1,4 @@
-import {  BookA, BookUser, CalendarClock, FileCog, GitCompareArrows, Grid2X2Check, Tags, Target } from "lucide-react";
+import {  BookA, BookUser, CalendarClock, FileCog, GitCompareArrows, Grid2X2Check, PersonStanding, PersonStandingIcon, Star, StarOff, Stars, Stethoscope, Tags, Target, UserCheck, UserPen, Users, UsersRoundIcon } from "lucide-react";
 import type { typeSidebarFiturKonten } from "~/types";
 import { subFiturRiwayatRaport } from "./subfitur-riwayat-raport";
 
@@ -65,6 +65,18 @@ export const subFiturBukuRaport:typeSidebarFiturKonten[]=[
         ]
     },
     {
+        groupTitle:'Validasi Data Siswa',
+        breadCrumbs: [
+            {
+                title: 'Data Siswa',
+                href: '/raport/validasi-data-siswa',
+                icon: UserCheck,
+                description: 'Pastikan data profil siswa valid dan sesuai dengan data terkini',
+                permission: 'view raport'
+            }
+        ]
+    },
+    {
         groupTitle: 'Setting Nilai dan Deskripsi',
         breadCrumbs: [
             {
@@ -87,6 +99,87 @@ export const subFiturBukuRaport:typeSidebarFiturKonten[]=[
                 icon: FileCog,
                 description: 'Nilai raport yang Anda Olah untuk jadi nilai raport siap cetak',
                 permission: 'view raport'
+            },
+        ]
+    },
+    {
+        groupTitle: 'Kokurikuler',
+        breadCrumbs: [
+            {
+                title: 'Tema dan Kegiatan',
+                href:'/raport/kokurikuler-setting',
+                icon: Users,
+                description: 'Atur Tema, kegiatan, dan kompetensi lulusan kokurikuler',
+                permission:'view raport'
+            },
+            {
+                title: 'Nilai Kokurikuler',
+                href:'/raport/nilai-kokurikuler',
+                icon: UserCheck,
+                description:'Input nilai pencapaian kegiatan kokurikuler',
+                permission: 'view raport'
+            }
+        ]
+    },
+    {
+        groupTitle: 'Ekstrakurikuler',
+        breadCrumbs: [
+            {
+                title: 'Anggota-ekskul',
+                href:'/raport/anggota-ekskul',
+                icon: UsersRoundIcon,
+                description: 'Atur Anggota masing-masing ekstrakurikuler',
+                permission:'view raport'
+            },
+            {
+                title: 'Nilai Ekskul',
+                href:'/raport/ekskul-nilai',
+                icon: UsersRoundIcon,
+                description: 'Atur Nilai Raport untuk Ekstrakurikuler',
+                permission:'view raport'
+            }
+        ]
+    },
+    {
+        groupTitle: 'Fisik dan kesehatan',
+        breadCrumbs: [
+            {
+                title: 'Perkembangan Fisik',
+                href:'/raport/perkembangan-fisik',
+                icon: PersonStanding,
+                description: 'Input perkembangan fisik siswa (tinggi dan berat badan)',
+                permission:'view raport'
+            },
+            {
+                title: 'Data Kesehatan',
+                href:'/raport/data-kesehatan',
+                icon: Stethoscope,
+                description:'Input nilai perkembangan kesehatan (Penglihatan, pendenganran, gigi, kesehatan lainnya)',
+                permission: 'view raport'
+            }
+        ]
+    },
+    {
+        groupTitle: 'Prestasi Siswa',
+        breadCrumbs: [
+            {
+                title: 'Input Prestasi',
+                href:'/raport/prestasi-siswa',
+                icon: Star,
+                description: 'Input Prestasi Siswa',
+                permission:'view raport'
+            },
+        ]
+    },
+    {
+        groupTitle: 'Rekap Absensi',
+        breadCrumbs: [
+            {
+                title: 'Rekap Absensi',
+                href:'/raport/rekap-absensi-raport',
+                icon: StarOff,
+                description: 'Input Absensi Siswa',
+                permission:'view raport'
             },
         ]
     },

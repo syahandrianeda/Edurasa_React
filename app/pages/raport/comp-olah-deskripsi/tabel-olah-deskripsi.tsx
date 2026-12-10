@@ -128,7 +128,7 @@ export default function TableOlahDeskripsi({data, setData,optionPredikat, option
                                                  <SelectItem
                                                     key={opt.id}
                                                     value={String(opt.id)}
-                                                    className="h-auto items-start whitespace-normal"
+                                                    className="h-auto items-start whitespace-normal text-[10px]"
                                                  >
                                                      <div className={cn("h-3 rounded-full aspect-square shrink-0", opt.isFromTagihan ?'bg-green-300' :'bg-slate-300')}></div>
                                                       <div className="min-w-0 flex-1 whitespace-normal wrap-break-words">[{opt.id}] {opt.description}</div>
@@ -140,7 +140,7 @@ export default function TableOlahDeskripsi({data, setData,optionPredikat, option
                                  </Select>
                                                 
                                 <div className="p-1 text-[10px]">
-                                    [{itemData.data.id_max}] {itemData.data.description_max} 
+                                    {itemData.data.description_max !=="" && <p>[{itemData.data.id_max}] {itemData.data.description_max}  </p>}
                                  </div> 
                                 
                             </TdEdura>
@@ -188,7 +188,11 @@ export default function TableOlahDeskripsi({data, setData,optionPredikat, option
                                      </SelectContent>
                                  </Select>                  
                                 <div className="p-1 text-[10px]">
-                                    [{itemData.data.id_min}] {itemData.data.description_min}
+                                    {
+                                        itemData.data.description_min !=="" && (<p>[{itemData.data.id_min}] {itemData.data.description_min}</p>)
+                                    }
+                                    
+                                    
                                  </div>               
                                                       
                             </TdEdura>

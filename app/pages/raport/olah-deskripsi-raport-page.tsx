@@ -57,7 +57,10 @@ export default function OlahDeskripsiRaportPage({siswa, rombel, raportAsal, rapo
     
     const [kompetensiSelected, setKompetensiSelected] = useState<TypeStrukturRefrenceDescription>(initialKompetensiSelected);
 
-    const [updateSetting, setUpdateSetting] = useState<Pick<SettingRaportAppType,"idbaris"|"refrensi_deskripsi_mapel">>(setting ?? useSettingRaportDefault());
+    const defaultSetting = useSettingRaportDefault();
+    const [updateSetting, setUpdateSetting] = useState<Pick<SettingRaportAppType,"idbaris"|"refrensi_deskripsi_mapel">>(
+        () => setting ?? defaultSetting
+    );
     const lastSavedSettingReferences = useRef(setting?.refrensi_deskripsi_mapel ?? []);
     const hasUserChangedSetting = useRef(false);
     const inFlightSettingSave = useRef<string | null>(null);
@@ -100,6 +103,28 @@ export default function OlahDeskripsiRaportPage({siswa, rombel, raportAsal, rapo
     }, [raportSiap]);
 
     const selectedMapel = mapel ? mapelRaportByKode.get(mapel.kode) : undefined;
+
+    useEffect(() => {
+        if (!setting) return;
+
+        const savedReferences = setting.refrensi_deskripsi_mapel ?? [];
+        lastSavedSettingReferences.current = savedReferences;
+        if (hasUserChangedSetting.current) return;
+
+        setUpdateSetting(current => {
+            if (
+                current.idbaris === setting.idbaris &&
+                isEqualValue(current.refrensi_deskripsi_mapel ?? [], savedReferences)
+            ) {
+                return current;
+            }
+
+            return {
+                idbaris: setting.idbaris,
+                refrensi_deskripsi_mapel: setting.refrensi_deskripsi_mapel,
+            };
+        });
+    }, [setting]);
 
     useEffect(()=>{
         if(!mapel) return;

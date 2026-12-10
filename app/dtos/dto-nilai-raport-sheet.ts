@@ -8,12 +8,14 @@ import { currentTapel, currentTapelProperties } from "~/lib/current-tapel";
 import type { SettingRaportAppType } from "~/types/raport/setting-raport-type";
 import getOrCreateMap from "~/lib/getOrCreateMapper";
 import DtoNilaiPengetahuanRaport from "./dto-nilai-pengetahuan-raport";
+import DtoNilaiEkskul from "./dto-nilai-ekskul";
 
 export default class DtoNilaiRaport{
 
     static fromSheetToNilaiRaportApp(data:NilaiRaportSheetType):NilaiRaportAppType{
 
         const dataNilai = DtoNilaiRaport.getDataNilai(data);
+        const dataEkskul = DtoNilaiEkskul.fromSheet(data);
         const dataDeskripsi:DeskripsiRaportAppType[]=  DtoNilaiPengetahuanRaport.fromSheetToDataRaportAppType(data)
         const dataDeskripsiSpreadSheet:Partial<DataDeskripsiRaportSheetType>|undefined = DtoNilaiPengetahuanRaport.fromSheetToDataDeskripsiRaportSheetType(data);
         const TITIMANGSA_RAPORT = resolveDate(data.TITIMANGSA_RAPORT) || undefined;
@@ -33,6 +35,7 @@ export default class DtoNilaiRaport{
             dataDeskripsiSpreadSheet,
             dataDeskripsi,
             TITIMANGSA_RAPORT,
+            dataEkskul
         }
     }
     

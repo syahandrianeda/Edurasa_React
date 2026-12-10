@@ -39,33 +39,33 @@ export default function TableOlahNilaiPerbandingan({rombel, data, updateDataReka
     const semesterSebelumnya= lastRiwayatTapel ? lastRiwayatTapel?.semester : '';
     const kelasSebelumnya = lastRiwayatTapel ? lastRiwayatTapel?.jenjang  + nameRombel: "";
 
+    const handleChangeNilai = ( e: ChangeEvent<HTMLInputElement>, siswaId: OlahNilaiPerbandinganDataType["dataSiswa"]["data"]["id"], kodeMapel: jp_mapelApp["kode"] ) => {
+        
+        const inputValue = e.currentTarget.value;
+        const nilai = inputValue === "" ? null : e.currentTarget.valueAsNumber;
+        
+
+        if (nilai !== null && !Number.isFinite(nilai)) return;
+
+        updateDataRekap(draft => {
+            const siswa = draft.find(data => data.dataSiswa.data.id === siswaId);
+            const dataNilai = siswa?.dataNilai.find(item => item.mapel.kode === kodeMapel);
+
+            if (!siswa || !dataNilai?.asMember) return;
+
+            dataNilai.nilai = nilai;
+
+            for (const data of draft) {
+                Object.assign(data, calculateOlahNilaiSummary(data.dataNilai));
+            }
+
+            const ranks = calculateOlahNilaiRanks(draft);
+            for (const data of draft) {
+                data.rangking = ranks.get(data.dataSiswa.data.id) ?? null;
+            }
+        });
+    }
     
-        const handleChangeNilai = ( e: ChangeEvent<HTMLInputElement>, siswaId: OlahNilaiPerbandinganDataType["dataSiswa"]["data"]["id"], kodeMapel: jp_mapelApp["kode"] ) => {
-            
-            const inputValue = e.currentTarget.value;
-            const nilai = inputValue === "" ? null : e.currentTarget.valueAsNumber;
-            
-    
-            if (nilai !== null && !Number.isFinite(nilai)) return;
-    
-            updateDataRekap(draft => {
-                const siswa = draft.find(data => data.dataSiswa.data.id === siswaId);
-                const dataNilai = siswa?.dataNilai.find(item => item.mapel.kode === kodeMapel);
-    
-                if (!siswa || !dataNilai?.asMember) return;
-    
-                dataNilai.nilai = nilai;
-    
-                for (const data of draft) {
-                    Object.assign(data, calculateOlahNilaiSummary(data.dataNilai));
-                }
-    
-                const ranks = calculateOlahNilaiRanks(draft);
-                for (const data of draft) {
-                    data.rangking = ranks.get(data.dataSiswa.data.id) ?? null;
-                }
-            });
-        }
     if(data.length === 0){
         return <Loader className="animate-spin" size={8}/>
     }

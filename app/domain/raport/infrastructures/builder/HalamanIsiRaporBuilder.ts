@@ -22,6 +22,7 @@ export default class HalamanIsiRapotBuilder{
 
             result.dataSiswa = siswa;
             result.dataNilai = dataNilai;
+            result.dataEkskul = foundDataNilai?.dataEkskul?.nilaiEkskul?.filter(s=>s.ekskul_name!=='') ?? []
             results.push(result);
         }
         return results

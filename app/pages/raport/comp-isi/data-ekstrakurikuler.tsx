@@ -1,7 +1,11 @@
 import { TdEdura, ThEdura, TRowEdura } from "~/components/tabels/tabel-components";
 import TableWithScrolling from "~/components/tabels/table-with-scrolling";
+import type { HalamanIsiRaportType } from "~/domain/raport/types/halaman-raport/HalamanIsiRaportType";
 
-export default function DataEkstraKurikuler(){
+type Props = {
+    dataRaport:HalamanIsiRaportType | null
+}
+export default function DataEkstraKurikuler({dataRaport}:Props){
     return (
         <TableWithScrolling>
             <thead>
@@ -13,9 +17,24 @@ export default function DataEkstraKurikuler(){
                 </TRowEdura>
             </thead>
             <tbody>
-                <TRowEdura>
-                    <TdEdura colSpan={4}>-</TdEdura>
-                </TRowEdura>
+                {
+                    !dataRaport || dataRaport.dataEkskul.length === 0 && (
+                        <TRowEdura>
+                            <TdEdura colSpan={4}>-</TdEdura>
+                        </TRowEdura>
+
+                    )
+                }
+                {
+                    dataRaport?.dataEkskul?.map((ekskul, iEkskul)=>
+                        <TRowEdura key={ekskul.ekskul_name}>
+                            <TdEdura className="text-center">{iEkskul+1}.</TdEdura>
+                            <TdEdura className="text-start">{ekskul.ekskul_name}</TdEdura>
+                            <TdEdura className="text-center">{ekskul.ekskul_nilai}</TdEdura>
+                            <TdEdura className="text-center">{ekskul.ekskul_deskripsi}</TdEdura>
+                        </TRowEdura>
+                    )
+                }
             </tbody>
         </TableWithScrolling>
     )
