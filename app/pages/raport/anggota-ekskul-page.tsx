@@ -1,7 +1,7 @@
 import type { EkskrakurikurikulerDataType, EkskulAppType } from "~/domain/ekstrakurikuler/ekstrakurikuler-type"
 import TableOlahEkskul from "./compt-olah-ekskul/tabel-olah-ekskul"
 import ButtonSaveAwesome from "~/components/button-awesome/save-button"
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useState } from "react"
 import { SelectionNavigator } from "~/components/selects/selection-navigator"
 import { useImmer } from "use-immer"
 import BadgeSourceSetting from "./comp/badge-source-setting"
@@ -12,8 +12,8 @@ import {toast} from 'sonner';
 import { useCrudNilaiRaport } from "~/controllers/raport/crud/crud-nilai-raport"
 import DispatchingResponseToStore from "~/lib/dispatching-response-to-store"
 import type { NilaiRaportSheetType } from "~/types/raport/nilai-raport-sheet-type"
-import { Loader } from "lucide-react"
-import TableOlahNilaiEkstrakurikuler from "./compt-olah-ekskul/tabel-olah-nilai-ekskul"
+import { Loader } from "lucide-react";
+import { schemaNilaiRaport } from "~/domain/enloaded/schema-sheet/schema-sheet-nilai-raport"
 
 type Props = {
     initialDataEkskul:EkskrakurikurikulerDataType[],
@@ -27,7 +27,8 @@ export default function AnggotaEkstrakurikulerPage({initialDataEkskul, options, 
 
         useEffect(()=>{
             setData(initialDataEkskul);
-        },[initialDataEkskul])
+        },[initialDataEkskul, rombel]);
+        console.log({initialDataEkskul, data})
         
     const statusSaveServer = data.every(s=>s.idbaris !==0) && isEqualArrayObject(initialDataEkskul, data) && data.some(s=>s.nilaiEkskul.length !== 0);
     const onSubmit = async()=>{
@@ -54,7 +55,7 @@ export default function AnggotaEkstrakurikulerPage({initialDataEkskul, options, 
             EKSKUL_3_KETERANGAN:'text',
         }
         toast.promise(
-            actions.update({data:dto, rombel, schema}),{
+            actions.update({data:dto, rombel, schema:schemaNilaiRaport}),{
                 loading:'Sedang mengupdate anggota eksrakurikuler',
                 success:(dataRespon)=>{
                     if(!dataRespon.success){
@@ -74,7 +75,7 @@ export default function AnggotaEkstrakurikulerPage({initialDataEkskul, options, 
             <BadgeSourceSetting isFromServer={statusSaveServer} className="sticky top-14 z-50"/>
             <div className="p-1 min-h-dvh">
                 <h3 className="text-2xl mb-0 font-extrabold uppercase text-center">Pengaturan Anggota</h3>
-                <h4 className="text-xl mb-0 font-extrabold uppercase text-center"> Ekstrakurikuler {ekskulSelected?.nama}</h4>
+                <h4 className="text-xl mb-0 font-extrabold uppercase text-center"> Ekstrakurikuler {ekskulSelected?.nama ?? ('Pilih Ekstrakurikuler dulu')}</h4>
                 <h4 className="text-lg mb-7 font-extrabold uppercase text-center">Kelas {rombel}</h4>
                 <div className="text-[10px] p-2 border rounded-2xl my-2 md:w-2/3 mx-auto">
                     <ol className="list-disc list-outside ps-6">

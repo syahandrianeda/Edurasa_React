@@ -14,6 +14,8 @@ import { MapelRaportCurrentRombel } from "~/context-reduct/selectores/mapel-romb
 import { refrensiOlahNilaiRaportNeeded } from "~/domain/enloaded/intial-enloaded/by-route-page/raport/olah-nilai-raport";
 import { NilaiRaportCurrentRombelSelector } from "~/context-reduct/selectores/nilai-raport-selector";
 import { CurrentSettingRaportRombel } from "~/context-reduct/selectores/setting-raport-selector";
+import { KktpCurrentJenjangSelector } from "~/context-reduct/selectores/kktp-selector";
+import type { jp_mapelAppWithKkm } from "~/types/mapel/jp_mapel";
 
 
 export function meta({matches}: Route.MetaArgs) {
@@ -63,6 +65,7 @@ export default function SettingPredikatRaportRoute() {
     const nilaiRaportSheetApp = useAppSelector(NilaiRaportCurrentRombelSelector);
     const settingRaportServer = useAppSelector(CurrentSettingRaportRombel);
     const mapelRaport = useAppSelector(MapelRaportCurrentRombel);
+    const kktp = useAppSelector(KktpCurrentJenjangSelector);
     
     const dataNilaiRaportAsal = useMemo(()=>{
         if(!instancPaketSoal) return {raportAsal:[], raportSiap:[]};
@@ -78,11 +81,19 @@ export default function SettingPredikatRaportRoute() {
             raportSiap
         }
     }, [instancPaketSoal, dataSiswa, mapelRaport,nilaiRaportSheetApp])
-    
+    const mapelKktp: jp_mapelAppWithKkm[] = mapelRaport?.data.map(m=>{
+        const foundKktp = kktp.find(s=>s.kodemapel === m.kode)!
+        return {
+            ...m,
+            ...foundKktp
+
+        }
+    })
     return(
         <OlahRekapNilaiRaportPage 
             sourceRekapRaport={value?.extra?.sourceRekapRaport ?? 'raportSiap'} 
-            mapelRaport={mapelRaport?.data ?? []}
+            // mapelRaport={mapelRaport?.data ?? []}
+            mapelRaport={mapelKktp ?? []}
             dataSiswa={dataSiswa ?? []}
             raportAsal={dataNilaiRaportAsal.raportAsal}
             raportSheet={dataNilaiRaportAsal.raportSiap}

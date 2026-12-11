@@ -15,19 +15,22 @@ export default function TableOlahEkskul({data, ekskul_name, updateData, isSubmit
     const handleSelectCurrentSiswa = useCallback((e:ChangeEvent<HTMLInputElement>, index:number)=>{
         const {checked} = e.currentTarget;
         updateData(draft=>{
-            const siswa = draft[index]
-            if (!siswa) return
+            const siswa = draft.find(s=>s.idsiswa === index);
+            if (!siswa) {
+                alert('siswa undefined');
+                return;
+            }
 
             const alreadySelected = siswa.nilaiEkskul.some(s => s.ekskul_name === ekskul_name);
 
             if (checked && !alreadySelected) {
                 if (siswa.nilaiEkskul.length < 3) {
-                    // siswa.nilaiEkskul.push({ ekskul_name, ekskul_nilai: null, ekskul_deskripsi: null })
+                    siswa.nilaiEkskul.push({ ekskul_name, ekskul_nilai: null, ekskul_deskripsi: null })
                 }
             } else if (!checked && alreadySelected) {
                 siswa.nilaiEkskul = siswa.nilaiEkskul.filter(s => s.ekskul_name !== ekskul_name)
             }
-            siswa.countEkskul = siswa.nilaiEkskul.length
+            siswa.countEkskul = siswa.nilaiEkskul.filter(s=>Boolean(s.ekskul_name)).length
         })
 
     }, [ekskul_name, updateData]);
@@ -44,7 +47,7 @@ export default function TableOlahEkskul({data, ekskul_name, updateData, isSubmit
                     siswa.nilaiEkskul = siswa.nilaiEkskul.filter(s => s.ekskul_name !== ekskul_name)
                 }
 
-                siswa.countEkskul = siswa.nilaiEkskul.length
+                siswa.countEkskul = siswa.nilaiEkskul.filter(s=>Boolean(s.ekskul_name)).length;
             })
         })
 
@@ -55,17 +58,16 @@ export default function TableOlahEkskul({data, ekskul_name, updateData, isSubmit
         <TableWithScrolling className="text-[10px] w-10/12 mx-auto">
             <thead>
                 <TRowEdura>
+                {
+                ekskul_name && (
                     <ThEdura className="max-w-10">
-                            {
-                                ekskul_name && (
-                                    <div className="flex flex-col text-[8px]">
-                                        <input type="checkbox" checked={siswaAll} onChange={handleSelectAll} disabled={isSubmitting}/>
-                                        <span>Pilih Semua</span>
-                                    </div>
-            
-                                )
-                            }
+                    <div className="flex flex-col text-[8px]">
+                        <input type="checkbox" checked={siswaAll} onChange={handleSelectAll} disabled={isSubmitting}/>
+                        <span>Pilih Semua</span>
+                    </div>
                     </ThEdura>
+                    )
+                }
                     <ThEdura>No</ThEdura>
                     <ThEdura>Nama Siswa</ThEdura>
                     <ThEdura>Jumlah Ekskul yang diikuti</ThEdura>
@@ -80,19 +82,17 @@ export default function TableOlahEkskul({data, ekskul_name, updateData, isSubmit
                     ):(
                         data.map((ekskul, iEkskul)=>
                             <TRowEdura key={ekskul.idsiswa + '_'+ iEkskul}>
-                                <TdEdura className="text-center">
-                                    {
-                                        ekskul_name && (
-                                            <input 
-                                                type="checkbox" 
-                                                checked={ekskul.nilaiEkskul.some(s=>s.ekskul_name === ekskul_name)} 
-                                                disabled={!ekskul.nilaiEkskul.some(s=>s.ekskul_name === ekskul_name) && ekskul.nilaiEkskul.length >= 3 && isSubmitting}
-                                                onChange={(e)=>handleSelectCurrentSiswa(e, iEkskul)}
-                                                />
-
-                                        )
-                                    }
-                                </TdEdura>
+                                {
+                                ekskul_name && (
+                                    <TdEdura className="text-center">
+                                        <input 
+                                            type="checkbox" 
+                                            checked={ekskul.nilaiEkskul.some(s=>s.ekskul_name === ekskul_name)} 
+                                            disabled={!ekskul.nilaiEkskul.some(s=>s.ekskul_name === ekskul_name) && ekskul.nilaiEkskul.length >= 3 && isSubmitting}
+                                            onChange={(e)=>handleSelectCurrentSiswa(e, ekskul.idsiswa)}
+                                            />
+                                    </TdEdura> )
+                                }
                                 <TdEdura className="text-center">{iEkskul+1}</TdEdura>
                                 <TdEdura className="text-start">{ekskul.namasiswa}</TdEdura>
                                 <TdEdura className="text-start">

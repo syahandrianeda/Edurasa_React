@@ -1,7 +1,11 @@
 import { TdEdura, ThEdura, TRowEdura } from "~/components/tabels/tabel-components";
 import TableWithScrolling from "~/components/tabels/table-with-scrolling";
+import type { HalamanIsiRaportType } from "~/domain/raport/types/halaman-raport/HalamanIsiRaportType";
 
-export default function DataKesehatan(){
+type Props = {
+dataRaport:HalamanIsiRaportType |null
+}
+export default function DataKesehatan({dataRaport}:Props){
     return (
         <TableWithScrolling>
             <thead>
@@ -15,22 +19,22 @@ export default function DataKesehatan(){
                 <TRowEdura>
                     <TdEdura className="text-center">1.</TdEdura>
                     <TdEdura>Penglihatan</TdEdura>
-                    <TdEdura/>
+                    <TdEdura>{dataRaport?.perkembanganKesehatan?.penglihatan}</TdEdura>
                 </TRowEdura>
                 <TRowEdura>
                     <TdEdura className="text-center">2.</TdEdura>
                     <TdEdura>Pendengaran</TdEdura>
-                    <TdEdura/>
+                    <TdEdura>{dataRaport?.perkembanganKesehatan?.pendengaran}</TdEdura>
                 </TRowEdura>
                 <TRowEdura>
                     <TdEdura className="text-center">3.</TdEdura>
                     <TdEdura>Gigi</TdEdura>
-                    <TdEdura/>
+                    <TdEdura>{dataRaport?.perkembanganKesehatan?.gigi}</TdEdura>
                 </TRowEdura>
                 <TRowEdura>
                     <TdEdura className="text-center">4.</TdEdura>
-                    <TdEdura>Kesehatan Lainnya</TdEdura>
-                    <TdEdura/>
+                    <TdEdura>Kesehatan lainnya</TdEdura>
+                    <TdEdura>{dataRaport?.perkembanganKesehatan?.lainnya}</TdEdura>
                 </TRowEdura>
             </tbody>
         </TableWithScrolling>

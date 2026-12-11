@@ -7,19 +7,20 @@ import {
     calculateOlahNilaiSummary
 } from "~/domain/raport/infrastructures/builder/olahNilaiRekapRaportCalculations"
 import { cn } from "~/lib/utils"
-import type { jp_mapelApp } from "~/types/mapel/jp_mapel"
+import type { jp_mapelApp, jp_mapelAppWithKkm } from "~/types/mapel/jp_mapel"
 import type { SourceOlahRaport } from "../toolbar/context/olah-nilai-context"
 import { useCallback, useMemo, type ChangeEvent } from "react"
 import type { ResultRekapFooterOlahNilai } from "~/domain/raport/infrastructures/builder/SummaryOlahNilaiRekapRaportBuilder"
 import SummaryOlahNilaiRekapRaport from "~/domain/raport/infrastructures/builder/SummaryOlahNilaiRekapRaportBuilder"
 import type { UserPtk } from "~/types"
 import { Loader } from "lucide-react"
+import type { KktpSheetType } from "~/types/kktp/kktp-sheet"
 
 type Props = {
     dataRekap: DataRekapRaportOlahNilaiView[], 
     updateDataRekap: Updater<DataRekapRaportOlahNilaiView[]>,
     typeSource: SourceOlahRaport,
-    dataMapel: jp_mapelApp[],
+    dataMapel: jp_mapelAppWithKkm[],
     user:UserPtk|null,
     isSubmitting:boolean
 }
@@ -74,7 +75,7 @@ export default function TableOlahNilaiRekapRaport({dataRekap, dataMapel, updateD
 
 
     if(dataRekap.length === 0){
-        return <Loader className="animate-spin" size={8}/>
+        return <Loader className="animate-spin mx-auto" size={24}/>
     }
 
     return (
@@ -94,7 +95,7 @@ export default function TableOlahNilaiRekapRaport({dataRekap, dataMapel, updateD
                 <TRowEdura>
                     {
                         dataMapel.map((mapelHeader, iHeder)=>
-                            <ThEdura className="text-wrap max-w-24" key={mapelHeader.kode + iHeder}>{mapelHeader.kode}</ThEdura>
+                            <ThEdura className="text-wrap max-w-24" key={mapelHeader.kode + iHeder}><div className="flex flex-col"><span>{mapelHeader.kode}</span><span>{mapelHeader.kkm}</span> </div></ThEdura>
                         )
                     }
                 </TRowEdura>

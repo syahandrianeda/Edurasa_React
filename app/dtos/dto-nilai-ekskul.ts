@@ -15,15 +15,21 @@ export default class DtoNilaiEkskul{
                 currentKey.push(key);
             }
         }
-        const nilaiEkskul = [...mapperEkskul.keys()].map(no=>{
+        const nilaiEkskul: NilaiEkskulSiswa[] = [];
+        [...mapperEkskul.keys()].forEach(no=>{
            const keyName = `EKSKUL_${no}_NAMA`;
            const keyNilai = `EKSKUL_${no}_NILAI`;
            const keyKeterangan = `EKSKUL_${no}_KETERANGAN`;
-            return {
-                ekskul_name: (data as unknown as Record<string, string>)[keyName] ?? null,
-                ekskul_nilai: (data as unknown as Record<string, string>)[keyNilai] ?? null,
-                ekskul_deskripsi: (data as unknown as Record<string, string>)[keyKeterangan]?? null,
-            }
+           const detectNotNulull = (data as unknown as Record<string, string>)[keyName] ?? null;
+           if(detectNotNulull){
+               const ob =  {
+                   ekskul_name: (data as unknown as Record<string, string>)[keyName] ?? null,
+                   ekskul_nilai: (data as unknown as Record<string, string>)[keyNilai] ?? null,
+                   ekskul_deskripsi: (data as unknown as Record<string, string>)[keyKeterangan]?? null,
+               }
+               nilaiEkskul.push(ob);
+
+           }
         })
         const countEkskul = nilaiEkskul.filter(s=>Boolean(s.ekskul_name)).length;
         return {

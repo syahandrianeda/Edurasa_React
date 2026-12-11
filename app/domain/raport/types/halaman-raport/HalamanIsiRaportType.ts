@@ -1,5 +1,6 @@
 import type { EkskrakurikurikulerDataType } from "~/domain/ekstrakurikuler/ekstrakurikuler-type";
 import type { SiswaType } from "~/types/siswa";
+import type { KesehatanRaportInterface } from "../KesehatanRaportInterface";
 
 export interface DataItemNilaiRaport {
     kelompok: string,
@@ -16,10 +17,11 @@ export interface KelompokDataItemNilaiRaport{
 export interface HalamanIsiRaportType {
     dataSiswa: SiswaType,
     dataNilai: KelompokDataItemNilaiRaport[],
-    dataEkskul: EkskrakurikurikulerDataType['nilaiEkskul']
+    dataEkskul: EkskrakurikurikulerDataType['nilaiEkskul'],
+    perkembanganKesehatan:KesehatanRaportInterface|null,
+    
     kokurikuler: any,
     perkembanganFisik: any,
-    perkembanganKesehatan:any
     dataPrestasi: any,
     kehadiran: any,
     saran: any,

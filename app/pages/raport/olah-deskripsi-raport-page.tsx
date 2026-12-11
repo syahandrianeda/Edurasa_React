@@ -31,6 +31,7 @@ import DataSettingOlahDeskripsiTypeBuilder, { type RaportSiapDeskripsiIndex } fr
 import { useCrudSettingRaport } from "~/controllers/raport/crud/crud-setting-raport"
 import type { SettingRaportSheetType } from "~/types/raport/setting-raport-type"
 import { useSettingRaportDefault } from "~/domain/raport/value-default/setting-raport-default"
+import { schemaNilaiRaport } from "~/domain/enloaded/schema-sheet/schema-sheet-nilai-raport"
 
 type Props = {
     siswa:SiswaWithValidation[],
@@ -263,7 +264,7 @@ export default function OlahDeskripsiRaportPage({siswa, rombel, raportAsal, rapo
             [typeDeskripdi.mapel_deskripsi]: 'text',
         }
         toast.promise(
-            actions.update({data:dto, rombel, schema}),{
+            actions.update({data:dto, rombel, schema:schemaNilaiRaport}),{
                 loading:'Sedang mengupdate deskripsi mapel '+ mapel?.nama_mapel,
                 success:(dataRespon)=>{
                     if(!dataRespon.success){

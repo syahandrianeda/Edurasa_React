@@ -37,6 +37,7 @@ export default function TtdRaport({showStempel, showTtdKepsek, showTtdWalas, tit
                             id_ttd={idTtd}
                             showTtd={showTtdWalas} 
                             typeTitimangsa='titimangsa' 
+                            titimangsa={titimangsa}
                             jabatan={jabatanGuru} 
                             kode_mapel_ampu={mapel_or_kelas_ampu}
                             namaGuru={namaGuru}

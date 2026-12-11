@@ -1,5 +1,4 @@
 import type { EkskrakurikurikulerDataType, EkskulAppType } from "~/domain/ekstrakurikuler/ekstrakurikuler-type"
-import TableOlahEkskul from "./compt-olah-ekskul/tabel-olah-ekskul"
 import ButtonSaveAwesome from "~/components/button-awesome/save-button"
 import { useState } from "react"
 import { SelectionNavigator } from "~/components/selects/selection-navigator"
@@ -14,6 +13,7 @@ import DispatchingResponseToStore from "~/lib/dispatching-response-to-store"
 import type { NilaiRaportSheetType } from "~/types/raport/nilai-raport-sheet-type"
 import { Loader } from "lucide-react"
 import TableOlahNilaiEkstrakurikuler from "./compt-olah-ekskul/tabel-olah-nilai-ekskul"
+import { schemaNilaiRaport } from "~/domain/enloaded/schema-sheet/schema-sheet-nilai-raport"
 
 type Props = {
     initialDataEkskul:EkskrakurikurikulerDataType[],
@@ -50,7 +50,7 @@ export default function OlahNilaiEkstrakurikulerPage({initialDataEkskul, options
             EKSKUL_3_KETERANGAN:'text',
         }
         toast.promise(
-            actions.update({data:dto, rombel, schema}),{
+            actions.update({data:dto, rombel, schema:schemaNilaiRaport}),{
                 loading:'Sedang mengupdate anggota eksrakurikuler',
                 success:(dataRespon)=>{
                     if(!dataRespon.success){
@@ -70,7 +70,7 @@ export default function OlahNilaiEkstrakurikulerPage({initialDataEkskul, options
             <BadgeSourceSetting isFromServer={statusSaveServer} className="sticky top-14 z-50"/>
             <div className="p-1 min-h-dvh">
                 <h3 className="text-2xl mb-0 font-extrabold uppercase text-center">Nilai dan Deskripsi </h3>
-                <h4 className="text-xl mb-0 font-extrabold uppercase text-center"> Ekstrakurikuler {ekskulSelected?.nama}</h4>
+                <h4 className="text-xl mb-0 font-extrabold uppercase text-center"> Ekstrakurikuler {ekskulSelected?.nama ?? '(Pilih Ekstrakurikuler)'}</h4>
                 <h4 className="text-lg mb-7 font-extrabold uppercase text-center">Kelas {rombel}</h4>
                 
                 <TableOlahNilaiEkstrakurikuler isSubmitting={state.isSubmitting} data={data} updateData={setData} ekskul_name={ekskulSelected?.nama ?? ''}/>

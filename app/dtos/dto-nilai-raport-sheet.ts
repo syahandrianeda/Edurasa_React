@@ -6,9 +6,9 @@ import type { SiswaWithValidation } from "~/context-reduct/selectores/data-siswa
 import type { DataRekapRaportOlahNilaiView } from "~/domain/raport/types/rekap-raport-olah-nilai-view";
 import { currentTapel, currentTapelProperties } from "~/lib/current-tapel";
 import type { SettingRaportAppType } from "~/types/raport/setting-raport-type";
-import getOrCreateMap from "~/lib/getOrCreateMapper";
 import DtoNilaiPengetahuanRaport from "./dto-nilai-pengetahuan-raport";
 import DtoNilaiEkskul from "./dto-nilai-ekskul";
+import DtoNilaiRiwayatKesehatan from "./dto-nilai-riwayat-kesehatan";
 
 export default class DtoNilaiRaport{
 
@@ -16,9 +16,10 @@ export default class DtoNilaiRaport{
 
         const dataNilai = DtoNilaiRaport.getDataNilai(data);
         const dataEkskul = DtoNilaiEkskul.fromSheet(data);
+        const dataKesehatan = DtoNilaiRiwayatKesehatan.fromSheetToKesehatanRaportInterface(data);
         const dataDeskripsi:DeskripsiRaportAppType[]=  DtoNilaiPengetahuanRaport.fromSheetToDataRaportAppType(data)
         const dataDeskripsiSpreadSheet:Partial<DataDeskripsiRaportSheetType>|undefined = DtoNilaiPengetahuanRaport.fromSheetToDataDeskripsiRaportSheetType(data);
-        const TITIMANGSA_RAPORT = resolveDate(data.TITIMANGSA_RAPORT) || undefined;
+        const TITIMANGSA_RAPORT = resolveDate(data.TITIMANGSA_RAPORT) ?? undefined;
         
         return {
             idbaris: resolveNumber(data.idbaris),
@@ -35,7 +36,8 @@ export default class DtoNilaiRaport{
             dataDeskripsiSpreadSheet,
             dataDeskripsi,
             TITIMANGSA_RAPORT,
-            dataEkskul
+            dataEkskul,
+            dataKesehatan
         }
     }
     

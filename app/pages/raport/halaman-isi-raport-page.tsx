@@ -23,12 +23,14 @@ import { MapelRaportCurrentRombel } from "~/context-reduct/selectores/mapel-romb
 import { NilaiRaportCurrentRombelSelector } from "~/context-reduct/selectores/nilai-raport-selector";
 import HalamanIsiRapotBuilder from "~/domain/raport/infrastructures/builder/HalamanIsiRaporBuilder";
 import type { HalamanIsiRaportType } from "~/domain/raport/types/halaman-raport/HalamanIsiRaportType";
+import { CurrentSettingRaportRombel } from "~/context-reduct/selectores/setting-raport-selector";
 
 export default function HalamanIsiRaportPage(){
     const exportRef = useExportTarget('print-area-modal') as React.Ref<HTMLDivElement>;;
     const dataSiswa = useAppSelector(DataSiswaAktifRombel);
     const mapelRombel = useAppSelector(MapelRaportCurrentRombel);
     const nilaiRaport = useAppSelector(NilaiRaportCurrentRombelSelector);
+    const settingRaportServer = useAppSelector(CurrentSettingRaportRombel);
     const buildData = HalamanIsiRapotBuilder.build(nilaiRaport,mapelRombel.data, dataSiswa);
     const [showTtd, setShowTtd] = useState<boolean>(true)
     const [showTtdWalas, setShowTtdWalas] = useState<boolean>(true)
@@ -37,7 +39,7 @@ export default function HalamanIsiRaportPage(){
     const [dataRaport, setDataRaport] = useState<HalamanIsiRaportType|null>(buildData.at(0)??null);
     const semester = currentTapelProperties({variant:'getSemester'})
     
-
+    console.log({dataRaport});
     return (
         <>
             <div ref={exportRef}  className="flex flex-col gap-1 mb-5">
@@ -63,7 +65,7 @@ export default function HalamanIsiRaportPage(){
                         </li>
                         <li className="list-item flex-col mb-2">
                             <p className="font-bold">Perkembangan Kondisi Kesehatan</p>
-                            <DataKesehatan/>
+                            <DataKesehatan dataRaport={dataRaport}/>
                         </li>
                         <li className="list-item flex-col mb-2">
                             <p className="font-bold">Prestasi</p>
@@ -80,7 +82,7 @@ export default function HalamanIsiRaportPage(){
                     </ol>
                     <KeputusanKenaikanKelulusan namaSiswa={siswa?.pd_nama ?? ''} keputusan="Naik Ke kelas 6"/>
                     <DataTanggapanOrangTua/>
-                    <TtdRaport showStempel={showStempel} showTtdKepsek={showTtd} showTtdWalas={showTtdWalas} titimangsa={new Date()}/>
+                    <TtdRaport showStempel={showStempel} showTtdKepsek={showTtd} showTtdWalas={showTtdWalas} titimangsa={settingRaportServer?.titimangsa_raport ?? dataRaport?.titimangsaa ?? new Date()}/>
                 </div>
             </div>
             <div className="border sticky bottom-0 flex flex-row items-center rounded-t-xl p-2 bg-linear-to-b from-sky-300 to-sky-200 gap-2">

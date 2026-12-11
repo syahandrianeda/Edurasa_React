@@ -7,7 +7,7 @@ import { getLetters } from "~/lib/get-letters";
 import { getNumberFromString } from "~/lib/get-number";
 import { getRiwayatSemesterWithJenjang } from "~/lib/get-riwayat-semester";
 import { cn } from "~/lib/utils";
-import type { jp_mapelApp } from "~/types/mapel/jp_mapel";
+import type { jp_mapelApp, jp_mapelAppWithKkm } from "~/types/mapel/jp_mapel";
 import type { OlahNilaiPerbandinganDataType } from "~/types/raport/OlahNilaiPerbandingan";
 import type { Updater } from "use-immer"
 import { Loader } from "lucide-react";
@@ -15,7 +15,7 @@ type Props = {
     rombel:string,
     data: OlahNilaiPerbandinganDataType[],
     updateDataRekap: Updater<OlahNilaiPerbandinganDataType[]>,
-    dataMapel: jp_mapelApp[],
+    dataMapel: jp_mapelAppWithKkm[],
     isGuruMapel:boolean,
     mapelAmpu:string,
     isSubmitting:boolean
@@ -87,7 +87,13 @@ export default function TableOlahNilaiPerbandingan({rombel, data, updateDataReka
                             <ThEdura rowSpan={2}>{rombel}/{currentSemester}</ThEdura>
                             {
                                 dataMapel.map((mapel, iMapel)=>
-                                    <ThEdura key={mapel.kode+iMapel} colSpan={2}>{mapel.kode}</ThEdura>
+                                    <ThEdura key={mapel.kode+iMapel} colSpan={2}>
+                                        <div className="flex flex-col">
+                                            <span>{mapel.kode}</span>
+                                            <span>{mapel.kkm}</span>
+                                        </div>
+                                        
+                                    </ThEdura>
                                 )
                             }
                         </TRowEdura>

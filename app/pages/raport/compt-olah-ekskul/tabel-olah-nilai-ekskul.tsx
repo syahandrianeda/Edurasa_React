@@ -77,7 +77,7 @@ export default function TableOlahNilaiEkstrakurikuler({data, updateData, ekskul_
                                         disabled={isSubmitting} 
                                         id="textarea_all_nilai" 
                                         cols={3} 
-                                        value={inputAllNilai}
+                                        value={inputAllNilai ?? ''}
                                         onChange={(e)=>handlerInputAllColumns('ekskul_nilai', e.currentTarget.value) }
                                         className="w-full bg-transparent text-center outline-none focus-visible:ring-0 focus-within:ring-0 focus-visible:outline-none focus-within:outline-none" 
                                         placeholder="Ketikkan Nilai untuk diisi diseluruh kolom"></textarea>
@@ -98,7 +98,7 @@ export default function TableOlahNilaiEkstrakurikuler({data, updateData, ekskul_
                                         disabled={isSubmitting} 
                                         id="textarea_all_deskripsi" 
                                         cols={3} 
-                                        value={inputAllDeskripsi}
+                                        value={inputAllDeskripsi ?? ''}
                                         onChange={(e)=>handlerInputAllColumns('ekskul_deskripsi', e.currentTarget.value)}
                                         className="w-full bg-transparent text-center outline-none focus-visible:ring-0 focus-within:ring-0 focus-visible:outline-none focus-within:outline-none" 
                                         placeholder="Ketikkan deskripsi keterangan nilai untuk diisi diseluruh kolom"></textarea>
@@ -122,8 +122,8 @@ export default function TableOlahNilaiEkstrakurikuler({data, updateData, ekskul_
                                 <TdEdura>{ekskul.namasiswa}</TdEdura>
                                 <TdEdura className="p-0 w-1/3">
                                     {
-                                        ekskul.nilaiEkskul.map((currentNilaiMapel:NilaiEkskulSiswa, iCurrentNilaiMapel:number)=>
-                                            currentNilaiMapel.ekskul_name === ekskul_name && (
+                                       ekskul.nilaiEkskul.map((currentNilaiMapel:NilaiEkskulSiswa, iCurrentNilaiMapel:number)=>
+                                            ekskul_name && currentNilaiMapel.ekskul_name === ekskul_name && (
                                                 <textarea 
                                                     disabled={isSubmitting} key={iCurrentNilaiMapel+''+currentNilaiMapel.ekskul_name} 
                                                     cols={3} 
@@ -138,8 +138,8 @@ export default function TableOlahNilaiEkstrakurikuler({data, updateData, ekskul_
                                 </TdEdura>
                                 <TdEdura className="p-0 w-2/3">
                                     {
-                                        ekskul.nilaiEkskul.map((currentNilaiMapel:NilaiEkskulSiswa, iCurrentNilaiMapel:number)=>
-                                            currentNilaiMapel.ekskul_name === ekskul_name && (
+                                         ekskul.nilaiEkskul.map((currentNilaiMapel:NilaiEkskulSiswa, iCurrentNilaiMapel:number)=>
+                                            ekskul_name && currentNilaiMapel.ekskul_name === ekskul_name && (
                                                 <textarea 
                                                     disabled={isSubmitting}  
                                                     key={iCurrentNilaiMapel+''+currentNilaiMapel.ekskul_name} 

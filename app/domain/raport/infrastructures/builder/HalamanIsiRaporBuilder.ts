@@ -19,10 +19,13 @@ export default class HalamanIsiRapotBuilder{
             const foundDataNilai = nilaiRaportAppType.find(s=>s.idsiswa === siswa.id);
             const dataItemRaport = this.buildDataItemNilaiRaport(siswa,mapelRombel, foundDataNilai?.dataDeskripsiSpreadSheet);//foundDataNilai?.dataNilai)
             const dataNilai = this.buildKelompokDataItemNilaiRaport(dataItemRaport)
+            const perkembanganKesehatan = foundDataNilai?.dataKesehatan ?? null;
 
             result.dataSiswa = siswa;
             result.dataNilai = dataNilai;
-            result.dataEkskul = foundDataNilai?.dataEkskul?.nilaiEkskul?.filter(s=>s.ekskul_name!=='') ?? []
+            result.dataEkskul = foundDataNilai?.dataEkskul?.nilaiEkskul?.filter(s=>s.ekskul_name!=='') ?? [],
+            result.perkembanganKesehatan = perkembanganKesehatan
+            result.titimangsaa = foundDataNilai?.TITIMANGSA_RAPORT ?? new Date()
             results.push(result);
         }
         return results

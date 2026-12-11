@@ -1,3 +1,4 @@
+import type { KktpSheetType } from "../kktp/kktp-sheet";
 import type { SiswaType } from "../siswa";
 import type { InterfaceMapel } from "./mapel";
 
@@ -33,3 +34,5 @@ export interface jp_mapelSheet{
     // status:string
         source:InterfaceMapel
 }
+
+export type jp_mapelAppWithKkm = jp_mapelApp & KktpSheetType;

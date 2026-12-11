@@ -29,6 +29,7 @@ export default function SelTtdKepsek({showStempel, showTtd, typeTitimangsa, type
 
             <div className="leading-5">
                 {/* <p contentEditable={true} suppressContentEditableWarning={true}>{KABUPATEN_KOTA},  {formatTanggalIndonesia(titimangsa ?? new Date())}</p> */}
+                
                 <KeteranganTitimangsaComp type={typeTitimangsa} titimangsa={titimangsa ?? new Date()}/>
                 <KeteranganJabatanKepsekTtdComp type={typeJabatan}/>
             </div>

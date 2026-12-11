@@ -31,7 +31,7 @@ export default function DataEkstraKurikuler({dataRaport}:Props){
                             <TdEdura className="text-center">{iEkskul+1}.</TdEdura>
                             <TdEdura className="text-start">{ekskul.ekskul_name}</TdEdura>
                             <TdEdura className="text-center">{ekskul.ekskul_nilai}</TdEdura>
-                            <TdEdura className="text-center">{ekskul.ekskul_deskripsi}</TdEdura>
+                            <TdEdura className="text-center text-wrap">{ekskul.ekskul_deskripsi}</TdEdura>
                         </TRowEdura>
                     )
                 }

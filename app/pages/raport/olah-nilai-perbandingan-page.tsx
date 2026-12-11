@@ -23,6 +23,9 @@ import type { UserPtk } from "~/types";
 import DtoNilaiRaport from "~/dtos/dto-nilai-raport-sheet";
 import type { NilaiRaportSheetType } from "~/types/raport/nilai-raport-sheet-type";
 import DispatchingResponseToStore from "~/lib/dispatching-response-to-store";
+import { schemaNilaiRaport } from "~/domain/enloaded/schema-sheet/schema-sheet-nilai-raport";
+import type { jp_mapelAppWithKkm } from "~/types/mapel/jp_mapel";
+import { KktpCurrentJenjangSelector } from "~/context-reduct/selectores/kktp-selector";
 
 export default function OlahNilaiPerbandinganPage(){
     const {actions, state} = useCrudNilaiRaport();
@@ -37,6 +40,8 @@ export default function OlahNilaiPerbandinganPage(){
     const dataSiswa = useAppSelector(DataSiswaAktifWithValidation);
     const mapelRaport = useAppSelector(MapelRaportCurrentRombel);
     const settingRaportServer = useAppSelector(CurrentSettingRaportRombel);
+    const kktp = useAppSelector(KktpCurrentJenjangSelector);
+    
     
     const {raportAsal, raportSheet} = useMemo(()=>{
         if(!instancPaketSoal) return {raportAsal:[], raportSheet:[]};
@@ -112,18 +117,19 @@ export default function OlahNilaiPerbandinganPage(){
            const schemaByField:Record<string, string> = {
                 idbaris:'number',
                 idsiswa:'number',
+                rombel: 'text',
                 tanggallahir:'date',
                 TITIMANGSA_RAPORT: 'date',
                 semester:'number',
                 tapelshort:'number',
                 ...Object.fromEntries(mapelRaport.data.map(m=>[m.kode, 'number']))
            }
-           const submittedFields = new Set(final.flatMap(row => Object.keys(row)));
-           const schema = Object.fromEntries(
-                Object.entries(schemaByField).filter(([field]) => submittedFields.has(field))
-           );
-           
-           const request = actions.update({data:final, rombel, schema}).then(async dataRespon => {
+        //    const submittedFields = new Set(final.flatMap(row => Object.keys(row)));
+        //    const schema = Object.fromEntries(
+        //         Object.entries(schemaByField).filter(([field]) => submittedFields.has(field))
+        //    );
+        //    const schemaNilaiRaportA = schemaNilaiRaport
+           const request = actions.update({data:final, rombel, schema:schemaNilaiRaport}).then(async dataRespon => {
                 if (!dataRespon.success) {
                     const message = typeof dataRespon.message === 'string'
                         ? dataRespon.message
@@ -200,7 +206,14 @@ export default function OlahNilaiPerbandinganPage(){
         setRekapData(raportSheet)
 
     }, [raportSheet, setRekapData ])
-
+    const mapelKktp: jp_mapelAppWithKkm[] = mapelRaport?.data.map(m=>{
+            const foundKktp = kktp.find(s=>s.kodemapel === m.kode)!
+            return {
+                ...m,
+                ...foundKktp
+    
+            }
+        })
     return (
         <div className="p-1 relative">
             <BadgeSourceSetting isFromServer={isSaved} className="sticky top-14 z-50"/>
@@ -209,7 +222,7 @@ export default function OlahNilaiPerbandinganPage(){
                 isSubmitting={state.isSubmitting} 
                 isGuruMapel={isGuruMapel}
                 mapelAmpu={mapelGuruBidang ?? ''}
-                rombel={rombel??''} updateDataRekap={setRekapData} data={rekapData} dataMapel={mapelRaport.data ?? []}/>
+                rombel={rombel??''} updateDataRekap={setRekapData} data={rekapData} dataMapel={mapelKktp ?? []}/>
             <div className="border print:hidden z-50 sticky bottom-0 flex flex-row justify-center items-center rounded-t-xl p-2 bg-linear-to-b from-sky-300 to-sky-200 gap-2">
                 <ButtonSaveAwesome disabled={state.isSubmitting} className="px-4 py-0 text-[12px]" labelButton="Ambil Rekap Asli" onClick={handleGetRaportAsal}>
                     <Paperclip size={12}/>

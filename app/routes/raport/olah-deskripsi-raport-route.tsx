@@ -1,5 +1,4 @@
 import type { controlDropdownKelas } from "~/components/dropdowns/rombel-dropdown";
-import { ConfigToolbarOlahNilai } from "~/controllers/raport/toolbar/config-toolbar-olah-nilai";
 import { refrensiOlahNilaiRaportNeeded } from "~/domain/enloaded/intial-enloaded/by-route-page/raport/olah-nilai-raport";
 import type { Route } from "./+types/olah-deskripsi-raport-route";
 import OlahDeskripsiRaportPage from "~/pages/raport/olah-deskripsi-raport-page";
@@ -8,7 +7,7 @@ import { DataSiswaAktifWithValidation } from "~/context-reduct/selectores/data-s
 import { InstanceDataTagihanPenilaianSector } from "~/context-reduct/selectores/daftar-tagihan-penilaian-selector";
 import { NilaiRaportCurrentRombelSelector } from "~/context-reduct/selectores/nilai-raport-selector";
 import { CurrentSettingRaportRombel } from "~/context-reduct/selectores/setting-raport-selector";
-import { PropertyKurikulumCurrentJenjang, PropertyKurikulumMapelAktifSelector } from "~/context-reduct/selectores/kurmer-selector";
+import { PropertyKurikulumCurrentJenjang } from "~/context-reduct/selectores/kurmer-selector";
 import { SettingPredikatCurrentRombel } from "~/context-reduct/selectores/setting-predikat-selector.";
 import { initialDataSettingPredikat } from "~/domain/raport/value-default/setting-predikat-data";
 
@@ -41,7 +40,7 @@ export function clientLoader({}:Route.ComponentProps){
         
 
     return {
-        titleTambahan:'Olah Deskripsi',
+        titleTambahan:'Deskripsi Raport',
         controlKelas: settingRombel,
         // toolbarTabs: undefined,// ConfigToolbarDesainPraSoal,//ConfigToolbarSelectMapel
         showExport:false,

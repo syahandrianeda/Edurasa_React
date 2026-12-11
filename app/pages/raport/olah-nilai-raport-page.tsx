@@ -6,7 +6,7 @@ import type { DataRekapRaportOlahNilaiView } from "~/domain/raport/types/rekap-r
 import { useImmer } from "use-immer";
 import ListKeteranganMapelRaport from "./comp/list-mapel-raport";
 import ButtonSaveAwesome from "~/components/button-awesome/save-button";
-import type { jp_mapelApp } from "~/types/mapel/jp_mapel";
+import type { jp_mapelApp, jp_mapelAppWithKkm } from "~/types/mapel/jp_mapel";
 import type { SourceOlahRaport } from "~/controllers/raport/toolbar/context/olah-nilai-context";
 import { useExportTarget } from "~/layouts/exports/export-target-provider";
 import ButtonPrintModal from "~/controllers/modal-cetak/control-export-print";
@@ -28,10 +28,12 @@ import DispatchingResponseToStore from "~/lib/dispatching-response-to-store";
 import { Field, FieldContent, FieldGroup } from "~/components/ui/field";
 import TtdRekapRaport from "./comp/ttd-rekap-raport";
 import type { SettingRaportAppType } from "~/types/raport/setting-raport-type";
+import { schemaNilaiRaport } from "~/domain/enloaded/schema-sheet/schema-sheet-nilai-raport";
+import type { KktpSheetType } from "~/types/kktp/kktp-sheet";
 
 type Props = {
     sourceRekapRaport:SourceOlahRaport,
-    mapelRaport: jp_mapelApp[],
+    mapelRaport: jp_mapelAppWithKkm[],
     dataSiswa:SiswaWithValidation[],
     // initialDataRaport: DataRekapRaportOlahNilaiView [],
     raportAsal: DataRekapRaportOlahNilaiView[],
@@ -46,7 +48,7 @@ export default function OlahRekapNilaiRaportPage(
         sourceRekapRaport,
         raportAsal,
         raportSheet,
-        settingRaport
+        settingRaport,
     }:Props){
     const exportRef = useExportTarget('print-area-modal') as React.Ref<HTMLDivElement>;
     const {actions, state} = useCrudNilaiRaport();
@@ -165,6 +167,7 @@ export default function OlahRekapNilaiRaportPage(
        const schema= {
             idbaris:'number',
             idsiswa:'number',
+            rombel:'text',
             tanggallahir:'date',
             TITIMANGSA_RAPORT: 'date',
             semester:'number',
@@ -172,7 +175,7 @@ export default function OlahRekapNilaiRaportPage(
             ...mapelRaport.map(m=>({[m.kode]:'number'}))
        }
        
-       toast.promise(actions.update({data:final, rombel, schema:schema}), {
+       toast.promise(actions.update({data:final, rombel, schema:schemaNilaiRaport}), {
             loading:'Sedang mengirimkan data',
             success:(dataRespon)=>{
                 const {success, data, detailResponse} = dataRespon
