@@ -148,8 +148,7 @@ export default function OlahRekapNilaiRaportPage(
         }): raportSiap;
 
        
-       // const nilaiRaportApp = DtoNilaiRaport.fromDataRekapRaportOlahNilaiViewToNilaiRaportAppType(raportSiap, raportSheet, dataSiswa)
-       // const dtoToSheet = DtoNilaiRaport.arrayFromNilaiRaportAppToNilaiRaportSheet(nilaiRaportApp);
+       
        const dataRealParam = DtoNilaiRaport.fromDataRekapRaportOlahNilaiViewToNilaiRaportSheetType(raportGuard,raportSheet,dataSiswa, settingRaport);
        const final = isGuruMapel ? dataRealParam.map(m=>{
             if(allNewData){

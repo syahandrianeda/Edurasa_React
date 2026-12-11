@@ -59,7 +59,7 @@ export default function OlahDeskripsiRaportPage({siswa, rombel, raportAsal, rapo
     const [kompetensiSelected, setKompetensiSelected] = useState<TypeStrukturRefrenceDescription>(initialKompetensiSelected);
 
     const defaultSetting = useSettingRaportDefault();
-    const [updateSetting, setUpdateSetting] = useState<Pick<SettingRaportAppType,"idbaris"|"refrensi_deskripsi_mapel">>(
+    const [updateSetting, setUpdateSetting] = useState<Pick<SettingRaportAppType,"idbaris"|"rombel"|"refrensi_deskripsi_mapel">>(
         () => setting ?? defaultSetting
     );
     const lastSavedSettingReferences = useRef(setting?.refrensi_deskripsi_mapel ?? []);
@@ -122,6 +122,7 @@ export default function OlahDeskripsiRaportPage({siswa, rombel, raportAsal, rapo
 
             return {
                 idbaris: setting.idbaris,
+                rombel: setting.rombel ?? rombel,
                 refrensi_deskripsi_mapel: setting.refrensi_deskripsi_mapel,
             };
         });
@@ -268,6 +269,7 @@ export default function OlahDeskripsiRaportPage({siswa, rombel, raportAsal, rapo
                 loading:'Sedang mengupdate deskripsi mapel '+ mapel?.nama_mapel,
                 success:(dataRespon)=>{
                     if(!dataRespon.success){
+                        console.log({dataRespon})
                         return 'Gagal mengupdate data, lihat pesan error di console'
                     }
                     const {success, data, detailResponse} = dataRespon;

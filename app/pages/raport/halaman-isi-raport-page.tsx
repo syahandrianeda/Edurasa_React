@@ -39,7 +39,7 @@ export default function HalamanIsiRaportPage(){
     const [dataRaport, setDataRaport] = useState<HalamanIsiRaportType|null>(buildData.at(0)??null);
     const semester = currentTapelProperties({variant:'getSemester'})
     
-    console.log({dataRaport});
+    
     return (
         <>
             <div ref={exportRef}  className="flex flex-col gap-1 mb-5">

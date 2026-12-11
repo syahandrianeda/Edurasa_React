@@ -16,7 +16,12 @@ export default class SettingRaportRepository extends AppScriptSheet implements S
                 useStempel: 'number',
                 hasRegisteredMapel: 'number',
                 refrensi_deskripsi_mapel: 'text',
-                titimangsa_raport:'date'
+                titimangsa_raport:'date',
+                rombel:'text',
+                kepsek_name:'text',
+                kepsek_nip:'text',
+                walikelas_name:'text',
+                walikelas_nip:'text'
             };
             const schema = Object.fromEntries(
                 Object.entries(schemaByField).filter(([field]) => Object.hasOwn(param, field))
@@ -25,7 +30,7 @@ export default class SettingRaportRepository extends AppScriptSheet implements S
                 data: JSON.stringify([param]),
                 key_match:'idbaris',
                 key_index:'idbaris',
-                schema:JSON.stringify(schema),
+                schema:JSON.stringify(schemaByField),
                 action:'upsertBaru'
             }
             this.createSheetNilaiTabSettingRaport(param.rombel, paramUpdate);

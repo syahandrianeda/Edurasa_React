@@ -1,6 +1,9 @@
 import type { EkskrakurikurikulerDataType } from "~/domain/ekstrakurikuler/ekstrakurikuler-type";
 import type { SiswaType } from "~/types/siswa";
 import type { KesehatanRaportInterface } from "../KesehatanRaportInterface";
+import type { TinggiBadanRaportInterface } from "../TinggiBadanRaportInterface";
+import type { BeratBadanRaportInterface } from "../BeratBadanRaportInterface";
+import type { TinggiBadangIndukType } from "~/types/buku-induk/buku-induk-sheet-type";
 
 export interface DataItemNilaiRaport {
     kelompok: string,
@@ -14,14 +17,21 @@ export interface KelompokDataItemNilaiRaport{
     namaGrup: string,
     data:DataItemNilaiRaport[]
 }
+export interface PerkembanganFisikHalamanisiRaport {
+    tinggiBadan:{semester1:number, semester2:number}//TinggiBadanRaportInterface[]
+    beratBadan: BeratBadanRaportInterface[]
+    
+}
 export interface HalamanIsiRaportType {
     dataSiswa: SiswaType,
     dataNilai: KelompokDataItemNilaiRaport[],
     dataEkskul: EkskrakurikurikulerDataType['nilaiEkskul'],
     perkembanganKesehatan:KesehatanRaportInterface|null,
+    // perkembanganFisik: PerkembanganFisikHalamanisiRaport,
+    dataTinggiBadan?:TinggiBadangIndukType,
+    dataTBeratBadan?:TinggiBadangIndukType,
     
     kokurikuler: any,
-    perkembanganFisik: any,
     dataPrestasi: any,
     kehadiran: any,
     saran: any,

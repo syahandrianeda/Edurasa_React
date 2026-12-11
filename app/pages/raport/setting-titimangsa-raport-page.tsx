@@ -1,4 +1,4 @@
-import {useEffect, useState} from 'react';
+import {useCallback, useEffect, useState} from 'react';
 import { CalendarPicker } from "~/components/form-custom/calendar";
 import { useAppSelector } from "~/context-reduct/hook";
 import { currentTapel, currentTapelProperties } from "~/lib/current-tapel"
@@ -13,6 +13,7 @@ import DispatchingResponseToStore from '~/lib/dispatching-response-to-store';
 import type { SettingRaportSheetType } from '~/types/raport/setting-raport-type';
 import { CurrentSettingRaportRombel } from '~/context-reduct/selectores/setting-raport-selector';
 import { useSettingRaportDefault } from '~/domain/raport/value-default/setting-raport-default';
+import { resolveSettingRaport } from '~/domain/raport/value-default/setting-raport-data';
 
 export default function SettingTitimangsaRaportPage(){
     const tapel = currentTapel({variant:'full'});
@@ -21,8 +22,8 @@ export default function SettingTitimangsaRaportPage(){
     const settingRaportServer = useAppSelector(CurrentSettingRaportRombel);
     const settingRaportDefault = useSettingRaportDefault();
     const {actions, state} = useCrudSettingRaport();
-    const settingRaport = settingRaportServer ?? settingRaportDefault;
-    const sourceDate = settingRaportServer?.titimangsa_raport
+    const settingRaport = resolveSettingRaport(settingRaportServer, settingRaportDefault);
+    const sourceDate = settingRaport.titimangsa_raport
         ?? settingRaportDefault.titimangsa_raport
         ?? new Date();
     const sourceDateTimestamp = sourceDate.getTime();
@@ -59,8 +60,8 @@ export default function SettingTitimangsaRaportPage(){
         });
     }, [rombel, sourceDateTimestamp]);
 
-    const onSubmit = async ()=>{
-        const mergeData = {...settingRaportDefault,...settingRaport, titimangsa_raport: titimangsa};
+    const onSubmit = useCallback(async ()=>{
+        const mergeData = {...settingRaportDefault,...settingRaport, titimangsa_raport: titimangsa, rombel};
         const dto = DtoSettingRaport.toSheet(mergeData);
         toast.promise(
             actions.update(dto), {
@@ -75,7 +76,7 @@ export default function SettingTitimangsaRaportPage(){
             }
         )
 
-    }
+    },[settingRaport, settingRaportDefault, actions, rombel, titimangsa])
 
     return (
         <div className="p-1 h-dvh">

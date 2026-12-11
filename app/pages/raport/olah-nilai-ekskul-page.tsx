@@ -54,6 +54,7 @@ export default function OlahNilaiEkstrakurikulerPage({initialDataEkskul, options
                 loading:'Sedang mengupdate anggota eksrakurikuler',
                 success:(dataRespon)=>{
                     if(!dataRespon.success){
+                        console.log({dataRespon})
                         return 'Gagal mengupdate data, lihat pesan error di console'
                     }
                     const {success, data, detailResponse} = dataRespon;

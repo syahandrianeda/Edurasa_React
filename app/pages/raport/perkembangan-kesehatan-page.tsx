@@ -47,8 +47,8 @@ export default function PerkembanganKesehatanPage({data, rombel}:Props){
             actions.update({data:dto, rombel, schema:schemaNilaiRaport}),{
                 loading:'Sedang mengupdate riwayat kesehatan',
                 success:(dataRespon)=>{
-                    console.log({dataRespon})
                     if(!dataRespon.success){
+                        console.log({dataRespon})
                         return 'Gagal mengupdate data, lihat pesan error di console'
                     }
                     const {success, data, detailResponse} = dataRespon;
