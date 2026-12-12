@@ -30,6 +30,8 @@ import TtdRekapRaport from "./comp/ttd-rekap-raport";
 import type { SettingRaportAppType } from "~/types/raport/setting-raport-type";
 import { schemaNilaiRaport } from "~/domain/enloaded/schema-sheet/schema-sheet-nilai-raport";
 import type { KktpSheetType } from "~/types/kktp/kktp-sheet";
+import { useModal } from "~/components/modals/modal-provider";
+import type { ModalPengolahanNilaiRiwayatRaport } from "~/domain/raport/types/modal-nilai-raport/pengolahan-nilai-riwayat-raport";
 
 type Props = {
     sourceRekapRaport:SourceOlahRaport,
@@ -51,6 +53,7 @@ export default function OlahRekapNilaiRaportPage(
         settingRaport,
     }:Props){
     const exportRef = useExportTarget('print-area-modal') as React.Ref<HTMLDivElement>;
+    const {actions:modalAction} = useModal<ModalPengolahanNilaiRiwayatRaport>()
     const {actions, state} = useCrudNilaiRaport();
     const user = getSessionApp<UserPtk>();
     const isGuruMapel = user?.jabatan === 'Guru Mapel';
@@ -108,20 +111,27 @@ export default function OlahRekapNilaiRaportPage(
             setRaportSiap(raportAsal)
         }
 
-    }, [raportAsal,sourceRekapRaport ])
+    }, [raportAsal,sourceRekapRaport ]);
+
+    const handleGetRaportAsalModal = useCallback(()=>{
+        
+        modalAction.open('NILAI RAPORT SEMESTER SEBELUMNYA', {source:raportAsal, updateData:setRaportSiap, koleksiMapel:mapelRaport, rombel})
+
+    },[raportAsal, sourceRekapRaport])
+
     const handleGetRaportSheet = useCallback(()=>{
         if(!raportSheet || raportSheet.length === 0){
-                ShowToasterError('Anda Tidak mempunyai nilai Rekap Raport Server')
+                ShowToasterError('Anda Tidak mempunyai nilai Rekap Siap Cetak')
         }
-        const konfirmasi = confirm('Anda yakin ingin mengambil nilai dari Rekap Raport Server? Nilai terakhir akan ditimpa. Namun, masih belum tersimpan hingga Anda menyimpannya?');
+        const konfirmasi = confirm('Anda yakin ingin mengambil nilai dari Rekap Siap Cetak? Nilai terakhir akan ditimpa. Namun, masih belum tersimpan hingga Anda menyimpannya?');
         if(!konfirmasi){
-            ShowToasterError('Anda membatalkan pengambilan data raport server')
+            ShowToasterError('Anda membatalkan pengambilan data Siap Cetak')
             return;
         }
             
 
         if(sourceRekapRaport === 'raportSiap' && raportSheet){
-            ShowToasterSuccess('Anda berhasil mengambil data raport server yang terakhir disimpan')
+            ShowToasterSuccess('Anda berhasil mengambil data Siap Cetak yang terakhir disimpan')
             setRaportSiap(raportSheet)
         }
 
@@ -289,10 +299,11 @@ export default function OlahRekapNilaiRaportPage(
                             <ButtonSaveAwesome disabled={state.isSubmitting} className="px-4 py-0 text-[12px]" labelButton="Simpan" onClick={onSubmit}>
                                 {state.isSubmitting && <Loader className="animate-spin" size={8}/>}
                             </ButtonSaveAwesome>
-                            <ButtonSaveAwesome disabled={state.isSubmitting} className="px-4 py-0 text-[12px]" labelButton="Ambil Rekap Asli" onClick={handleGetRaportAsal}>
+                            {/* <ButtonSaveAwesome disabled={state.isSubmitting} className="px-4 py-0 text-[12px]" labelButton="Data Koreksian" onClick={handleGetRaportAsal}> */}
+                            <ButtonSaveAwesome disabled={state.isSubmitting} className="px-4 py-0 text-[12px]" labelButton="Data Koreksian" onClick={handleGetRaportAsalModal}>
                                 <Paperclip size={12}/>
                             </ButtonSaveAwesome>
-                            <ButtonSaveAwesome disabled={state.isSubmitting} className="px-4 py-0 text-[12px]" labelButton="Data Server" onClick={handleGetRaportSheet}>
+                            <ButtonSaveAwesome disabled={state.isSubmitting} className="px-4 py-0 text-[12px]" labelButton="Data Siap Cetak" onClick={handleGetRaportSheet}>
                                 <Paperclip size={12}/>
                             </ButtonSaveAwesome>
                             

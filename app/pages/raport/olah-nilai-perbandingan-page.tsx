@@ -26,8 +26,11 @@ import DispatchingResponseToStore from "~/lib/dispatching-response-to-store";
 import { schemaNilaiRaport } from "~/domain/enloaded/schema-sheet/schema-sheet-nilai-raport";
 import type { jp_mapelAppWithKkm } from "~/types/mapel/jp_mapel";
 import { KktpCurrentJenjangSelector } from "~/context-reduct/selectores/kktp-selector";
+import { useModal } from "~/components/modals/modal-provider";
+import type { ModalPengolahanNilaiKoreksian } from "~/domain/raport/types/modal-nilai-raport/pengolahan-nilai-riwayat-raport";
 
 export default function OlahNilaiPerbandinganPage(){
+    const {actions:actionModal} = useModal<ModalPengolahanNilaiKoreksian>()
     const {actions, state} = useCrudNilaiRaport();
     const user = getSessionApp<UserPtk>();
     const isGuruMapel = user?.jabatan === 'Guru Mapel';
@@ -190,6 +193,9 @@ export default function OlahNilaiPerbandinganPage(){
         setRekapData(raportAsal)
     },[raportAsal, setRekapData]);
 
+    const handleModal = useCallback(()=>{
+        actionModal.open('NILAI RAPORT KOREKSIAN', {source:raportAsal, rombel, koleksiMapel:mapelRaport.data, updateData:setRekapData}, {closeOnOutsideClick:false})
+    }, [raportAsal, setRekapData, mapelRaport, rombel])
     const handleGetRaportSheet = useCallback(()=>{
         if(!raportSheet || raportSheet.length === 0){
                 ShowToasterError('Anda Tidak mempunyai nilai Rekap Raport Server')
@@ -224,10 +230,11 @@ export default function OlahNilaiPerbandinganPage(){
                 mapelAmpu={mapelGuruBidang ?? ''}
                 rombel={rombel??''} updateDataRekap={setRekapData} data={rekapData} dataMapel={mapelKktp ?? []}/>
             <div className="border print:hidden z-50 sticky bottom-0 flex flex-row justify-center items-center rounded-t-xl p-2 bg-linear-to-b from-sky-300 to-sky-200 gap-2">
-                <ButtonSaveAwesome disabled={state.isSubmitting} className="px-4 py-0 text-[12px]" labelButton="Ambil Rekap Asli" onClick={handleGetRaportAsal}>
+                {/* <ButtonSaveAwesome disabled={state.isSubmitting} className="px-4 py-0 text-[12px]" labelButton="Data Koreksian" onClick={handleGetRaportAsal}> */}
+                <ButtonSaveAwesome disabled={state.isSubmitting} className="px-4 py-0 text-[12px]" labelButton="Data Koreksian" onClick={ handleModal}>
                     <Paperclip size={12}/>
                 </ButtonSaveAwesome>
-                <ButtonSaveAwesome disabled={state.isSubmitting} className="px-4 py-0 text-[12px]" labelButton="Ambil Data Server" onClick={handleGetRaportSheet}>
+                <ButtonSaveAwesome disabled={state.isSubmitting} className="px-4 py-0 text-[12px]" labelButton="Data Siap Cetak" onClick={handleGetRaportSheet}>
                     <Paperclip size={12}/>
                 </ButtonSaveAwesome>
                 <ButtonSaveAwesome disabled={state.isSubmitting} className="px-4 py-0 text-[12px]" labelButton="Simpan Server" onClick={onSubmit}>

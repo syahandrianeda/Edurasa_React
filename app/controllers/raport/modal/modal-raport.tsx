@@ -7,6 +7,10 @@ function titleModal(state:ModalState):string{
     switch (state.type){
         case 'RIWAYAT BERAT TINGGI BADAN':
             return 'Riwayat Berat dan Tinggi Badan';
+        case 'NILAI RAPORT SEMESTER SEBELUMNYA':
+            return 'Rekap Nilai Raport Koreksian';
+        case 'NILAI RAPORT KOREKSIAN':
+            return 'Rekapitulasi Nilai Raport Koreksian'
         default:
             return 'Modal Buku Induk'
     }

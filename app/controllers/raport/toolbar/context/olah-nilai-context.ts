@@ -16,7 +16,7 @@ export const DataSourceOlahRaportSelection: SourceOlahRaportSelection[] = [
     },
     {
         source: 'raportAsal',
-        label: 'Rekap Raport Nila Asal',
+        label: 'Rekap Raport Nilai Asal',
         description: 'Rekap Raport Nilai Asal maksudnya adalah nilai akhir tiap mata pelajaran dari hasil pengerjaan koreksian, import nilai, di masing-masing tagihan. Rekap Nilai ini bisa Anda jadikan sumber utama nilai Rekap Raport Siap Cetak'
     },
 ]
