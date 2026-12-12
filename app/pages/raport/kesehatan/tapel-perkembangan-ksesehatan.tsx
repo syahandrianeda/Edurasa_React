@@ -52,7 +52,7 @@ export default function TablePerkebanganKesehatan({data, setData, isSubmitting}:
         })
     }, [setData]);
 
-    console.log({data})
+    
  
     return (
         <TableWithScrolling className="text-[10px]">
@@ -69,7 +69,7 @@ export default function TablePerkebanganKesehatan({data, setData, isSubmitting}:
                             <input type="text" 
                                 disabled={isSubmitting} 
                                 id="textarea_all_pendengaran" 
-                                value={inputValue.pendengaran}
+                                value={inputValue.pendengaran ?? ''}
                                 onChange={(e)=>handlerInputAllColumns('pendengaran', e.currentTarget.value) }
                                 className="w-full bg-transparent text-center outline-none focus-visible:ring-0 focus-within:ring-0 focus-visible:outline-none focus-within:outline-none" 
                                 placeholder="Ketik di sini"/>
@@ -81,7 +81,7 @@ export default function TablePerkebanganKesehatan({data, setData, isSubmitting}:
                             <input type="text" 
                                 disabled={isSubmitting} 
                                 id="textarea_all_penglihatan"
-                                value={inputValue.penglihatan}
+                                value={inputValue.penglihatan ?? ''}
                                 onChange={(e)=>handlerInputAllColumns('penglihatan', e.currentTarget.value) }
                                 className="w-full bg-transparent text-center outline-none focus-visible:ring-0 focus-within:ring-0 focus-visible:outline-none focus-within:outline-none" 
                                 placeholder="Ketik di sini"/>
@@ -93,7 +93,7 @@ export default function TablePerkebanganKesehatan({data, setData, isSubmitting}:
                             <input type="text" 
                                 disabled={isSubmitting} 
                                 id="textarea_all_gigi"
-                                value={inputValue.gigi}
+                                value={inputValue.gigi ?? ''}
                                 onChange={(e)=>handlerInputAllColumns('gigi', e.currentTarget.value) }
                                 className="w-full bg-transparent text-center outline-none focus-visible:ring-0 focus-within:ring-0 focus-visible:outline-none focus-within:outline-none" 
                                 placeholder="Ketik di sini"/>
@@ -105,7 +105,7 @@ export default function TablePerkebanganKesehatan({data, setData, isSubmitting}:
                             <input type="text" 
                                 disabled={isSubmitting} 
                                 id="textarea_all_lainnya" 
-                                value={inputValue.lainnya}
+                                value={inputValue.lainnya ?? ''}
                                 onChange={(e)=>handlerInputAllColumns('lainnya', e.currentTarget.value) }
                                 className="w-full bg-transparent text-center outline-none focus-visible:ring-0 focus-within:ring-0 focus-visible:outline-none focus-within:outline-none" 
                                 placeholder="Ketik di sini"/>
@@ -127,7 +127,7 @@ export default function TablePerkebanganKesehatan({data, setData, isSubmitting}:
                                 <TdEdura>
                                     <input type="text" 
                                         disabled={isSubmitting} 
-                                        value={ kesehatan.dataKesehatan?.pendengaran}
+                                        value={ kesehatan.dataKesehatan?.pendengaran ?? ''}
                                         onChange={(e)=>handlerInputRow(kesehatan.idsiswa,'pendengaran', e.currentTarget.value) }
                                         className="w-full bg-transparent text-center outline-none focus-visible:ring-0 focus-within:ring-0 focus-visible:outline-none focus-within:outline-none" 
                                         placeholder=""/>
@@ -135,21 +135,21 @@ export default function TablePerkebanganKesehatan({data, setData, isSubmitting}:
                                 <TdEdura>
                                     <input type="text" 
                                         disabled={isSubmitting} 
-                                        value={ kesehatan.dataKesehatan?.penglihatan}
+                                        value={ kesehatan.dataKesehatan?.penglihatan ?? ''}
                                         onChange={(e)=>handlerInputRow(kesehatan.idsiswa,'penglihatan', e.currentTarget.value) }
                                         className="w-full bg-transparent text-center outline-none focus-visible:ring-0 focus-within:ring-0 focus-visible:outline-none focus-within:outline-none" 
                                         placeholder=""/></TdEdura>
                                 <TdEdura>
                                     <input type="text" 
                                         disabled={isSubmitting} 
-                                        value={ kesehatan.dataKesehatan?.gigi}
+                                        value={ kesehatan.dataKesehatan?.gigi ?? ''}
                                         onChange={(e)=>handlerInputRow(kesehatan.idsiswa,'gigi', e.currentTarget.value) }
                                         className="w-full bg-transparent text-center outline-none focus-visible:ring-0 focus-within:ring-0 focus-visible:outline-none focus-within:outline-none" 
                                         placeholder=""/></TdEdura>
                                 <TdEdura>
                                     <input type="text" 
                                         disabled={isSubmitting} 
-                                        value={ kesehatan.dataKesehatan?.lainnya}
+                                        value={ kesehatan.dataKesehatan?.lainnya ?? ''}
                                         onChange={(e)=>handlerInputRow(kesehatan.idsiswa,'lainnya', e.currentTarget.value) }
                                         className="w-full bg-transparent text-center outline-none focus-visible:ring-0 focus-within:ring-0 focus-visible:outline-none focus-within:outline-none" 
                                         placeholder=""/></TdEdura>

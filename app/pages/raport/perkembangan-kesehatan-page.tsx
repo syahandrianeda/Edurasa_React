@@ -33,16 +33,7 @@ export default function PerkembanganKesehatanPage({data, rombel}:Props){
             return;
         }
         const dto = DtoNilaiRiwayatKesehatan.arrayFromRaportAppTypNilaiRaportSheetType(kesehatan)
-            console.log({kesehatan, dto})
-        const schema= {
-            idbaris:'number',
-            idsiswa: 'number',
-            PENDENGARAN: 'text',
-            PENGLIHATAN: 'text',
-            GIGI: 'text',
-            KESEHATANLAIN:  'text'
-        }
-        
+         
         toast.promise(
             actions.update({data:dto, rombel, schema:schemaNilaiRaport}),{
                 loading:'Sedang mengupdate riwayat kesehatan',

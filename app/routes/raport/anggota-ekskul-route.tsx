@@ -59,7 +59,7 @@ export default function ERaportHelperRoute() {
     
     
     
-    const initialDataEkskul:EkskrakurikurikulerDataType[] = initialDataNilaiRaport.length > 0 ?  onlyEkskul : initialDataSiswa.map(m=>{
+    const initialDataEkskul:EkskrakurikurikulerDataType[] = initialDataNilaiRaport.length > 0  && onlyEkskul.length > 0 ?  onlyEkskul : initialDataSiswa.map(m=>{
         return {
             idbaris: 0, 
             idsiswa: m.data.id,
@@ -68,6 +68,7 @@ export default function ERaportHelperRoute() {
             countEkskul: 0
         }
     });
+    
     
     return(
         <AnggotaEkstrakurikulerPage initialDataEkskul={initialDataEkskul} options={DataEkskulApp} rombel={rombel ?? ''}/>

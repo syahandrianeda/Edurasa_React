@@ -17,7 +17,7 @@ export default class DtoNilaiRaport{
 
         const dataNilai = DtoNilaiRaport.getDataNilai(data);
         const dataEkskul = DtoNilaiEkskul.fromSheet(data);
-        const dataTinggiBadan:TinggiBadangIndukType ={TINGGIBADAN_SEMESTER_1: resolveNumber(data.BERATBADAN_SEMESTER_1) || null, TINGGIBADAN_SEMESTER_2: resolveNumber(data.BERATBADAN_SEMESTER_2) || null };
+        const dataTinggiBadan:TinggiBadangIndukType ={TINGGIBADAN_SEMESTER_1: resolveNumber(data.TINGGIBADAN_SEMESTER_1) || null, TINGGIBADAN_SEMESTER_2: resolveNumber(data.TINGGIBADAN_SEMESTER_2) || null };
         const dataBeratBadan:BeratBadanIndukType={BERATBADAN_SEMESTER_1: resolveNumber(data.BERATBADAN_SEMESTER_1) || null, BERATBADAN_SEMESTER_2: resolveNumber(data.BERATBADAN_SEMESTER_2) || null};
         
         const dataKesehatan = DtoNilaiRiwayatKesehatan.fromSheetToKesehatanRaportInterface(data);

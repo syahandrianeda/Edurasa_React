@@ -4,6 +4,7 @@ import type { DataItemNilaiRaport, HalamanIsiRaportType, KelompokDataItemNilaiRa
 import type { SiswaType } from "~/types/siswa";
 import type { jp_mapelApp } from "~/types/mapel/jp_mapel";
 import getOrCreateMap from "~/lib/getOrCreateMapper";
+import type { BeratBadanIndukType, TinggiBadangIndukType } from "~/types/buku-induk/buku-induk-sheet-type";
 
 export default class HalamanIsiRapotBuilder{
     static build(
@@ -20,12 +21,16 @@ export default class HalamanIsiRapotBuilder{
             const dataItemRaport = this.buildDataItemNilaiRaport(siswa,mapelRombel, foundDataNilai?.dataDeskripsiSpreadSheet);//foundDataNilai?.dataNilai)
             const dataNilai = this.buildKelompokDataItemNilaiRaport(dataItemRaport)
             const perkembanganKesehatan = foundDataNilai?.dataKesehatan ?? null;
+            const dataTinggiBadan:TinggiBadangIndukType|undefined= foundDataNilai?.dataTinggiBadan
+            const dataBeratBadan:BeratBadanIndukType|undefined = foundDataNilai?.dataBeratBadan
 
             result.dataSiswa = siswa;
             result.dataNilai = dataNilai;
             result.dataEkskul = foundDataNilai?.dataEkskul?.nilaiEkskul?.filter(s=>s.ekskul_name!=='') ?? [],
             result.perkembanganKesehatan = perkembanganKesehatan
-            result.titimangsaa = foundDataNilai?.TITIMANGSA_RAPORT ?? new Date()
+            result.titimangsaa = foundDataNilai?.TITIMANGSA_RAPORT ?? new Date();
+            result.dataTinggiBadan = dataTinggiBadan;
+            result.dataBeratBadan = dataBeratBadan;
             results.push(result);
         }
         return results

@@ -61,7 +61,7 @@ export default function HalamanIsiRaportPage(){
                         </li>
                         <li className="list-item flex-col mb-2">
                             <p className="font-bold">Perkembangan Fisik (Tinggi dan Berat Badan)</p>
-                            <DataTinggiBeratBadan/>
+                            <DataTinggiBeratBadan tinggiBadan={dataRaport?.dataTinggiBadan} beratBadan={dataRaport?.dataBeratBadan}/>
                         </li>
                         <li className="list-item flex-col mb-2">
                             <p className="font-bold">Perkembangan Kondisi Kesehatan</p>

@@ -158,22 +158,13 @@ export default function OlahRekapNilaiRaportPage(
                 return {
                     idbaris: m.idbaris,
                     idsiswa: m.idsiswa,
+                    namasiswa: m.namasiswa,
+                    rombel: m.rombel,
                     [mapelGuruBidang as keyof NilaiRaportSheetType]: m[mapelGuruBidang as keyof NilaiRaportSheetType] //as number
                 }
             }
        }): dataRealParam;
 
-       const schema= {
-            idbaris:'number',
-            idsiswa:'number',
-            rombel:'text',
-            tanggallahir:'date',
-            TITIMANGSA_RAPORT: 'date',
-            semester:'number',
-            tapelshort:'number',
-            ...mapelRaport.map(m=>({[m.kode]:'number'}))
-       }
-       
        toast.promise(actions.update({data:final, rombel, schema:schemaNilaiRaport}), {
             loading:'Sedang mengirimkan data',
             success:(dataRespon)=>{

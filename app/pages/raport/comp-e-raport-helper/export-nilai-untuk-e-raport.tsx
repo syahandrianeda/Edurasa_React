@@ -29,7 +29,7 @@ export default function ExportNilaiUntukERaport({siswa}:Props){
                                 <TdEdura>{data.pd_nama}</TdEdura>
                                 {
                                     [...Array(4)].map((sel, iSel)=>
-                                        <TdEdura key={sel} className="w-12">{iSel}</TdEdura>
+                                        <TdEdura key={sel+''+iSel+''+iData} className="w-12">{iSel}</TdEdura>
                                     )
                                 }
                             </TRowEdura>

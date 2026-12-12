@@ -40,20 +40,7 @@ export default function AnggotaEkstrakurikulerPage({initialDataEkskul, options, 
         }
         
         const dto = DtoNilaiEkskul.arrayFromEkstrakurikulerDataToSheet(data);
-        
-        const schema= {
-            idbaris:'number',
-            idsiswa: 'number',
-            EKSKUL_1_NAMA:'text',
-            EKSKUL_2_NAMA:'text',
-            EKSKUL_3_NAMA:'text',
-            EKSKUL_1_NILAI:'text',
-            EKSKUL_2_NILAI:'text',
-            EKSKUL_3_NILAI:'text',
-            EKSKUL_1_KETERANGAN:'text',
-            EKSKUL_2_KETERANGAN:'text',
-            EKSKUL_3_KETERANGAN:'text',
-        }
+       
         toast.promise(
             actions.update({data:dto, rombel, schema:schemaNilaiRaport}),{
                 loading:'Sedang mengupdate anggota eksrakurikuler',
@@ -77,14 +64,37 @@ export default function AnggotaEkstrakurikulerPage({initialDataEkskul, options, 
                 <h3 className="text-2xl mb-0 font-extrabold uppercase text-center">Pengaturan Anggota</h3>
                 <h4 className="text-xl mb-0 font-extrabold uppercase text-center"> Ekstrakurikuler {ekskulSelected?.nama ?? ('Pilih Ekstrakurikuler dulu')}</h4>
                 <h4 className="text-lg mb-7 font-extrabold uppercase text-center">Kelas {rombel}</h4>
-                <div className="text-[10px] p-2 border rounded-2xl my-2 md:w-2/3 mx-auto">
-                    <ol className="list-disc list-outside ps-6">
-                        <li>Silakan pilih nama ekstrakurikuler yang akan didaftarkan anggotanya</li>
-                        <li>Pilih siswa untuk menjadi anggota pada masing-masing ekstrakurikuler</li>
-                        <li>Tiap siswa hanya dibatasi mengikuti paling banyak 3 ekstrakurikuler, Anda tidak bisa menambahkan ekstrakurikuler lagi pada siswa tersebut</li>
-                        <li>Setelah menilih anggota untuk tiap ekstrakurikuler, Anda bisa menyimapnnay ke server (tanpa harus simpan server tiap menambahkan anggota)</li>
-                    </ol>
-                </div>
+                <details
+                        className="group rounded-md border bg-slate-100 mb-7"
+                        title="Klik untuk membuka/menutup informasi selengkapnya"
+                    >
+                        <summary className="flex cursor-pointer list-none items-center gap-3 p-1 [&::-webkit-details-marker]:hidden">
+                            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-sky-300/50 text-md font-semibold pb-1">
+                                🤔
+                            </span>
+            
+                            <span className="flex-1 text-xs font-medium">Baca Petunjuk (klik ini)</span>
+            
+                            <span
+                                aria-hidden="true"
+                                className="text-muted-foreground transition-transform group-open:rotate-180"
+                            >
+                                🔽
+                            </span>
+                        </summary>
+            
+                        <div className="space-y-2 border-t p-1 text-sm leading-normal rounded-b-2xl bg-sky-50">
+                            <div className="text-[10px] p-2 border rounded-2xl my-2 md:w-2/3 mx-auto bg-white shadow-md shadow-sky-600">
+                                <ol className="list-disc list-outside ps-6">
+                                    <li>Silakan pilih nama ekstrakurikuler yang akan didaftarkan anggotanya</li>
+                                    <li>Pilih siswa untuk menjadi anggota pada masing-masing ekstrakurikuler</li>
+                                    <li>Tiap siswa hanya dibatasi mengikuti paling banyak 3 ekstrakurikuler, Anda tidak bisa menambahkan ekstrakurikuler lagi pada siswa tersebut</li>
+                                    <li>Setelah menilih anggota untuk tiap ekstrakurikuler, Anda bisa menyimapnnay ke server (tanpa harus simpan server tiap menambahkan anggota)</li>
+                                </ol>
+                            </div>
+                        </div>
+                </details>
+
                 <TableOlahEkskul isSubmitting={state.isSubmitting} data={data} updateData={setData} ekskul_name={ekskulSelected?.nama ?? ''}/>
             </div>
             <div className="border print:hidden z-50 sticky bottom-0 flex flex-row justify-evenly items-center rounded-t-xl p-2 bg-linear-to-b from-sky-400 via-rose-200 to-purple-500 gap-2">

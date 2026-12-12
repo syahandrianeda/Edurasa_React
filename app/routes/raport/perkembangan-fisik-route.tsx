@@ -63,7 +63,7 @@ export default function PerkembanganFisikTinggiDanBeratBadanRoute() {
     const rombel = useAppSelector(state=>state.fokusRombel.value);
     const tapel  = currentTapel({variant:'full'})
     const semester  = currentTapelProperties({variant:'getSemester'})
-    console.log({dataInduk, initialDataNilaiRaport, initialDataSiswa, rombel})
+    
     const initialFisik:PengolahanPerkembanganFisik[] = useMemo(()=>{
         if(initialDataSiswa.length === 0 && initialDataNilaiRaport.length === 0) return [];
 
@@ -90,9 +90,11 @@ export default function PerkembanganFisikTinggiDanBeratBadanRoute() {
     const initialBukuInduk:PengolahanPerkembanganFisik[] = useMemo(()=>{
         return initialDataSiswa.map(bb=>{
             const tb = dataInduk.find(s=> s.tokensiswa === bb.id);
-            const TINGGIBADAN_SEMESTER_1 = semester === 1 ? tb?.TINGGIBADAN_SEMESTER_2 || null: tb?.TINGGIBADAN_SEMESTER_1 || null;
+            // const TINGGIBADAN_SEMESTER_1 = semester === 1 ? tb?.TINGGIBADAN_SEMESTER_2 || null: tb?.TINGGIBADAN_SEMESTER_1 || null;
+            const TINGGIBADAN_SEMESTER_1 = tb?.TINGGIBADAN_SEMESTER_1 || null;
             const TINGGIBADAN_SEMESTER_2 = tb?.TINGGIBADAN_SEMESTER_2 || null 
-            const BERATBADAN_SEMESTER_1 = semester === 1 ? tb?.BERATBADAN_SEMESTER_2 || null : tb?.BERATBADAN_SEMESTER_1 || null;
+            // const BERATBADAN_SEMESTER_1 = semester === 1 ? tb?.BERATBADAN_SEMESTER_2 || null : tb?.BERATBADAN_SEMESTER_1 || null;
+            const BERATBADAN_SEMESTER_1 = tb?.BERATBADAN_SEMESTER_2 || null ;
             const BERATBADAN_SEMESTER_2 = tb?.BERATBADAN_SEMESTER_2 || null;
             return {
                 idbaris:0,
@@ -104,7 +106,7 @@ export default function PerkembanganFisikTinggiDanBeratBadanRoute() {
                 
             }
         })
-    },[])
+    },[initialDataSiswa, dataInduk])
     
     return(
         <PerkembanganFisikPage rombel={rombel ?? ''} dataBukuInduk={initialBukuInduk}  initialData={initialFisik} tapel={tapel} dataSiswa={initialDataSiswa}/>

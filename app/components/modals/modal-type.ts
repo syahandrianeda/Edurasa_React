@@ -63,4 +63,5 @@ export type ModalType =
     | 'ANALISIS SOAL'
     | 'LAPORAN ANALISIS SOAL'
     | 'INPUT NILAI'
+    | 'RIWAYAT BERAT TINGGI BADAN'
     | null;

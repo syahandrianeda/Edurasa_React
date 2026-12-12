@@ -13,6 +13,18 @@ import type { SiswaType } from '~/types/siswa';
 import BadgeSourceSetting from './comp/badge-source-setting';
 import { isEqualArrayObject } from '~/lib/isEqualArrayObject';
 import { currentTapelProperties } from '~/lib/current-tapel';
+import { useModal } from '~/components/modals/modal-provider';
+import type { DataModalRiwayatTinggiBadanType } from '~/domain/raport/types/perkembangan-fisik/data-modal-riwayat-tinggi-badan';
+import { getNumberFromString } from '~/lib/get-number';
+import { getRiwayatSemesterWithJenjang } from '~/lib/get-riwayat-semester';
+import { ShowToasterLoadingInfo } from '~/lib/toaster';
+import DtoNilaiBeratTinggiBadan from '~/dtos/dto-nilai-berat-tinggi-badan';
+import { useCrudNilaiRaport } from '~/controllers/raport/crud/crud-nilai-raport';
+import { schemaNilaiRaport } from '~/domain/enloaded/schema-sheet/schema-sheet-nilai-raport';
+import DispatchingResponseToStore from '~/lib/dispatching-response-to-store';
+import type { NilaiRaportSheetType } from '~/types/raport/nilai-raport-sheet-type';
+import {toast} from 'sonner';
+import type { BeratBadanIndukType, TinggiBadangIndukType } from '~/types/buku-induk/buku-induk-sheet-type';
 
 type Props={
     rombel:string,
@@ -24,7 +36,9 @@ type Props={
 export default function PerkembanganFisikPage({rombel, tapel, initialData, dataSiswa, dataBukuInduk}:Props){
     const exportRef = useExportTarget('print-area-modal') as React.Ref<HTMLDivElement>;
     const [data, setData] = useImmer<PengolahanPerkembanganFisik[]>(initialData);
-    const semester = currentTapelProperties({variant:'getSemester'});
+    const {actions:api, state} = useCrudNilaiRaport();
+    const currentSemester = currentTapelProperties({variant:'getSemester'}) as number;
+    const { actions} = useModal<DataModalRiwayatTinggiBadanType>();
     
     useEffect(()=>{
         if(initialData.length>0){
@@ -37,10 +51,49 @@ export default function PerkembanganFisikPage({rombel, tapel, initialData, dataS
         setData(dataImport)
     },[setData, dataSiswa]);
 
-    const isSaved:boolean = data.every(s=>s.idbaris !==0) && isEqualArrayObject(initialData, data) && data.every(s=>Object.values(s.dataTinggiBadan).filter(st=>st ===null).length === 0)
-    const handleGetSemesterBefore = useCallback(()=>{
-        setData(dataBukuInduk)
-    },[dataBukuInduk, setData])
+    const keyCurrentBB = `BERATBADAN_SEMESTER_${currentSemester}` as keyof BeratBadanIndukType;
+    const keyCurrentTB = `TINGGIBADAN_SEMESTER_${currentSemester}` as keyof TinggiBadangIndukType;
+    const isSaved:boolean = data.every(s=>s.idbaris !==0) && 
+                            isEqualArrayObject(initialData, data) && 
+                            data.every(s=>s.dataBeratBadan[keyCurrentBB]!==null) &&
+                            data.every(s=>s.dataTinggiBadan[keyCurrentTB]!==null);
+
+    const showModal = useCallback(()=>{
+        actions.open('RIWAYAT BERAT TINGGI BADAN', {source:dataBukuInduk, setData:setData, rombel }, {closeOnOutsideClick:false});
+    }, [data, setData, dataBukuInduk]);
+    
+    const onSubmit = useCallback(async()=>{
+        const konfirmasi = confirm('Anda yakin akan menyimpan data ini?');
+        if(!konfirmasi){
+            ShowToasterLoadingInfo('Anda membatalkan pembaruan data');
+            return;
+
+        }
+        const dto = DtoNilaiBeratTinggiBadan.arrayFromDataPerkembanganFisik(data);
+        const param = {data:dto, rombel, schema:schemaNilaiRaport}
+        
+        const request = api.update(param).then(async dataRespon=>{
+            if(!dataRespon.success){
+                throw new Error ('Gagal menghasilkan respon, | ' + dataRespon.message)
+            }
+            const {data, detailResponse, success} = dataRespon;
+            if(!data || !detailResponse) {
+                throw new Error ('Detail Respon Tidak ditemukan')
+            }
+
+            const resultData = Array.isArray(data)? data : [data];
+            await DispatchingResponseToStore(success, resultData as NilaiRaportSheetType[], detailResponse, rombel);
+            return dataRespon
+        }).catch(er=>{
+            throw er
+            }
+        )
+        toast.promise(request, {
+            loading:'sedang mengupdate data perkembangan fisik tinggi dan berat badan',
+            success: 'Berhasil mengupdate data raport siap cetak',
+            error: error => `Gagal menyimpan referensi deskripsi raport: ${String(error)}`,
+        })
+    }, [data])
     return (
         <div className="p-1 relative">
              <BadgeSourceSetting isFromServer={isSaved} className="sticky top-14 z-50"/>
@@ -54,21 +107,25 @@ export default function PerkembanganFisikPage({rombel, tapel, initialData, dataS
                 
                 <div className="w-full flex justify-center gap-2 flex-row">
                     <ButtonImportExcelCommon
-                        // disabled={state.isSubmitting} 
+                        disabled={state.isSubmitting} 
                         callBack={handleImport} 
                         className="px-4 py-0 text-[12px]" 
                         labelName="Import"/>
                     <ButtonExportExcel 
-                        // disabled={state.isSubmitting} 
+                        disabled={state.isSubmitting} 
                         className="px-4 py-0 text-[12px]" 
                         nama_file={'tinggi dan berat badan kelas '+ rombel} 
                         labelName="Export" />
-                    <ButtonCommitAwesome labelButton='Riwayat Semester Sebelumnya' className='px-4 py-0 text-[12px]' onClick={handleGetSemesterBefore}/>
+                    <ButtonCommitAwesome 
+                        labelButton='Riwayat Semester Sebelumnya' 
+                        className='px-4 py-0 text-[12px]' 
+                        onClick={showModal}
+                        />
                     <ButtonSaveAwesome 
-                        // disabled={state.isSubmitting} 
+                        disabled={state.isSubmitting} 
                         className="px-4 py-0 text-[12px]" 
                         labelButton="Simpan" 
-                        // onClick={onSubmit}
+                        onClick={onSubmit}
                         >
                         {
                             // state.isSubmitting && <LoaderCircle size={8} className="animate-spin"/>

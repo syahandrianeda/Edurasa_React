@@ -22,6 +22,7 @@ import { getSessionRombel } from "~/infrastructures/session-storage/rombel-sessi
 import { getNumberFromString } from "~/lib/get-number";
 import { currentTapelProperties } from "~/lib/current-tapel";
 import { subFiturIjazah } from "~/features/subfitur-ijazah";
+import ModalRiwayatRaport from "~/controllers/raport/modal/modal-raport";
 export function clientLoader(){
     const page = getSessionApp();
     
@@ -64,7 +65,7 @@ export default function SubBukuRaportLayout({matches}:Route.ComponentProps) {
                             <PrintAreaWithKopTtd>
                                 <ModalProvider>
                                     <Outlet/>
-                                    {/* <ModalFiturKurikulum/> */}
+                                    <ModalRiwayatRaport/>
                                 </ModalProvider>
                             </PrintAreaWithKopTtd>
                         </ToolbarLayout>

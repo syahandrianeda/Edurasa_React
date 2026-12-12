@@ -251,19 +251,7 @@ export default function OlahDeskripsiRaportPage({siswa, rombel, raportAsal, rapo
             return;
         }
         const dto= DtoNilaiDeskripsiRaport.arrayFromOlahDeskripsiToNilaiRaportSheetType(updateDeskripsi);
-        const typeDeskripdi = keySpreadSheetNilaiRaportSiap(mapel?.kode ?? '')
-        const schema= {
-            idbaris:'number',
-            idsiswa: 'number',
-            [typeDeskripdi.mapel_kdmaks]: 'number',
-            [typeDeskripdi.mapel_kdmin]: 'number',
-            [typeDeskripdi.mapel_predikat_kdmaks]: 'text',
-            [typeDeskripdi.mapel_predikat_kdmin]: 'text',
-            [typeDeskripdi.mapel_deskripsi_kdmaks]: 'text',
-            [typeDeskripdi.mapel_deskripsi_kdmin]: 'text',
-            [typeDeskripdi.mapel_predikat]: 'text',
-            [typeDeskripdi.mapel_deskripsi]: 'text',
-        }
+        
         toast.promise(
             actions.update({data:dto, rombel, schema:schemaNilaiRaport}),{
                 loading:'Sedang mengupdate deskripsi mapel '+ mapel?.nama_mapel,

@@ -36,19 +36,6 @@ export default function OlahNilaiEkstrakurikulerPage({initialDataEkskul, options
         
         const dto = DtoNilaiEkskul.arrayFromEkstrakurikulerDataToSheet(data);
         
-        const schema= {
-            idbaris:'number',
-            idsiswa: 'number',
-            EKSKUL_1_NAMA:'text',
-            EKSKUL_2_NAMA:'text',
-            EKSKUL_3_NAMA:'text',
-            EKSKUL_1_NILAI:'text',
-            EKSKUL_2_NILAI:'text',
-            EKSKUL_3_NILAI:'text',
-            EKSKUL_1_KETERANGAN:'text',
-            EKSKUL_2_KETERANGAN:'text',
-            EKSKUL_3_KETERANGAN:'text',
-        }
         toast.promise(
             actions.update({data:dto, rombel, schema:schemaNilaiRaport}),{
                 loading:'Sedang mengupdate anggota eksrakurikuler',

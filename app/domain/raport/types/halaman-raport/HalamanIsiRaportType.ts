@@ -3,7 +3,7 @@ import type { SiswaType } from "~/types/siswa";
 import type { KesehatanRaportInterface } from "../KesehatanRaportInterface";
 import type { TinggiBadanRaportInterface } from "../TinggiBadanRaportInterface";
 import type { BeratBadanRaportInterface } from "../BeratBadanRaportInterface";
-import type { TinggiBadangIndukType } from "~/types/buku-induk/buku-induk-sheet-type";
+import type { BeratBadanIndukType, TinggiBadangIndukType } from "~/types/buku-induk/buku-induk-sheet-type";
 
 export interface DataItemNilaiRaport {
     kelompok: string,
@@ -29,7 +29,7 @@ export interface HalamanIsiRaportType {
     perkembanganKesehatan:KesehatanRaportInterface|null,
     // perkembanganFisik: PerkembanganFisikHalamanisiRaport,
     dataTinggiBadan?:TinggiBadangIndukType,
-    dataTBeratBadan?:TinggiBadangIndukType,
+    dataBeratBadan?:BeratBadanIndukType,
     
     kokurikuler: any,
     dataPrestasi: any,
