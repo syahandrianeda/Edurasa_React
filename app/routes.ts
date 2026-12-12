@@ -148,6 +148,8 @@ export default [
                     route('perkembangan-fisik','routes/raport/perkembangan-fisik-route.tsx'),
                     route('data-kesehatan','routes/raport/data-kesehatan-route.tsx'),
                     route('rekap-absensi-raport','routes/raport/rekap-absensi-raport-route.tsx'),
+                    route('prestasi-siswa','routes/raport/prestasi-siswa-route.tsx'),
+                    route('validasi-data-siswa','routes/raport/validasi-data-siswa-route.tsx'),
                 ])
             ]),
             layout("layouts/sub-layouts/sub-tabungan-siswa.tsx",[

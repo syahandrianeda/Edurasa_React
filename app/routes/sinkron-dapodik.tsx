@@ -1,13 +1,6 @@
 import { ConfigToolbarSinkronDapodik } from "~/controllers/data-siswa-controller/sinkron-dapodik/config-sinkron-dapodik";
 import type { Route } from "./+types/sinkron-dapodik";
 import type { controlDropdownKelas } from "~/components/dropdowns/rombel-dropdown";
-import DapodikServiceImplements from "~/infrastructures/services/dapodik-service-implements";
-import { useFetcher, useNavigate } from "react-router";
-import { useAppDispatch, useAppSelector } from "~/context-reduct/hook";
-import { useEffect } from "react";
-import { setloadedApi } from "~/context-reduct/global-state/loaded-slice";
-import { setSiswaDapodik } from "~/context-reduct/global-state/sheet-dapodik-slice";
-import type { SiswaDapodikAppToSheet } from "~/types/siswa-dapodik";
 import SinkronDapodikPage from "~/pages/sinkron-dapodik";
 import { selectSiswaDapodikDTO } from "~/context-reduct/selectores/siswa-dapodik-selector";
 import { sheetAkun_dapodik, sheetAkun_dataSiswa } from "~/domain/enloaded/intial-enloaded/by-sheet/akun";

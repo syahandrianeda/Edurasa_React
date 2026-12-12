@@ -76,7 +76,7 @@ export default function OlahNilaiPerbandinganPage(){
         }, [data, setRekapData]);
 
     const allNewData = rekapData.every(s=>s.idbaris === 0);
-    const isSaved = !rekapData.every(s=>s.idbaris === 0) && isEqualArrayObject(rekapData, data) ;
+    const isSaved = !rekapData.every(s=>s.idbaris === 0) && isEqualArrayObject(rekapData, data)&& rekapData.every(s=>s.dataNilai.some(mapel=>mapel.nilai === null)) ; 
 
      const onSubmit = useCallback(async()=>{
             if( !rekapData || !dataSiswa || rekapData.length === 0 || dataSiswa.length === 0 ){
@@ -233,7 +233,7 @@ export default function OlahNilaiPerbandinganPage(){
                     <div className=" flex flex-row items-center gap-2 ">
                         <Badge className="bg-purple-200 min-h-0 size-4 p-0 text-transparent rounded-none border-none outline-none ring-0"/> Rangking sebelumnya
                         <Badge className="bg-green-100 min-h-0 size-4 p-0 text-transparent rounded-none border-none outline-none ring-0"/> Rangking saat ini
-                        <Badge className="bg-sky-300  min-h-0 size-4 p-0 text-transparent rounded-none border-none outline-none ring-0"/> Rangking saat ini
+                        <Badge className="bg-sky-300  min-h-0 size-4 p-0 text-transparent rounded-none border-none outline-none ring-0"/> Nilai Raport Semester Sebelumnya
                         <Badge className="bg-rose-200 min-h-0 size-4 p-0 text-transparent rounded-none border-none outline-none ring-0"/> Nilai kurang dari KKTP
                     </div>
                 </div>
