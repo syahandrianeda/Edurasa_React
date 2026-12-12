@@ -1,10 +1,9 @@
-import type { DataDeskripsiRaportSheetType, NilaiKeyMapel, NilaiRaportAppType } from "~/types/raport/nilai-raport-sheet-type";
-import type { SettingRaportAppType } from "~/types/raport/setting-raport-type";
+import type { DataDeskripsiRaportSheetType, NilaiRaportAppType } from "~/types/raport/nilai-raport-sheet-type";
 import type { DataItemNilaiRaport, HalamanIsiRaportType, KelompokDataItemNilaiRaport } from "../../types/halaman-raport/HalamanIsiRaportType";
 import type { SiswaType } from "~/types/siswa";
 import type { jp_mapelApp } from "~/types/mapel/jp_mapel";
 import getOrCreateMap from "~/lib/getOrCreateMapper";
-import type { BeratBadanIndukType, TinggiBadangIndukType } from "~/types/buku-induk/buku-induk-sheet-type";
+import type { BeratBadanIndukType, RekapAbsensiBukuIndukType, TinggiBadangIndukType } from "~/types/buku-induk/buku-induk-sheet-type";
 
 export default class HalamanIsiRapotBuilder{
     static build(
@@ -23,6 +22,11 @@ export default class HalamanIsiRapotBuilder{
             const perkembanganKesehatan = foundDataNilai?.dataKesehatan ?? null;
             const dataTinggiBadan:TinggiBadangIndukType|undefined= foundDataNilai?.dataTinggiBadan
             const dataBeratBadan:BeratBadanIndukType|undefined = foundDataNilai?.dataBeratBadan
+            const kehadiran:RekapAbsensiBukuIndukType = {
+                Sakit: foundDataNilai?.dataAbsensi?.Sakit || null,
+                Ijin: foundDataNilai?.dataAbsensi?.Ijin || null,
+                Alpa: foundDataNilai?.dataAbsensi?.Alpa || null,
+            }
 
             result.dataSiswa = siswa;
             result.dataNilai = dataNilai;
@@ -31,6 +35,7 @@ export default class HalamanIsiRapotBuilder{
             result.titimangsaa = foundDataNilai?.TITIMANGSA_RAPORT ?? new Date();
             result.dataTinggiBadan = dataTinggiBadan;
             result.dataBeratBadan = dataBeratBadan;
+            result.kehadiran = kehadiran;
             results.push(result);
         }
         return results

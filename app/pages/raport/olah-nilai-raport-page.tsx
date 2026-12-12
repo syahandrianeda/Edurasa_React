@@ -83,7 +83,7 @@ export default function OlahRekapNilaiRaportPage(
     const [raportSiap, setRaportSiap] = useImmer<DataRekapRaportOlahNilaiView[]>(initialDataRaport);
     
     const allNewData = raportSiap.every(s=>s.idbaris === 0);
-    const isSaved = !raportSiap.every(s=>s.idbaris === 0) && isEqualArrayObject(raportSiap, initialDataRaport) ;
+    const isSaved = !raportSiap.every(s=>s.idbaris === 0) && isEqualArrayObject(raportSiap, initialDataRaport) && raportSiap.every(s=>s.dataNilai.length === 0) ;
 
     useEffect(() => {
 

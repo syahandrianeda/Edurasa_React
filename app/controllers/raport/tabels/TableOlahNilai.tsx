@@ -118,7 +118,7 @@ export default function TableOlahNilaiRekapRaport({dataRekap, dataMapel, updateD
                             <TdEduraFreeze stateFreeze={true} className="text-start">{dataNilai.dataSiswa.data.pd_nama}</TdEduraFreeze>
                             {
                                 dataNilai.dataNilai.length === 0 ? (<TdEdura/>): (dataNilai.dataNilai.map((nilai, iNilai)=>
-                                        <TdEdura key={nilai.mapel.kode + iNilai} className={cn("text-center min-w-14", !nilai.asMember && 'bg-slate-300', typeSource==='raportSiap'? 'p-0':'p-1')}>
+                                        <TdEdura key={nilai.mapel.kode + iNilai} className={cn("text-center min-w-14", !nilai.asMember? 'bg-slate-300':nilai.nilai != null && dataMapel[iNilai]?.kkm != null && dataMapel[iNilai].kkm > nilai.nilai ?'bg-rose-200':'', typeSource==='raportSiap'? 'p-0':'p-1')}>
                                             {
                                                 (typeSource === 'raportAsal' && nilai.asMember) && nilai.nilai?.toFixed(0)
                                             }

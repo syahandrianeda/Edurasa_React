@@ -136,7 +136,7 @@ export default function TableOlahNilaiPerbandingan({rombel, data, updateDataReka
                                     item.dataNilai.map((nilai, iNilai)=>
                                         <Fragment key={nilai.mapel.kode + iNilai}>
                                             <TdEdura className={cn("text-center", !nilai.asMember ?"bg-slate-300":"bg-sky-300")}>{nilai.nilaiSebelumnya}</TdEdura>
-                                            <TdEdura className={cn("text-center min-w-14 p-0", !nilai.asMember ?"bg-slate-300":"")}>
+                                            <TdEdura className={cn("text-center min-w-14 p-0", !nilai.asMember? 'bg-slate-300':nilai.nilai != null && dataMapel[iNilai]?.kkm != null && dataMapel[iNilai].kkm > nilai.nilai ?'bg-rose-200':'')}>
                                                 {
                                                     nilai.asMember && (
                                                         <input 

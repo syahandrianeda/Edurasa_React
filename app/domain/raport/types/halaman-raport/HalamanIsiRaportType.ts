@@ -1,9 +1,8 @@
 import type { EkskrakurikurikulerDataType } from "~/domain/ekstrakurikuler/ekstrakurikuler-type";
 import type { SiswaType } from "~/types/siswa";
 import type { KesehatanRaportInterface } from "../KesehatanRaportInterface";
-import type { TinggiBadanRaportInterface } from "../TinggiBadanRaportInterface";
 import type { BeratBadanRaportInterface } from "../BeratBadanRaportInterface";
-import type { BeratBadanIndukType, TinggiBadangIndukType } from "~/types/buku-induk/buku-induk-sheet-type";
+import type { BeratBadanIndukType, RekapAbsensiBukuIndukType, TinggiBadangIndukType } from "~/types/buku-induk/buku-induk-sheet-type";
 
 export interface DataItemNilaiRaport {
     kelompok: string,
@@ -33,7 +32,7 @@ export interface HalamanIsiRaportType {
     
     kokurikuler: any,
     dataPrestasi: any,
-    kehadiran: any,
+    kehadiran?: RekapAbsensiBukuIndukType,
     saran: any,
     keputusanKenaikan: any,
     dataKurikulum: any,

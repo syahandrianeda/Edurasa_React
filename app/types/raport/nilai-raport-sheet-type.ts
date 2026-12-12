@@ -1,5 +1,5 @@
 import type { TypeStrukturRefrenceDescription } from "~/domain/raport/types/TypeStrukturRefrenceDescription";
-import type { BeratBadanIndukType, DeskripsiMapelIndukType, EkstrukurikulerBukuIndukType, KondisiKesehatanBukuIndukType, NilaiMapelIndukType, PredikatMapelIndukType, TinggiBadangIndukType, TitimangsaRaportBukuInduk, TitimangsaRaportBukuIndukSheet } from "../buku-induk/buku-induk-sheet-type";
+import type { BeratBadanIndukType, DeskripsiMapelIndukType, EkstrukurikulerBukuIndukType, KondisiKesehatanBukuIndukType, NilaiMapelIndukType, PredikatMapelIndukType, RekapAbsensiBukuIndukType, TinggiBadangIndukType, TitimangsaRaportBukuInduk, TitimangsaRaportBukuIndukSheet } from "../buku-induk/buku-induk-sheet-type";
 import type { KompetensiTerrendahIndukType, KompetensiTertitnggiIndukType, PredikatTerendahKompetensiIndukType, PredikatTertinggiKompetensiIndukType } from "../buku-induk/PredikatTertinggiKompetensiIndukType";
 import type { InterfaceMapel } from "../mapel/mapel"
 import type { DeskripsiKdTerrendahType, DeskripsiKdTertinggiType } from "../buku-induk/DeskripsiKdTertinggiTerrendahType";
@@ -53,7 +53,8 @@ export interface NilaiRaportSheetType extends
     Partial<EkstrukurikulerBukuIndukType>,
     Partial<KondisiKesehatanBukuIndukType>,
     Partial<TinggiBadangIndukType>,
-    Partial<BeratBadanIndukType>
+    Partial<BeratBadanIndukType>,
+    Partial<RekapAbsensiBukuIndukType>
     {
         idbaris:number,
         
@@ -86,5 +87,6 @@ export interface NilaiRaportAppType extends Omit<IdentitasRaport, 'tanggallahir'
     
     dataTinggiBadan:TinggiBadangIndukType,
     dataBeratBadan:BeratBadanIndukType,
+    dataAbsensi:RekapAbsensiBukuIndukType
 
 }

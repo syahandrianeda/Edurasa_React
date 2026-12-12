@@ -219,6 +219,13 @@ export const schemaNilaiRaport: Record<keyof NilaiRaportSheetType, string>= {
     PENGLIHATAN	:'string',
     GIGI	:'string',
     KESEHATANLAIN:'string',
+    Sakit :'number',
+    Alpa    : 'number',
+    Ijin    : 'number',
 
+    TINGGIBADAN_SEMESTER_1  : 'number', 
+    TINGGIBADAN_SEMESTER_2  : 'number', 
+    BERATBADAN_SEMESTER_1   : 'number', 
+    BERATBADAN_SEMESTER_2   : 'number'
 
 }

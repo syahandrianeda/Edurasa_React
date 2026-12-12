@@ -147,6 +147,7 @@ export default [
                     route('ekskul-nilai','routes/raport/ekskul-nilai-route.tsx'),
                     route('perkembangan-fisik','routes/raport/perkembangan-fisik-route.tsx'),
                     route('data-kesehatan','routes/raport/data-kesehatan-route.tsx'),
+                    route('rekap-absensi-raport','routes/raport/rekap-absensi-raport-route.tsx'),
                 ])
             ]),
             layout("layouts/sub-layouts/sub-tabungan-siswa.tsx",[

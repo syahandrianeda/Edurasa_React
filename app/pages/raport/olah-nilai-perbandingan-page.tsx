@@ -12,7 +12,7 @@ import TableOlahNilaiPerbandingan from "~/controllers/raport/tabels/TablePerband
 import { useImmer } from "use-immer";
 import {toast} from 'sonner';
 import ButtonSaveAwesome from "~/components/button-awesome/save-button";
-import { Loader, Paperclip } from "lucide-react";
+import { Badge, Loader, Paperclip } from "lucide-react";
 import { isEqualArrayObject } from "~/lib/isEqualArrayObject";
 import { useCrudNilaiRaport } from "~/controllers/raport/crud/crud-nilai-raport";
 import BadgeSourceSetting from "./comp/badge-source-setting";
@@ -229,7 +229,15 @@ export default function OlahNilaiPerbandinganPage(){
                 isGuruMapel={isGuruMapel}
                 mapelAmpu={mapelGuruBidang ?? ''}
                 rombel={rombel??''} updateDataRekap={setRekapData} data={rekapData} dataMapel={mapelKktp ?? []}/>
-            <div className="border print:hidden z-50 sticky bottom-0 flex flex-row justify-center items-center rounded-t-xl p-2 bg-linear-to-b from-sky-300 to-sky-200 gap-2">
+                <div className="p-1 text-[10px]">
+                    <div className=" flex flex-row items-center gap-2 ">
+                        <Badge className="bg-purple-200 min-h-0 size-4 p-0 text-transparent rounded-none border-none outline-none ring-0"/> Rangking sebelumnya
+                        <Badge className="bg-green-100 min-h-0 size-4 p-0 text-transparent rounded-none border-none outline-none ring-0"/> Rangking saat ini
+                        <Badge className="bg-sky-300  min-h-0 size-4 p-0 text-transparent rounded-none border-none outline-none ring-0"/> Rangking saat ini
+                        <Badge className="bg-rose-200 min-h-0 size-4 p-0 text-transparent rounded-none border-none outline-none ring-0"/> Nilai kurang dari KKTP
+                    </div>
+                </div>
+            <div className="border print:hidden mt-4 z-50 sticky bottom-0 flex flex-row justify-center items-center rounded-t-xl p-2 bg-linear-to-b from-sky-300 to-sky-200 gap-2">
                 {/* <ButtonSaveAwesome disabled={state.isSubmitting} className="px-4 py-0 text-[12px]" labelButton="Data Koreksian" onClick={handleGetRaportAsal}> */}
                 <ButtonSaveAwesome disabled={state.isSubmitting} className="px-4 py-0 text-[12px]" labelButton="Data Koreksian" onClick={ handleModal}>
                     <Paperclip size={12}/>

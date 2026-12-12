@@ -1,5 +1,3 @@
-import { KoleksiMapel } from "~/domain/mapel/koleksi-mapel"
-
 export interface IdentitasBukuIndukType {
     tokensiswa:number
     nama:string,
@@ -211,7 +209,8 @@ export interface SosialBukuIndukType{
     K2_predikat	:string
     K2_deskripsi : string
 }
-export interface BukuIndukSheetType extends IdentitasBukuIndukType, 
+export interface BukuIndukSheetType extends 
+        IdentitasBukuIndukType, 
         Partial<NilaiMapelIndukType>,
         Partial<KkmMapelIndukType>,
         Partial<PredikatMapelIndukType>,
