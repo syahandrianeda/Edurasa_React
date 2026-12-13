@@ -130,7 +130,7 @@ export function BodyTableValidation({
   )
 }
 
-function SelTdValidation({row, rowIndex, col}:{
+export function SelTdValidation({row, rowIndex, col}:{
   row: SiswaWithValidation,
   rowIndex: number,
   col: KeyModelTable<SiswaType>

@@ -1,8 +1,10 @@
 import type { controlDropdownKelas } from "~/components/dropdowns/rombel-dropdown";
 import { useAppSelector } from "~/context-reduct/hook";
-import { DataSiswaAktifWithValidation } from "~/context-reduct/selectores/data-siswa-aktif";
+import { DataSiswaAktifWithValidation, DataSiswaAllRombel, selectSiswaWithValidation } from "~/context-reduct/selectores/data-siswa-aktif";
 import { sheetAkun_dapodik, sheetAkun_dataSiswa } from "~/domain/enloaded/intial-enloaded/by-sheet/akun";
 import type { Route } from "./+types/validasi-data-siswa-route";
+import { selectSiswaDapodikDTO } from "~/context-reduct/selectores/siswa-dapodik-selector";
+import ValidasiDataSiswaRaportPage from "~/pages/raport/validasi-data-siswa-raport-page";
 
 
 export function meta({matches}: Route.MetaArgs) {
@@ -46,12 +48,14 @@ export function clientLoader({}:Route.ComponentProps){
 
 
 export default function ValidasiDataSiswaRoute() {
-    const initialDataSiswa = useAppSelector(DataSiswaAktifWithValidation);
-    const dapodik = useAppSelector(state=>state.dapodik)
+    const initialDataSiswa = useAppSelector(selectSiswaWithValidation);
+    const dapodik = useAppSelector(selectSiswaDapodikDTO);
+    const rombel = useAppSelector(state=>state.fokusRombel.value);
     
     
+    console.log({initialDataSiswa, dapodik})
     
     return(
-        <div>Halo Validasi Identitas Raport Siswa</div>
+        <ValidasiDataSiswaRaportPage rombel={rombel ??''} dataDapodik={dapodik} dataSiswa={initialDataSiswa}/>
     )
 }
