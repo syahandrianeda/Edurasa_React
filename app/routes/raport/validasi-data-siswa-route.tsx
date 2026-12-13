@@ -47,6 +47,7 @@ export function clientLoader({}:Route.ComponentProps){
 
 export default function ValidasiDataSiswaRoute() {
     const initialDataSiswa = useAppSelector(DataSiswaAktifWithValidation);
+    const dapodik = useAppSelector(state=>state.dapodik)
     
     
     

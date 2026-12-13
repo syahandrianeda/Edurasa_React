@@ -34,7 +34,7 @@ export interface HalamanIsiRaportType {
     kokurikuler: any,
     dataPrestasi: PrestasiRaportInterface[],
     kehadiran?: RekapAbsensiBukuIndukType,
-    saran: any,
+    saran: string,
     keputusanKenaikan: any,
     dataKurikulum: any,
     titimangsaa: Date,

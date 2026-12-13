@@ -1,6 +1,6 @@
 import { useAppSelector } from "~/context-reduct/hook"
 import { DataSiswaAktifRombel } from "~/context-reduct/selectores/data-siswa-aktif"
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { SiswaType } from "~/types/siswa";
 import { useExportTarget } from "~/layouts/exports/export-target-provider";
 import ButtonPrintModal from "~/controllers/modal-cetak/control-export-print";
@@ -39,6 +39,10 @@ export default function HalamanIsiRaportPage(){
     const [dataRaport, setDataRaport] = useState<HalamanIsiRaportType|null>(buildData.at(0)??null);
     const semester = currentTapelProperties({variant:'getSemester'})
     
+    useEffect(()=>{
+        const buildData = HalamanIsiRapotBuilder.build(nilaiRaport,mapelRombel.data, dataSiswa);
+        setDataRaport(buildData.at(0)?? null);
+    }, [setDataRaport, nilaiRaport,mapelRombel.data, dataSiswa])
     
     return (
         <>
@@ -77,7 +81,7 @@ export default function HalamanIsiRaportPage(){
                         </li>
                         <li className="list-item flex-col mb-2">
                             <p className="font-bold">Catatan Wali Kelas</p>
-                            <DataSaran/>
+                            <DataSaran data={dataRaport?.saran ?? ''}/>
                         </li>
                     </ol>
                     <KeputusanKenaikanKelulusan namaSiswa={siswa?.pd_nama ?? ''} keputusan="Naik Ke kelas 6"/>

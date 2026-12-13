@@ -1,7 +1,7 @@
 import { TdEdura, ThEdura, TRowEdura } from "~/components/tabels/tabel-components";
 import TableWithScrolling from "~/components/tabels/table-with-scrolling";
 
-export default function DataSaran(){
+export default function DataSaran({data}:{data:string}){
     return (
         <TableWithScrolling>
             <thead>
@@ -11,7 +11,7 @@ export default function DataSaran(){
             </thead>
             <tbody>
                 <TRowEdura>
-                    <TdEdura className="min-h-18">-</TdEdura>
+                    <TdEdura className="h-16 text-center align-middle">{data}</TdEdura>
                 </TRowEdura>
             </tbody>
         </TableWithScrolling>

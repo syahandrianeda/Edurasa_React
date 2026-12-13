@@ -29,6 +29,7 @@ export default class HalamanIsiRapotBuilder{
                 Alpa: foundDataNilai?.dataAbsensi?.Alpa || null,
             }
             const dataPrestasi = foundDataNilai?.dataPrestasi ?? [];
+            const saran = foundDataNilai?.SARAN ??''
             result.dataSiswa = siswa;
             result.dataNilai = dataNilai;
             result.dataEkskul = foundDataNilai?.dataEkskul?.nilaiEkskul?.filter(s=>s.ekskul_name!=='') ?? [],
@@ -37,7 +38,8 @@ export default class HalamanIsiRapotBuilder{
             result.dataTinggiBadan = dataTinggiBadan;
             result.dataBeratBadan = dataBeratBadan;
             result.kehadiran = kehadiran;
-            result.dataPrestasi = dataPrestasi
+            result.dataPrestasi = dataPrestasi,
+            result.saran = saran;
             results.push(result);
         }
         return results

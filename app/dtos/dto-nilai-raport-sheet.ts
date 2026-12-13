@@ -9,7 +9,7 @@ import type { SettingRaportAppType } from "~/types/raport/setting-raport-type";
 import DtoNilaiPengetahuanRaport from "./dto-nilai-pengetahuan-raport";
 import DtoNilaiEkskul from "./dto-nilai-ekskul";
 import DtoNilaiRiwayatKesehatan from "./dto-nilai-riwayat-kesehatan";
-import type { BeratBadanIndukType, RekapAbsensiBukuIndukType, TinggiBadangIndukType } from "~/types/buku-induk/buku-induk-sheet-type";
+import type { BeratBadanIndukType, RekapAbsensiBukuIndukType, SaranBukuIndukType, TinggiBadangIndukType } from "~/types/buku-induk/buku-induk-sheet-type";
 import type { PrestasiRaportInterface } from "~/domain/raport/types/PrestasiRaportInterface";
 import DtoNilaiPrestasi from "./dto-nilai-prestasi-raport";
 
@@ -32,6 +32,7 @@ export default class DtoNilaiRaport{
         const dataDeskripsiSpreadSheet:Partial<DataDeskripsiRaportSheetType>|undefined = DtoNilaiPengetahuanRaport.fromSheetToDataDeskripsiRaportSheetType(data);
         const TITIMANGSA_RAPORT = resolveDate(data.TITIMANGSA_RAPORT) ?? undefined;
         const dataPrestasi:PrestasiRaportInterface[] = DtoNilaiPrestasi.fromSheet(data);
+        const Saran:SaranBukuIndukType = {SARAN:resolveString(data.SARAN)?? ''}
         
         return {
             idbaris: resolveNumber(data.idbaris),
@@ -53,7 +54,8 @@ export default class DtoNilaiRaport{
             dataTinggiBadan,
             dataBeratBadan,
             dataAbsensi,
-            dataPrestasi
+            dataPrestasi,
+            ...Saran
         }
     }
     

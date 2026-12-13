@@ -1,5 +1,5 @@
 import type { typeSidebarFiturKonten } from "~/types";
-import { subFiturBukuRaport } from "./subfitur-raport";
+import { subFiturBukuRaport, subFiturKelulusan } from "./subfitur-raport";
 import { subFiturRiwayatRaport } from "./subfitur-riwayat-raport";
 import { FileBadge } from "lucide-react";
 
@@ -17,7 +17,7 @@ export const subFiturIjazah: typeSidebarFiturKonten[] = [
                 permission: 'view raport'
             },
             {
-                title:'Ijazah Per Rombel',
+                title:'Ijazah Per Jenjang',
                 href: '/raport/rekap-ijazah',
                 icon: FileBadge,
                 description: 'Rekap Ijazah Seluruh Rombel',
@@ -32,7 +32,7 @@ export const subFiturIjazah: typeSidebarFiturKonten[] = [
             },
             {
                 title:'Raport 5 Semester',
-                href: '/raport/transkip-rekap-ijazah',
+                href: '/raport/raport-5-semester',
                 icon: FileBadge,
                 description: 'Rekap Ijazah Seluruh Rombel',
                 permission: 'view raport'
@@ -51,7 +51,7 @@ export const subFiturIjazah: typeSidebarFiturKonten[] = [
             },
             {
                 title:'Transkip Ijazah',
-                href: '/raport/rekap-ijazah',
+                href: '/raport/transkip-ijazah',
                 icon: FileBadge,
                 description: 'Dokumen Transkip Ijazah',
                 permission: 'view raport'
@@ -72,5 +72,6 @@ export const subFiturIjazah: typeSidebarFiturKonten[] = [
             },
         ]
     },
+    ...subFiturKelulusan,
     ...subFiturRiwayatRaport
 ];

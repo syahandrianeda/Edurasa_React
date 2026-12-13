@@ -1,4 +1,4 @@
-import {  BookA, BookUser, CalendarClock, FileCog, GitCompareArrows, Grid2X2Check, PersonStanding, PersonStandingIcon, Star, StarOff, Stars, Stethoscope, Tags, Target, UserCheck, UserPen, Users, UsersRoundIcon } from "lucide-react";
+import {  BookA, BookUser, CalendarClock, FileCog, GitCompareArrows, Grid2X2Check, MessageSquare, PersonStanding, PersonStandingIcon, Star, StarOff, Stars, Stethoscope, Tags, Target, UserCheck, UserPen, Users, UsersRoundIcon, UserStar } from "lucide-react";
 import type { typeSidebarFiturKonten } from "~/types";
 import { subFiturRiwayatRaport } from "./subfitur-riwayat-raport";
 
@@ -183,5 +183,60 @@ export const subFiturBukuRaport:typeSidebarFiturKonten[]=[
             },
         ]
     },
+    {
+        groupTitle:'Catatan Wali Kelas',
+        breadCrumbs:[
+            {
+                title: 'Saran',
+                href: 'raport/saran-wali-kelas',
+                icon: MessageSquare,
+                description: 'Saran /Catatan Wali kelas pada raport',
+                permission: 'view raport'
+            }
+        ]
+    }
+    // ...subFiturRiwayatRaport
+];
+
+export const subFiturKenaikanKelas: typeSidebarFiturKonten[]=[
+    {
+        groupTitle: 'Kenaikan Kelas',
+        breadCrumbs: [
+            {
+                title: 'Kenaikan Kelas',
+                href:'/raport/kenaikan-kelas',
+                icon:UserStar,
+                description:'Keputusan akhir kelas (naik/tidak naik) kelas',
+                permission:'view raport'
+            }
+        ]
+    }
+];
+
+
+export const subFiturKelulusan: typeSidebarFiturKonten[]=[
+    {
+        groupTitle: 'Kelulusan',
+        breadCrumbs: [
+            {
+                title: 'Keputusan Kelulusan',
+                href:'/raport/keputusan-kelulusan',
+                icon:UserStar,
+                description:'Keputusan akhir tingkat (lulus/tidak lulus)',
+                permission: 'view raport'
+            }
+        ]
+    }
+]
+
+export const subFiturBukuRaportSemester1:typeSidebarFiturKonten[] = [
+    ...subFiturBukuRaport,
     ...subFiturRiwayatRaport
+
+]
+export const subFiturBukuRaportSemester2:typeSidebarFiturKonten[] = [
+    ...subFiturBukuRaport,
+    ...subFiturKenaikanKelas,
+    ...subFiturRiwayatRaport
+
 ]

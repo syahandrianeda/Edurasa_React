@@ -227,7 +227,8 @@ export interface BukuIndukSheetType extends
         Partial<RekapAbsensiBukuIndukType>,
         Partial<PrestasiBukuIndukType>,
         Partial<SpiritualBukuIndukType>,
-        Partial<SosialBukuIndukType>
+        Partial<SosialBukuIndukType>,
+        Partial<SaranBukuIndukType>
     {
     idbaris:number,
 }

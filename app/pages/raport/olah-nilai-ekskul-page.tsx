@@ -1,6 +1,6 @@
 import type { EkskrakurikurikulerDataType, EkskulAppType } from "~/domain/ekstrakurikuler/ekstrakurikuler-type"
 import ButtonSaveAwesome from "~/components/button-awesome/save-button"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { SelectionNavigator } from "~/components/selects/selection-navigator"
 import { useImmer } from "use-immer"
 import BadgeSourceSetting from "./comp/badge-source-setting"
@@ -24,7 +24,9 @@ export default function OlahNilaiEkstrakurikulerPage({initialDataEkskul, options
     const {actions, state} = useCrudNilaiRaport()
     const [ekskulSelected, setEkskulSelected] = useState<EkskulAppType>();
     const [data, setData] = useImmer<EkskrakurikurikulerDataType[]>(initialDataEkskul);
-
+    useEffect(()=>{
+        setData(initialDataEkskul);
+    },[setData, initialDataEkskul])
     const statusSaveServer = data.every(s=>s.idbaris !==0) && isEqualArrayObject(initialDataEkskul, data) && data.some(s=>s.nilaiEkskul.length !== 0);
     const onSubmit = async()=>{
         

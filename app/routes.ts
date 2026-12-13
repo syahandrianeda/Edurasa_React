@@ -150,6 +150,7 @@ export default [
                     route('rekap-absensi-raport','routes/raport/rekap-absensi-raport-route.tsx'),
                     route('prestasi-siswa','routes/raport/prestasi-siswa-route.tsx'),
                     route('validasi-data-siswa','routes/raport/validasi-data-siswa-route.tsx'),
+                    route('saran-wali-kelas','routes/raport/saran-wali-kelas-route.tsx'),
                 ])
             ]),
             layout("layouts/sub-layouts/sub-tabungan-siswa.tsx",[

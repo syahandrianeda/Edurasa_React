@@ -1,5 +1,5 @@
 import type { TypeStrukturRefrenceDescription } from "~/domain/raport/types/TypeStrukturRefrenceDescription";
-import type { BeratBadanIndukType, DeskripsiMapelIndukType, EkstrukurikulerBukuIndukType, KondisiKesehatanBukuIndukType, NilaiMapelIndukType, PredikatMapelIndukType, PrestasiBukuIndukType, RekapAbsensiBukuIndukType, TinggiBadangIndukType, TitimangsaRaportBukuInduk, TitimangsaRaportBukuIndukSheet } from "../buku-induk/buku-induk-sheet-type";
+import type { BeratBadanIndukType, DeskripsiMapelIndukType, EkstrukurikulerBukuIndukType, KondisiKesehatanBukuIndukType, NilaiMapelIndukType, PredikatMapelIndukType, PrestasiBukuIndukType, RekapAbsensiBukuIndukType, SaranBukuIndukType, TinggiBadangIndukType, TitimangsaRaportBukuInduk, TitimangsaRaportBukuIndukSheet } from "../buku-induk/buku-induk-sheet-type";
 import type { KompetensiTerrendahIndukType, KompetensiTertitnggiIndukType, PredikatTerendahKompetensiIndukType, PredikatTertinggiKompetensiIndukType } from "../buku-induk/PredikatTertinggiKompetensiIndukType";
 import type { InterfaceMapel } from "../mapel/mapel"
 import type { DeskripsiKdTerrendahType, DeskripsiKdTertinggiType } from "../buku-induk/DeskripsiKdTertinggiTerrendahType";
@@ -56,7 +56,8 @@ export interface NilaiRaportSheetType extends
     Partial<TinggiBadangIndukType>,
     Partial<BeratBadanIndukType>,
     Partial<RekapAbsensiBukuIndukType>,
-    Partial<PrestasiBukuIndukType>
+    Partial<PrestasiBukuIndukType>,
+    Partial<SaranBukuIndukType>
     {
         idbaris:number,
         
@@ -76,7 +77,12 @@ export interface DeskripsiRaportAppType {
     deskripsi:string
 }
 
-export interface NilaiRaportAppType extends Omit<IdentitasRaport, 'tanggallahir'>, SemesterTapelRaport, Partial<TitimangsaRaportBukuInduk>{
+export interface NilaiRaportAppType extends 
+Omit<IdentitasRaport, 'tanggallahir'>, 
+SemesterTapelRaport, 
+Partial<TitimangsaRaportBukuInduk>,
+Partial<SaranBukuIndukType>
+{
     idbaris:number,
     tanggallahir: Date|null,
     /** dataNilai adalah data yang ada dimana key dan value sama persis seperti di spreadsheet nilai raport,  */
