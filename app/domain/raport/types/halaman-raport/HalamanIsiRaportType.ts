@@ -3,6 +3,7 @@ import type { SiswaType } from "~/types/siswa";
 import type { KesehatanRaportInterface } from "../KesehatanRaportInterface";
 import type { BeratBadanRaportInterface } from "../BeratBadanRaportInterface";
 import type { BeratBadanIndukType, RekapAbsensiBukuIndukType, TinggiBadangIndukType } from "~/types/buku-induk/buku-induk-sheet-type";
+import type { PrestasiRaportInterface } from "../PrestasiRaportInterface";
 
 export interface DataItemNilaiRaport {
     kelompok: string,
@@ -31,7 +32,7 @@ export interface HalamanIsiRaportType {
     dataBeratBadan?:BeratBadanIndukType,
     
     kokurikuler: any,
-    dataPrestasi: any,
+    dataPrestasi: PrestasiRaportInterface[],
     kehadiran?: RekapAbsensiBukuIndukType,
     saran: any,
     keputusanKenaikan: any,

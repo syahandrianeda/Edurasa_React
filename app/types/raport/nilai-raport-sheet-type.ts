@@ -1,5 +1,5 @@
 import type { TypeStrukturRefrenceDescription } from "~/domain/raport/types/TypeStrukturRefrenceDescription";
-import type { BeratBadanIndukType, DeskripsiMapelIndukType, EkstrukurikulerBukuIndukType, KondisiKesehatanBukuIndukType, NilaiMapelIndukType, PredikatMapelIndukType, RekapAbsensiBukuIndukType, TinggiBadangIndukType, TitimangsaRaportBukuInduk, TitimangsaRaportBukuIndukSheet } from "../buku-induk/buku-induk-sheet-type";
+import type { BeratBadanIndukType, DeskripsiMapelIndukType, EkstrukurikulerBukuIndukType, KondisiKesehatanBukuIndukType, NilaiMapelIndukType, PredikatMapelIndukType, PrestasiBukuIndukType, RekapAbsensiBukuIndukType, TinggiBadangIndukType, TitimangsaRaportBukuInduk, TitimangsaRaportBukuIndukSheet } from "../buku-induk/buku-induk-sheet-type";
 import type { KompetensiTerrendahIndukType, KompetensiTertitnggiIndukType, PredikatTerendahKompetensiIndukType, PredikatTertinggiKompetensiIndukType } from "../buku-induk/PredikatTertinggiKompetensiIndukType";
 import type { InterfaceMapel } from "../mapel/mapel"
 import type { DeskripsiKdTerrendahType, DeskripsiKdTertinggiType } from "../buku-induk/DeskripsiKdTertinggiTerrendahType";
@@ -8,6 +8,7 @@ import type { EkskrakurikurikulerDataType } from "~/domain/ekstrakurikuler/ekstr
 import type { KesehatanRaportInterface } from "~/domain/raport/types/KesehatanRaportInterface";
 import type { BeratBadanRaportInterface } from "~/domain/raport/types/BeratBadanRaportInterface";
 import type { PerkembanganFisikHalamanisiRaport } from "~/domain/raport/types/halaman-raport/HalamanIsiRaportType";
+import type { PrestasiRaportInterface } from "~/domain/raport/types/PrestasiRaportInterface";
 
 /** tipe data yang ditujukan untk spreadsheet nilai masing-masing jenjang pada tab 'nilai_raport' */
 export const namaTabSheetNilaiRaport:string = 'nilai_raport'; /// tanpa embel-embel rombel/jenjang
@@ -54,7 +55,8 @@ export interface NilaiRaportSheetType extends
     Partial<KondisiKesehatanBukuIndukType>,
     Partial<TinggiBadangIndukType>,
     Partial<BeratBadanIndukType>,
-    Partial<RekapAbsensiBukuIndukType>
+    Partial<RekapAbsensiBukuIndukType>,
+    Partial<PrestasiBukuIndukType>
     {
         idbaris:number,
         
@@ -88,5 +90,6 @@ export interface NilaiRaportAppType extends Omit<IdentitasRaport, 'tanggallahir'
     dataTinggiBadan:TinggiBadangIndukType,
     dataBeratBadan:BeratBadanIndukType,
     dataAbsensi:RekapAbsensiBukuIndukType
+    dataPrestasi:PrestasiRaportInterface[]
 
 }

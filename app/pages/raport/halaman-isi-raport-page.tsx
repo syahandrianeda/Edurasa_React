@@ -69,7 +69,7 @@ export default function HalamanIsiRaportPage(){
                         </li>
                         <li className="list-item flex-col mb-2">
                             <p className="font-bold">Prestasi</p>
-                            <DataPrestasi/>
+                            <DataPrestasi data={dataRaport?.dataPrestasi ?? []}/>
                         </li>
                         <li className="list-item flex-col mb-2">
                             <p className="font-bold">Ketidakhadiran</p>

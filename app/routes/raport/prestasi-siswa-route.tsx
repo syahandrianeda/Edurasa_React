@@ -1,10 +1,14 @@
 import type { controlDropdownKelas } from "~/components/dropdowns/rombel-dropdown";
 import { useAppSelector } from "~/context-reduct/hook";
-import { DataSiswaAktifWithValidation } from "~/context-reduct/selectores/data-siswa-aktif";
+import { DataSiswaAktifRombel, DataSiswaAktifWithValidation } from "~/context-reduct/selectores/data-siswa-aktif";
 import { NilaiRaportCurrentRombelSelector } from "~/context-reduct/selectores/nilai-raport-selector";
 import { currentTapel, currentTapelProperties } from "~/lib/current-tapel";
 import { olahDataEkskulNeeded } from "~/domain/enloaded/intial-enloaded/by-route-page/raport/olah-data-ekskul-needed";
 import type { Route } from "./+types/prestasi-siswa-route";
+import {useMemo} from 'react'
+import type { PengolahanPrestasiRaport } from "~/domain/prestasi-siswa/prestasi-raport-type";
+import DataPrestasi from "~/pages/raport/comp-isi/data-prestasi";
+import PrestasiSiswaRaportPage from "~/pages/raport/prestasi-siswa-page";
 
 
 export function meta({matches}: Route.MetaArgs) {
@@ -48,14 +52,33 @@ export function clientLoader({}:Route.ComponentProps){
 
 
 export default function PrestasiSiswaRaportRoute() {
-    const initialDataSiswa = useAppSelector(DataSiswaAktifWithValidation);
+   const initialDataSiswa = useAppSelector(DataSiswaAktifRombel);
+    const initialDataNilaiRaport = useAppSelector(NilaiRaportCurrentRombelSelector);
     const rombel = useAppSelector(state=>state.fokusRombel.value);
-    const currentSemester = currentTapelProperties({variant:'getSemester'}) as number;
-    const tapel = currentTapel({variant:'full'})
-    const nilaiRaportSheetApp = useAppSelector(NilaiRaportCurrentRombelSelector);
+    const tapel  = currentTapel({variant:'full'})
+    const semester  = currentTapelProperties({variant:'getSemester'}) as number;
     
+    const initialPrestasi:PengolahanPrestasiRaport[] = useMemo(()=>{
+        if(initialDataSiswa.length === 0 && initialDataNilaiRaport.length === 0) return [];
+
+        if(initialDataNilaiRaport.length === 0 && initialDataSiswa.length > 0){
+            return initialDataSiswa.map(siswa=>{
+                return {
+                    idbaris: 0 , 
+                    idsiswa: siswa.id,
+                    rombel:siswa.nama_rombel,
+                    namasiswa: siswa.pd_nama,
+                    dataPrestasi: []
+                    
+
+                }
+            })
+        }
+        return initialDataNilaiRaport
+
+    },[initialDataNilaiRaport, initialDataSiswa])
     
     return(
-        <div>Halo Rekap Prestasi Siswa</div>
+        <PrestasiSiswaRaportPage rombel={rombel ?? ''} semester={semester} tapel={tapel} initialPrestasi={initialPrestasi}/>
     )
 }

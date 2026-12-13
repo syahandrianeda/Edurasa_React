@@ -1,6 +1,7 @@
 
 
 export interface PrestasiRaportInterface {
-    namaPrestasi: string;
-    keteranganPrestasi: string;
+    noUrut:number,
+    nama: string;
+    keterangan: string;
 }

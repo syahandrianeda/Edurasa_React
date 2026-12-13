@@ -68,7 +68,8 @@ export default function DataNilaiRaport({dataRaport}:Props){
                                         <TdEdura>{mapel.noUrut}</TdEdura>
                                         <TdEdura>{mapel.mapelName}</TdEdura>
                                         <TdEdura className="text-center">{mapel.nilaiRaportMapel}</TdEdura>
-                                        <TdEdura className="text-wrap">{mapel.deskripsiRaportMapel?.replace(/\r\n|\r/g, '\n')}</TdEdura>
+                                        {/* <TdEdura className="text-wrap  text-[10px]"><div className="line-clamp-4">{mapel.deskripsiRaportMapel?.replace(/\r\n|\r/g, '\n')}</div></TdEdura> */}
+                                        <TdEdura className="text-wrap  text-[10px]">{mapel.deskripsiRaportMapel?.replace(/\r\n|\r/g, '\n')}</TdEdura>
                                     </TRowEdura>
                                 )
                             }

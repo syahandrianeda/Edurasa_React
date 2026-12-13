@@ -12,7 +12,7 @@ function titleModal(state:ModalState):string{
         case 'NILAI RAPORT KOREKSIAN':
             return 'Rekapitulasi Nilai Raport Koreksian'
         default:
-            return 'Modal Buku Induk'
+            return state.type as string
     }
 }
 

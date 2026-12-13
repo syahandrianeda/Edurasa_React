@@ -4,6 +4,7 @@ import type { SiswaType } from "~/types/siswa";
 import type { jp_mapelApp } from "~/types/mapel/jp_mapel";
 import getOrCreateMap from "~/lib/getOrCreateMapper";
 import type { BeratBadanIndukType, RekapAbsensiBukuIndukType, TinggiBadangIndukType } from "~/types/buku-induk/buku-induk-sheet-type";
+import DataPrestasi from "~/pages/raport/comp-isi/data-prestasi";
 
 export default class HalamanIsiRapotBuilder{
     static build(
@@ -27,7 +28,7 @@ export default class HalamanIsiRapotBuilder{
                 Ijin: foundDataNilai?.dataAbsensi?.Ijin || null,
                 Alpa: foundDataNilai?.dataAbsensi?.Alpa || null,
             }
-
+            const dataPrestasi = foundDataNilai?.dataPrestasi ?? [];
             result.dataSiswa = siswa;
             result.dataNilai = dataNilai;
             result.dataEkskul = foundDataNilai?.dataEkskul?.nilaiEkskul?.filter(s=>s.ekskul_name!=='') ?? [],
@@ -36,6 +37,7 @@ export default class HalamanIsiRapotBuilder{
             result.dataTinggiBadan = dataTinggiBadan;
             result.dataBeratBadan = dataBeratBadan;
             result.kehadiran = kehadiran;
+            result.dataPrestasi = dataPrestasi
             results.push(result);
         }
         return results

@@ -196,7 +196,8 @@ export interface PrestasiBukuIndukType{
     PRESTASI_2_NAMA	: string
     PRESTASI_2_KETERANGAN	:string
     PRESTASI_3_NAMA	:string
-    PRESTASI_3_KETERANGAN :string
+    PRESTASI_3_KETERANGAN :string,
+    
 }
 export interface SaranBukuIndukType{
     SARAN: string

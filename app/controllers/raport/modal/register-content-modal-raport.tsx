@@ -4,6 +4,7 @@ import type { PengolahanPerkembanganFisik } from "~/domain/raport/types/perkemba
 import type { DataModalRiwayatTinggiBadanType } from "~/domain/raport/types/perkembangan-fisik/data-modal-riwayat-tinggi-badan"
 import ModalRiwayatNilaiRaport from "./modal-riwayat-nilai-raport"
 import ModalNilaiKoreksian from "./modal-nilai-koreksian"
+import ModalPrestasiRaport from "./modal-prestasi-raport"
 
 export default function RegisterContentModalRaport({state}:{state:ModalState}){
     switch(state.type){
@@ -15,6 +16,10 @@ export default function RegisterContentModalRaport({state}:{state:ModalState}){
             return <ModalRiwayatNilaiRaport/>
         case 'NILAI RAPORT KOREKSIAN':
             return <ModalNilaiKoreksian/>
+        case 'TAMBAH PRESTASI RAPORT':
+            return <ModalPrestasiRaport/>
+        case 'EDIT PRESTASI RAPORT':
+            return <ModalPrestasiRaport/>
         default:
             return <div className="min-h-10/12 flex flex-center items-center">Modal Riwayat Raport dari data Buku Induk</div>
     }

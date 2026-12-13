@@ -10,6 +10,8 @@ import DtoNilaiPengetahuanRaport from "./dto-nilai-pengetahuan-raport";
 import DtoNilaiEkskul from "./dto-nilai-ekskul";
 import DtoNilaiRiwayatKesehatan from "./dto-nilai-riwayat-kesehatan";
 import type { BeratBadanIndukType, RekapAbsensiBukuIndukType, TinggiBadangIndukType } from "~/types/buku-induk/buku-induk-sheet-type";
+import type { PrestasiRaportInterface } from "~/domain/raport/types/PrestasiRaportInterface";
+import DtoNilaiPrestasi from "./dto-nilai-prestasi-raport";
 
 export default class DtoNilaiRaport{
 
@@ -29,6 +31,7 @@ export default class DtoNilaiRaport{
         const dataDeskripsi:DeskripsiRaportAppType[]=  DtoNilaiPengetahuanRaport.fromSheetToDataRaportAppType(data)
         const dataDeskripsiSpreadSheet:Partial<DataDeskripsiRaportSheetType>|undefined = DtoNilaiPengetahuanRaport.fromSheetToDataDeskripsiRaportSheetType(data);
         const TITIMANGSA_RAPORT = resolveDate(data.TITIMANGSA_RAPORT) ?? undefined;
+        const dataPrestasi:PrestasiRaportInterface[] = DtoNilaiPrestasi.fromSheet(data);
         
         return {
             idbaris: resolveNumber(data.idbaris),
@@ -49,7 +52,8 @@ export default class DtoNilaiRaport{
             dataKesehatan,
             dataTinggiBadan,
             dataBeratBadan,
-            dataAbsensi
+            dataAbsensi,
+            dataPrestasi
         }
     }
     
@@ -77,7 +81,7 @@ export default class DtoNilaiRaport{
 
         return;
     }
-    static fromNilaiRaportAppToNilaiRaportSheet(data:Omit<NilaiRaportAppType,"dataTinggiBadan"|"dataBeratBadan"|"dataAbsensi">):NilaiRaportSheetType{
+    static fromNilaiRaportAppToNilaiRaportSheet(data:Omit<NilaiRaportAppType,"dataTinggiBadan"|"dataBeratBadan"|"dataAbsensi"|"dataPrestasi">):NilaiRaportSheetType{
         const spreadNilai = data.dataNilai
             ? Object.fromEntries(Object.entries(data.dataNilai))
             : undefined
@@ -104,7 +108,7 @@ export default class DtoNilaiRaport{
         return data.map(this.fromNilaiRaportAppToNilaiRaportSheet);
     }
 
-    static fromDataRekapRaportOlahNilaiViewToNilaiRaportAppType(raportSiap:DataRekapRaportOlahNilaiView[], raportSheet:DataRekapRaportOlahNilaiView[], dataSiswa:SiswaWithValidation[]):Omit<NilaiRaportAppType,"dataTinggiBadan"|"dataBeratBadan"|"dataAbsensi">[]{
+    static fromDataRekapRaportOlahNilaiViewToNilaiRaportAppType(raportSiap:DataRekapRaportOlahNilaiView[], raportSheet:DataRekapRaportOlahNilaiView[], dataSiswa:SiswaWithValidation[]):Omit<NilaiRaportAppType,"dataTinggiBadan"|"dataBeratBadan"|"dataAbsensi"|"dataPrestasi">[]{
         const semesterNumber = currentTapelProperties({variant:'getSemester'});
         const tapelshort = currentTapel({variant:'short'});
 
