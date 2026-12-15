@@ -58,7 +58,12 @@ import kktpReducers from './global-state/kktp/kktp-slice';
 import settingRaportReducer from './global-state/raport/setting-raport-slice';
 import settingPredikatReducer from "./global-state/raport/setting-predikat-slice";
 import nilaiRaportReducer from "./global-state/raport/nilai-raport-slice";
-import bukuIndukReducer from "./global-state/buku-induk/buku-induk-slilce"
+import bukuIndukReducer from "./global-state/buku-induk/buku-induk-slilce";
+
+import profilLulusanReducer from './global-state/kokurikuler/profil-lulusan-slilce';
+import kokurikulerTemaReducer from './global-state/kokurikuler/kokurikuler-tema-slice';
+import kokurikulerKegiatanReducer from './global-state/kokurikuler/kokurikuler-kegiatan-slice';
+import kokurikulerDataReducer from './global-state/kokurikuler/kokurikuler-data-slice';
 
 const rootReducer = combineReducers({
     auth: authReducer,
@@ -111,7 +116,12 @@ const rootReducer = combineReducers({
     settingRaport: settingRaportReducer,
     settingPredikat: settingPredikatReducer,
     nilaiRaport: nilaiRaportReducer,
-    bukuInduk: bukuIndukReducer
+    bukuInduk: bukuIndukReducer,
+
+    profilLulusan: profilLulusanReducer,
+    kokurikulerTema: kokurikulerTemaReducer,
+    kokurikulerKegiatan: kokurikulerKegiatanReducer,
+    kokurikulerData: kokurikulerDataReducer,
 })
 
 export default rootReducer

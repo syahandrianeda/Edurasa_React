@@ -117,6 +117,8 @@ export default class AppScriptSheet extends AppScriptConfig{
 
     protected sheetKurikulumTabSettingPredikat:ParamRequestAppScript = {idss:'', tab:'setting_predikat'}
 
+    protected sheetKokurikulerTabDataKokurikuler:ParamRequestAppScript = {idss:"", tab: 'data_kokurikuler'}
+
     constructor(){
         super();
         this.sheetAkunTabUser                   = {idss:this.sheetAkun, tab:'user'}
@@ -187,6 +189,9 @@ export default class AppScriptSheet extends AppScriptConfig{
         return this.currentMacro['ss_gallery']
     }
 
+    get sheetKokurikuler():string{
+        return this.currentMacro['ss_kokurikuler']
+    }
     get sheetBankSoal():string{
         return this.currentMacro['ss_bank_soal']
     }
@@ -395,6 +400,15 @@ export default class AppScriptSheet extends AppScriptConfig{
     }
     get paramKurikulumKktp(){
         return this.KurikulumTabKktp
+    }
+    //kokurikuler
+    set paramSheetKokurikulerTabDataKokurikuler(additionalParam:Record<string, any>){
+        const tab = this.isDev?'trial_data_kokurikuler':'data_kokurikuler';
+        this.sheetKokurikulerTabDataKokurikuler = {idss: this.sheetKokurikuler, tab, ...additionalParam};
+       
+    }
+    get paramSheetKokurikulerTabDataKokurikuler(){
+        return this.sheetKokurikulerTabDataKokurikuler
     }
 
     

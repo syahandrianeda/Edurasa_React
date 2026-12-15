@@ -69,4 +69,5 @@ export type ModalType =
     | 'TAMBAH PRESTASI RAPORT'
     | 'EDIT PRESTASI RAPORT'
     | 'HAPUS PRESTASI RAPORT'
+    | 'EDIT PROFIL LULUSAN DI KEGIATAN'
     | null;

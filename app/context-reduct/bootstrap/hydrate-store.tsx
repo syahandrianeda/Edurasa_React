@@ -275,7 +275,32 @@ export function hydratePreloadedState(): Partial<RootState> {
       data:[],
       name:'bukuInduk',
       loaded:false
+    },
+
+    profilLulusan: {
+      data: [],
+      name:'profil_lulusan',
+      loaded: false,
+    },
+    
+    kokurikulerTema: {
+      data:[],
+      name:'kokurikuler_tema',
+      loaded:false,
+    },
+    
+    kokurikulerData: {
+      data: [],
+      name: 'data_kokurikuler',
+      loaded: false
+    },
+
+    kokurikulerKegiatan: {
+      data:[],
+      name: 'kokurikuler_kegiatan',
+      loaded: false
     }
+
 
 
 

@@ -5,6 +5,7 @@ import { useModal } from "~/components/modals/modal-provider";
 import { TdEdura, ThEdura, TRowEdura } from "~/components/tabels/tabel-components";
 import TableWithScrolling from "~/components/tabels/table-with-scrolling";
 import { Badge } from "~/components/ui/badge";
+import { useAppSelector } from "~/context-reduct/hook";
 import type { ModalPengolahanNilaiKoreksian } from "~/domain/raport/types/modal-nilai-raport/pengolahan-nilai-riwayat-raport";
 import { currentTapel, currentTapelProperties } from "~/lib/current-tapel";
 import { ShowToasterError, ShowToasterSuccess } from "~/lib/toaster";
@@ -13,6 +14,8 @@ import type { DataSemesterSebelumnyaOlahPerbandingan, OlahNilaiPerbandinganDataT
 
 export default function ModalNilaiKoreksian(){
     const {state, actions} = useModal<ModalPengolahanNilaiKoreksian>();
+    const user = useAppSelector(s=>s.auth.user?.jabatan);
+    const isGuruMapel = user === 'Guru Mapel';
     const {source, updateData, koleksiMapel,  rombel} = state.payload!
     const tapel = currentTapel({variant:'full'})
     const currentSemester = currentTapelProperties({variant:'getSemester'}) as number;
@@ -153,7 +156,11 @@ export default function ModalNilaiKoreksian(){
 
             </div>
             <ModalFooterEdura>
-                <ButtonCommitAwesome labelButton="Ambil Semua Data" className="px-4 py-0 text-[12px]" onClick={handleAllData}/>
+                {
+                     ! isGuruMapel && (
+                         <ButtonCommitAwesome labelButton="Ambil Semua Data" className="px-4 py-0 text-[12px]" onClick={handleAllData}/>
+                     )
+                }
                 <ButtonCommitAwesome labelButton="Ambil Sebagian Data" className="px-4 py-0 text-[12px]" onClick={handlePartialData}/>
             </ModalFooterEdura>
         </>

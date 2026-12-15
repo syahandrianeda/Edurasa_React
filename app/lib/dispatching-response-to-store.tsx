@@ -84,6 +84,14 @@ import { namaTabSheetNilaiRaport, type NilaiRaportSheetType } from "~/types/rapo
 import { upsertNilaiRaport } from "~/context-reduct/global-state/raport/nilai-raport-slice";
 import { upsertBukuInduk } from "~/context-reduct/global-state/buku-induk/buku-induk-slilce";
 import type { BukuIndukSheetType } from "~/types/buku-induk/buku-induk-sheet-type";
+import { upsertProfilLulusan } from "~/context-reduct/global-state/kokurikuler/profil-lulusan-slilce";
+import type { ProfilLulusanSheetType } from "~/types/kokurikuler/profil-lulusan-sheet-type";
+import { upsertKokurikulerTema } from "~/context-reduct/global-state/kokurikuler/kokurikuler-tema-slice";
+import type { KokurikulerTemaSheetType } from "~/types/kokurikuler/kokurikuler-tema-sheet-type";
+import { upsertKokurikulerKegiatan } from "~/context-reduct/global-state/kokurikuler/kokurikuler-kegiatan-slice";
+import type { KokurikulerKegiatanSheetType } from "~/types/kokurikuler/kokurikuler-kegiatan-sheet-type";
+import { upsertKokurikulerData } from "~/context-reduct/global-state/kokurikuler/kokurikuler-data-slice";
+import type { DataKokurikulerSheetType } from "~/types/kokurikuler/data-kokurikuler-sheet-type";
 
 
 export default async function DispatchingResponseToStore(success:boolean, data:Record<string, any>[],detailResponse:Record<string,any>, rombelAktif?:string){
@@ -423,4 +431,27 @@ export default async function DispatchingResponseToStore(success:boolean, data:R
                 upsertKktp(data as unknown as KktpSheetType[])
             )
         }
+
+        if(detailResponse?.namaTab === namaTab('profil_lulusan')){
+            store.dispatch(
+                upsertProfilLulusan(data as unknown as ProfilLulusanSheetType[])
+            )
+        }
+        if(detailResponse?.namaTab === namaTab('kokurikuler_tema')){
+            store.dispatch(
+                upsertKokurikulerTema(data as unknown as KokurikulerTemaSheetType[])
+            )
+        }
+        if(detailResponse?.namaTab === namaTab('kokurikuler_kegiatan')){
+            store.dispatch(
+                upsertKokurikulerKegiatan(data as unknown as KokurikulerKegiatanSheetType[])
+            )
+        }
+        if(detailResponse?.namaTab === namaTab('data_kokurikuler')){
+            store.dispatch(
+                upsertKokurikulerData(data as unknown as DataKokurikulerSheetType[])
+            )
+        }
+
+        
 }
