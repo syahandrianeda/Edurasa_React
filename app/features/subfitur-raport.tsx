@@ -1,4 +1,4 @@
-import {  BookA, BookUser, CalendarClock, FileCog, GitCompareArrows, Grid2X2Check, MessageSquare, PersonStanding, PersonStandingIcon, Star, StarOff, Stars, Stethoscope, Tags, Target, UserCheck, UserPen, Users, UsersRoundIcon, UserStar } from "lucide-react";
+import {  BookA, BookUser, CalendarClock, FileCog, GitCompareArrows, Grid2X2Check, Group, MessageSquare, PersonStanding, PersonStandingIcon, Star, StarOff, Stars, Stethoscope, Tags, Target, UserCheck, UserPen, Users, UsersRoundIcon, UserStar } from "lucide-react";
 import type { typeSidebarFiturKonten } from "~/types";
 import { subFiturRiwayatRaport } from "./subfitur-riwayat-raport";
 
@@ -22,13 +22,7 @@ export const subFiturBukuRaport:typeSidebarFiturKonten[]=[
                 description: 'Cetak Halaman Isi',
                 permission: 'view raport'
             },
-            {
-                title: 'e-Raport Helper',
-                href: '/raport/e-raport-helper',
-                icon: BookA,
-                description: 'File untuk men-sinrkonkan data e-raport',
-                permission: 'view raport'
-            },
+            
         ]
     },
     {
@@ -113,6 +107,20 @@ export const subFiturBukuRaport:typeSidebarFiturKonten[]=[
                 permission:'view raport'
             },
             {
+                title: 'Setting Kokurikuler',
+                href:'/raport/kelompok-kokurikuler',
+                icon: Group,
+                description:'Sebagaimana di e-raport, kelompok kokurikuler adalah kegiatan kokurikuler yang dilasksanakan di tiap rombel',
+                permission: 'view raport'
+            },
+            {
+                title: 'Rekap Kokuler Sekolah',
+                href:'/raport/all-kokurikuler',
+                icon: Group,
+                description:'Menampilkan seluruh data kegiatan kokurikuler seluruh kelas (kelompok kokurikuler)',
+                permission: 'view raport'
+            },
+            {
                 title: 'Nilai Kokurikuler',
                 href:'/raport/nilai-kokurikuler',
                 icon: UserCheck,
@@ -193,6 +201,39 @@ export const subFiturBukuRaport:typeSidebarFiturKonten[]=[
                 description: 'Saran /Catatan Wali kelas pada raport',
                 permission: 'view raport'
             }
+        ]
+    },
+    {
+        groupTitle: 'e-Raport',
+        breadCrumbs: [
+            {
+                title: 'Data Kompetensi (TP)',
+                href: '/raport/e-raport-helper',
+                icon: BookA,
+                description: 'File untuk men-sinrkonkan data e-raport',
+                permission: 'view raport'
+            },
+            {
+                title: 'Data Nilai Raport',
+                href: '/raport/export-nilai-helper',
+                icon: BookA,
+                description: 'File untuk men-sinrkonkan data e-raport',
+                permission: 'view raport'
+            },
+            {
+                title: 'Data Ekstrakurikuler',
+                href: '/raport/ekskkul-e-raport',
+                icon: BookA,
+                description: 'File untuk men-sinrkonkan data e-raport',
+                permission: 'view raport'
+            },
+            {
+                title: 'Data Kokurikuler',
+                href: '/raport/kokurikuler-e-raport',
+                icon: BookA,
+                description: 'File untuk men-sinrkonkan data e-raport',
+                permission: 'view raport'
+            },
         ]
     }
     // ...subFiturRiwayatRaport

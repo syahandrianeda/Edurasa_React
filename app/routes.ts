@@ -152,6 +152,8 @@ export default [
                     route('validasi-data-siswa','routes/raport/validasi-data-siswa-route.tsx'),
                     route('saran-wali-kelas','routes/raport/saran-wali-kelas-route.tsx'),
                     route('kokurikuler-setting','routes/raport/kokurikuler-setting-route.tsx'),
+                    route('kelompok-kokurikuler','routes/raport/kelompok-kokurikuler-route.tsx'),
+                    route('all-kokurikuler','routes/raport/all-kokurikuler-route.tsx'),
                 ])
             ]),
             layout("layouts/sub-layouts/sub-tabungan-siswa.tsx",[

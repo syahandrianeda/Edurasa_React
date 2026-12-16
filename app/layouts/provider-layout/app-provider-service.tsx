@@ -71,6 +71,8 @@ import NilaiRaportService from "~/infrastructures/services/nilai-raport-service"
 import { CrudNilaiRaport } from "~/controllers/raport/crud/crud-nilai-raport";
 import { CrudDataKokurikuler } from "~/controllers/kokurikuler/crud/crud-data-kokurikuler";
 import DataKokurikulerService from "~/infrastructures/services/data-kokurikuler-service";
+import KelompokKokurikulerService from "~/infrastructures/services/kelompok-kokurikuler-service";
+import { CrudKelompokKokurikuler } from "~/controllers/kokurikuler/crud/crud-kelompok-kokurikuler";
 
 
 export default function AppProviderLayoutService({
@@ -172,7 +174,8 @@ export default function AppProviderLayoutService({
     const serviceSettingPredikat                = new SettingPredikatService();
     const serviceSettingRaport                  = new SettingRaportService();
     const serviceNilaiRaport                    = new NilaiRaportService();
-    const serviceDataKokurikuler                = new DataKokurikulerService()
+    const serviceDataKokurikuler                = new DataKokurikulerService();
+    const serviceKelompokKokurikuler            = new KelompokKokurikulerService()
 
    
 
@@ -555,10 +558,10 @@ export default function AppProviderLayoutService({
                                                                                                     <CrudPublikasiPaketSoalProvider service={servicePublikasiPaketSoal}>
                                                                                                         <CrudImportSkorKdProvider service={serviceImportSkorKd}>
                                                                                                             <CrudDataKokurikuler service={serviceDataKokurikuler}>
-
+                                                                                                                <CrudKelompokKokurikuler service={serviceKelompokKokurikuler}>
                                                                                                                 <Outlet/>
+                                                                                                                </CrudKelompokKokurikuler>
                                                                                                             </CrudDataKokurikuler>
-
                                                                                                         </CrudImportSkorKdProvider>
                                                                                                     </CrudPublikasiPaketSoalProvider>
                                                                                                 </CrudPaketSoalProvider>

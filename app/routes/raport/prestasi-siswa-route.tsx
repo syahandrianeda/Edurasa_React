@@ -1,13 +1,12 @@
 import type { controlDropdownKelas } from "~/components/dropdowns/rombel-dropdown";
 import { useAppSelector } from "~/context-reduct/hook";
-import { DataSiswaAktifRombel, DataSiswaAktifWithValidation } from "~/context-reduct/selectores/data-siswa-aktif";
+import { DataSiswaAktifRombel } from "~/context-reduct/selectores/data-siswa-aktif";
 import { NilaiRaportCurrentRombelSelector } from "~/context-reduct/selectores/nilai-raport-selector";
 import { currentTapel, currentTapelProperties } from "~/lib/current-tapel";
 import { olahDataEkskulNeeded } from "~/domain/enloaded/intial-enloaded/by-route-page/raport/olah-data-ekskul-needed";
 import type { Route } from "./+types/prestasi-siswa-route";
 import {useMemo} from 'react'
 import type { PengolahanPrestasiRaport } from "~/domain/prestasi-siswa/prestasi-raport-type";
-import DataPrestasi from "~/pages/raport/comp-isi/data-prestasi";
 import PrestasiSiswaRaportPage from "~/pages/raport/prestasi-siswa-page";
 
 

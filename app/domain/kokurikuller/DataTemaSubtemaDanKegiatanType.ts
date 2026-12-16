@@ -3,9 +3,9 @@ import type { ProfilLulusanAppType } from "~/types/kokurikuler/profil-lulusan-sh
 import type { faseMerdekaType } from "~/types/kurikulum/kurikulum-type";
 
 export type ProfilLulusanByUserInKegiatan = {
-    user: UserFriends | undefined,
+    user?: UserFriends,
     data_kokurikuler_id: number|null,
-    subdimensi_id:number[]
+    // subdimensi_id:number[]
     profil_lulusan_user: ProfilLulusanAppType[]
 }
 export type KegiatanKokurikulerType = {

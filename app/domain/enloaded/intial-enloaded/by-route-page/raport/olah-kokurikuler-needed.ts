@@ -2,7 +2,7 @@ import type { DataSheetNeeeded } from "~/domain/enloaded/data-sheet-needed-type"
 import { namaTabSheetNilaiRaport } from "~/types/raport/nilai-raport-sheet-type";
 import { defineDataInTab } from "../nilai/nilai-rombel-needed";
 import { sheetAkun_dataSiswa } from "../../by-sheet/akun";
-import { sheetKokurikuler_data_kokurikuler, sheetKokurikuler_kokukrikuler_kegiatan, sheetKokurikuler_kokurikuler_tema, sheetKokurikuler_profil_lulusan } from "../../by-sheet/kokurikuler";
+import { sheetKokurikuler_data_kokurikuler, sheetKokurikuler_kelompok_kokurikuler, sheetKokurikuler_kokukrikuler_kegiatan, sheetKokurikuler_kokurikuler_tema, sheetKokurikuler_profil_lulusan } from "../../by-sheet/kokurikuler";
 
 export function olahKokurikulerNeeded(rombel:string):DataSheetNeeeded[]{
     const dataSheetTab = defineDataInTab(rombel, namaTabSheetNilaiRaport);
@@ -17,6 +17,7 @@ export function olahKokurikulerNeeded(rombel:string):DataSheetNeeeded[]{
         sheetKokurikuler_profil_lulusan, 
         sheetKokurikuler_data_kokurikuler, 
         sheetKokurikuler_kokukrikuler_kegiatan,
+        sheetKokurikuler_kelompok_kokurikuler
         
 
     ];

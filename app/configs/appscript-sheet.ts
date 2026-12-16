@@ -117,7 +117,8 @@ export default class AppScriptSheet extends AppScriptConfig{
 
     protected sheetKurikulumTabSettingPredikat:ParamRequestAppScript = {idss:'', tab:'setting_predikat'}
 
-    protected sheetKokurikulerTabDataKokurikuler:ParamRequestAppScript = {idss:"", tab: 'data_kokurikuler'}
+    protected sheetKokurikulerTabDataKokurikuler:ParamRequestAppScript = {idss:"", tab: 'data_kokurikuler'};
+    protected sheetKokurikulerTabKelompokKokurikuler:ParamRequestAppScript = {idss:'', tab:'kelompok_kokurikuler'};
 
     constructor(){
         super();
@@ -409,6 +410,16 @@ export default class AppScriptSheet extends AppScriptConfig{
     }
     get paramSheetKokurikulerTabDataKokurikuler(){
         return this.sheetKokurikulerTabDataKokurikuler
+    }
+
+    //kelompokkokurikuler
+    set paramSheetKokurikulerTabKelompokKokurikuler(additionalParam:Record<string, any>){
+        const tab = this.isDev?'trial_kelompok_kokurikuler':'kelompok_kokurikuler';
+        this.sheetKokurikulerTabKelompokKokurikuler = {idss: this.sheetKokurikuler, tab, ...additionalParam};
+       
+    }
+    get paramSheetKokurikulerTabKelompokKokurikuler(){
+        return this.sheetKokurikulerTabKelompokKokurikuler
     }
 
     

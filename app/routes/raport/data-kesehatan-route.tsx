@@ -3,7 +3,6 @@ import { olahDataEkskulNeeded } from "~/domain/enloaded/intial-enloaded/by-route
 import { useAppSelector } from "~/context-reduct/hook";
 import { DataSiswaAktifWithValidation } from "~/context-reduct/selectores/data-siswa-aktif";
 import { NilaiRaportCurrentRombelSelector } from "~/context-reduct/selectores/nilai-raport-selector";
-import { type EkskrakurikurikulerDataType } from "~/domain/ekstrakurikuler/ekstrakurikuler-type";
 import type { Route } from "./+types/data-kesehatan-route";
 import type { NilaiRaportAppType } from "~/types/raport/nilai-raport-sheet-type";
 import PerkembanganKesehatanPage from "~/pages/raport/perkembangan-kesehatan-page";

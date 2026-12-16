@@ -58,7 +58,7 @@ export default function ModalEditProfilLulusanDiKegiatan(){
                                         data_kokurikuler_id: number|null
                                     }>();
         for(const pfByUser of itemKegiatan.profil_lulusan_byUser){
-            const {user, data_kokurikuler_id, subdimensi_id, profil_lulusan_user} = pfByUser;
+            const {user, data_kokurikuler_id, profil_lulusan_user} = pfByUser;
             const findUser = ''
             const isoWnCurrentuser = user?.id === currentUser;
             const disabledEditedByCurrentUser = !isoWnCurrentuser && Boolean(user); 

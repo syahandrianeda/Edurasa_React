@@ -8,6 +8,12 @@ import type { DataKokurikulerAppType } from "~/types/kokurikuler/data-kokurikule
 import { mapperKegiatanInDataKokurikuler } from "~/domain/kokurikuller/mapper-kegiatan-in-data-kokurikuler";
 import type { DataTemaSubtemaDanKegiatanKokurikulerType } from "~/domain/kokurikuller/DataTemaSubtemaDanKegiatanType";
 import buildProfilLulusanApp from "~/domain/kokurikuller/build-profil-lulusan-app";
+import KelompoKokurikulerBuilder from "~/domain/kokurikuller/kelompok-kokurikuler-builder";
+import type { UserFriends } from "~/types";
+import DtoKelompokokurikuler from "~/dtos/dto-kokurikuler-kelompok-kokurikuler";
+import type { KelompokKokurikulerAppType } from "~/types/kokurikuler/kelompok-kokurikuler-type";
+import getOrCreateMap from "~/lib/getOrCreateMapper";
+import type { KoleksiTemaKokurikuler } from "~/domain/kokurikuller/koleksi-kokurikuler-sekolah";
 
 export const PureDataKokurikuler = (state:RootState)=>state.kokurikulerData.data;
 
@@ -58,7 +64,7 @@ export const DataKokurikulerSelector = createSelector(
                         
                         const profil_lulusan_byUser = sheetKegiatan
                             ? [...sheetKegiatan.profil_lulusan_user.entries()].map(([user_id, profilByUser]) => {
-                                const user = user_id === 27? userSelectorUser :userSelector.find(s => s.id === user_id);
+                                const user = user_id === 27? {name:'Admin', id:27} as UserFriends :userSelector.find(s => s.id === user_id);
                                 const subdimensi_id = profilByUser.flatMap(item => item.profil_lulusan_id)
                                 const profil_lulusan_userSheet = subdimensi_id
                                     .map(id => mappingProfilLulusan.get(id)!)
@@ -103,8 +109,121 @@ export const DataKokurikulerSelector = createSelector(
                 tema,
                 dataSubtema:refactorDataSubtema
             }
-        });
+        });//.sort((a,b)=>Math.min(...b.dataSubtema.map(n=>n.subtema_id))-Math.min(...a.dataSubtema.map(n=>n.subtema_id)));
         // const result:DataKokurikulerType[] = []
         return tema_subtema
     }
 )
+
+export const KelompokKokurikulerSelector = createSelector(
+    [
+        (state:RootState)=>state.kelompokKokurikuler.data
+    ],
+    (dto)=>DtoKelompokokurikuler.arrayFromSheet(dto)
+)
+
+export const SettingKokurikulerSelector = createSelector(
+    [
+         DataKokurikulerAppTypeSelector ,
+         ProfilLulusanSheetTypeSelector,
+         (state:RootState)=>state.auth.user?.friends,
+         KelompokKokurikulerSelector
+    ],
+    (kokurikuler, profil_lulusan, friends, memberKegiatan)=>{
+        if(!friends) return [];
+        // (parameter) memberKegiatan: KelompokKokurikulerAppType[]
+        console.log({memberKegiatan})
+        const mapperIdKegiatan = new Map<number, {member_rombel:string[]} >();
+        for(const kelompokId of memberKegiatan){
+            const {idbaris, rombel, kokurikuler_kegiatan_id} = kelompokId;
+            for(const id of kokurikuler_kegiatan_id){
+                const currentId = getOrCreateMap(mapperIdKegiatan, id, ()=>(
+                    {
+                        member_rombel:[]
+                    }
+                ));
+                currentId.member_rombel.push(rombel)
+            }
+        }
+        const sorted = [...kokurikuler.sort((a,b)=>a.idbaris_kegiatan - b.idbaris_kegiatan)]
+        const result =  KelompoKokurikulerBuilder.builldFromDataKokulerWithProfilLulusan(sorted, profil_lulusan,friends);
+        return result.map(m=>{
+            const {tema, dataSubTema} = m
+            const dataSubTemaRefactor = dataSubTema.map(st=>{
+                const {subtema, tema, data_kokurikuler_id, data_jenis_kegiatan}=st
+                const data_jenis_kegiatan_refaktor = data_jenis_kegiatan.map(jk=>{
+                    const {jenis_kegiatan, data_kegiatan} = jk;
+                    const data_kegiatan_refaktor = data_kegiatan.map(kg=>{
+                        const {idbaris_kegiatan} = kg;
+                        /**
+                         */
+                        const member_rombel =  mapperIdKegiatan.get(idbaris_kegiatan)?.member_rombel ?? []
+                        return {
+                            ...kg,
+                            member_rombel
+                        }
+                    })
+                    return {
+                        ...jk,
+                        data_kegiatan:data_kegiatan_refaktor
+                    }
+                })
+                return {
+                    ...st,
+                    data_jenis_kegiatan: data_jenis_kegiatan_refaktor,
+                }
+            })
+            return {
+                ...m,
+                dataSubTema: dataSubTemaRefactor
+            }
+        })
+    }
+)
+
+export const RekapKokurikuler = createSelector(
+    [
+         KelompokKokurikulerSelector,
+        SettingKokurikulerSelector,
+    ],
+    (sheetKelompokKokurikuler, setting):(KelompokKokurikulerAppType & {data:KoleksiTemaKokurikuler[]})[]=>{
+        
+        
+        return sheetKelompokKokurikuler.map(kelompok=>{
+            const {rombel} = kelompok;
+            const data = setting.filter(s=>s.dataSubTema.some(t=>t.data_jenis_kegiatan.some(u=>u.data_kegiatan.some(v=>v.member_rombel.includes(rombel))))).map(m=>{
+                        const {tema, dataSubTema} = m
+                        const dataSubTemaRefactor = dataSubTema.filter(s=>s.data_jenis_kegiatan.some(t=>t.data_kegiatan.some(u=>u.member_rombel.includes(rombel)))).map(st=>{
+                            const {subtema, tema, data_kokurikuler_id, data_jenis_kegiatan}=st
+                            const data_jenis_kegiatan_refaktor = data_jenis_kegiatan.map(jk=>{
+                                const {jenis_kegiatan, data_kegiatan} = jk;
+                                const data_kegiatan_refaktor = data_kegiatan
+                                    .filter(kg=>kg.member_rombel.includes(rombel))
+                                    .map(kg=>({
+                                        ...kg,
+                                        member_rombel: kg.member_rombel
+                                    }))
+                                return {
+                                    ...jk,
+                                    data_kegiatan:data_kegiatan_refaktor
+                                }
+                            })
+                            return {
+                                ...st,
+                                data_jenis_kegiatan: data_jenis_kegiatan_refaktor,
+                            }
+                        })
+                        return {
+                            ...m,
+                            dataSubTema: dataSubTemaRefactor
+                        }
+                    })
+            return {
+                ...kelompok,
+                data
+
+            }
+        }).sort((a,b)=>a.rombel.localeCompare(b.rombel))
+    }
+)
+

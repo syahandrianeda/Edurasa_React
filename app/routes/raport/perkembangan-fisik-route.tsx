@@ -1,16 +1,14 @@
 import type { controlDropdownKelas } from "~/components/dropdowns/rombel-dropdown";
-import { olahDataEkskulNeeded } from "~/domain/enloaded/intial-enloaded/by-route-page/raport/olah-data-ekskul-needed";
 import { useAppSelector } from "~/context-reduct/hook";
-import { DataSiswaAktifRombel, DataSiswaAktifWithValidation } from "~/context-reduct/selectores/data-siswa-aktif";
+import { DataSiswaAktifRombel } from "~/context-reduct/selectores/data-siswa-aktif";
 import { NilaiRaportCurrentRombelSelector } from "~/context-reduct/selectores/nilai-raport-selector";
 import {useMemo} from 'react';
 import type { Route } from "./+types/perkembangan-fisik-route";
 import { LastBukuIndukCurrentRombel } from "~/context-reduct/selectores/buku-induk-selector";
 import { olahNilaiPerbandinganNeeded } from "~/domain/enloaded/intial-enloaded/by-route-page/raport/olah-nilai-perbandingan-needed";
-import type { NilaiRaportAppType } from "~/types/raport/nilai-raport-sheet-type";
 import PerkembanganFisikPage from "~/pages/raport/perkembangan-fisik-page";
 import type { PengolahanPerkembanganFisik } from "~/domain/raport/types/perkembangan-fisik/pengolahan-perkembangan-fisik";
-import { currentTapel, currentTapelProperties } from "~/lib/current-tapel";
+import { currentTapel } from "~/lib/current-tapel";
 
 
 export function meta({matches}: Route.MetaArgs) {
@@ -62,7 +60,7 @@ export default function PerkembanganFisikTinggiDanBeratBadanRoute() {
     const dataInduk = useAppSelector(LastBukuIndukCurrentRombel);
     const rombel = useAppSelector(state=>state.fokusRombel.value);
     const tapel  = currentTapel({variant:'full'})
-    const semester  = currentTapelProperties({variant:'getSemester'})
+    
     
     const initialFisik:PengolahanPerkembanganFisik[] = useMemo(()=>{
         if(initialDataSiswa.length === 0 && initialDataNilaiRaport.length === 0) return [];

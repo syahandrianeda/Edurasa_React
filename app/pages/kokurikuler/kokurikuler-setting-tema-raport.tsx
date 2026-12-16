@@ -72,7 +72,7 @@ export default function KokurikulerSettingTemaRaportPage({tapel, profilLulusan, 
                                                     <TdEdura className="text-wrap" rowSpan={kegiatan.dataKegiatan.length}>{kegiatan.jenis_kegiatan}</TdEdura>
                                                 )
                                             }
-                                            <TdEdura className="text-wrap">{itemKegiatan.nama_kegiatan}</TdEdura>
+                                            <TdEdura className="text-wrap">[{itemKegiatan.idbaris}] {itemKegiatan.nama_kegiatan}</TdEdura>
                                             <TdEdura className="text-wrap">{itemKegiatan.tujuan_akhir_kegiatan}</TdEdura>
                                             <TdEdura className="text-wrap min-w-48">
                                                 {

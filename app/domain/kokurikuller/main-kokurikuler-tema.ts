@@ -1,5 +1,6 @@
 import type { KokurikulerKegiatanAppType, KokurikulerKegiatanSheetType } from "~/types/kokurikuler/kokurikuler-kegiatan-sheet-type"
-import type { DataKegiatanDanCapaianKokurikuler, DataSubTemaDanKegiatanKokurikuler, DataTemaSubtemaDanKegiatanKokurikulerType, KegiatanKokurikulerType } from "./DataTemaSubtemaDanKegiatanType"
+import type { DataKegiatanDanCapaianKokurikuler, 
+    DataSubTemaDanKegiatanKokurikuler, DataTemaSubtemaDanKegiatanKokurikulerType, KegiatanKokurikulerType } from "./DataTemaSubtemaDanKegiatanType"
 import getOrCreateMap from "~/lib/getOrCreateMapper";
 import DataKesehatan from "~/pages/raport/comp-isi/data-kesehatan";
 import type { faseMerdekaType } from "~/types/kurikulum/kurikulum-type";
@@ -20,13 +21,15 @@ export default function mainKokurikulerTema(data:KokurikulerKegiatanSheetType[])
                             subtema:string,
                             fase: faseMerdekaType
                         }>,
+                        idbaris:number
                     }>();
     for(const item of data){
         const {idbaris, idbaris_tema, tema, subtema, tujuan_akhir_kegiatan, nama_kegiatan, jenis_kegiatan, fase} = item;
         const currentTema= getOrCreateMap(mapping, tema, ()=>{
             const subtemaMapper= new Map<number, {jenisKegiatanMapper: Map<string, {dataKegiatan:KokurikulerKegiatanAppType[]}>}>()
             return {
-                subtemaMapper
+                subtemaMapper,
+                idbaris
             }
         });
 
@@ -51,9 +54,9 @@ export default function mainKokurikulerTema(data:KokurikulerKegiatanSheetType[])
     };
     
     return [...mapping.entries()].map(([tema, dataSubtemaMapper])=>{
-        
+        const idbaris = dataSubtemaMapper.idbaris
         const dataSubtema:DataSubTemaDanKegiatanKokurikuler[] = [...dataSubtemaMapper.subtemaMapper.entries()].map(([subtema_id, dataItemSubtema])=>{
-            const {subtema, fase, jenisKegiatanMapper} = dataItemSubtema;
+            const {subtema, fase,  jenisKegiatanMapper} = dataItemSubtema;
             const jenis_kegiatan:DataKegiatanDanCapaianKokurikuler[] = [...jenisKegiatanMapper.entries()].map(([jenis_kegiatan, dataItemKegiatan])=>{
                 const {dataKegiatan:source} = dataItemKegiatan
                 const dataKegiatan: KegiatanKokurikulerType[] = source.map(final=>{
@@ -84,7 +87,8 @@ export default function mainKokurikulerTema(data:KokurikulerKegiatanSheetType[])
         
         return {
             tema,
-            dataSubtema
+            dataSubtema,
+            idbaris
         }
-    })
+    }).sort((a,b)=>Math.max(...b.dataSubtema.flatMap(n=>n.jenis_kegiatan.flatMap(t=>t.dataKegiatan.map(u=>u.idbaris))))-Math.max(...a.dataSubtema.flatMap(n=>n.jenis_kegiatan.flatMap(t=>t.dataKegiatan.map(u=>u.idbaris)))))
 }

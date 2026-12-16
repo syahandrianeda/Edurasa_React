@@ -1,6 +1,6 @@
 import type { controlDropdownKelas } from "~/components/dropdowns/rombel-dropdown";
 import { useAppSelector } from "~/context-reduct/hook";
-import { DataSiswaAktifWithValidation, DataSiswaAllRombel, selectSiswaWithValidation } from "~/context-reduct/selectores/data-siswa-aktif";
+import { selectSiswaWithValidation } from "~/context-reduct/selectores/data-siswa-aktif";
 import { sheetAkun_dapodik, sheetAkun_dataSiswa } from "~/domain/enloaded/intial-enloaded/by-sheet/akun";
 import type { Route } from "./+types/validasi-data-siswa-route";
 import { selectSiswaDapodikDTO } from "~/context-reduct/selectores/siswa-dapodik-selector";
