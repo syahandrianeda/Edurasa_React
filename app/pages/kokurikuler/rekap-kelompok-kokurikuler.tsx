@@ -31,7 +31,7 @@ export default function RekapKelompokKokurikulePage({tema, rombel, dataRekap}:Pr
         <div className="p-1 relative">
             <div className="p-1 min-h-dvh">
                 <h3 className="text-2xl mb-0 font-extrabold text-center uppercase">Daftar Kelompok Kokurikuler</h3>
-                <h4 className="text-xl mb-0 font-extrabold text-center">Tema {tema?.tema || ' ... '}</h4>
+                <h4 className="text-xl mb-0 font-extrabold text-center uppercase">"{tema?.tema || ' ... '}"</h4>
                 <h4 className="text-xl mb-7 font-extrabold text-center">Refrensi untuk e raport</h4>
                 <TableWithScrolling>
                     <thead>
@@ -39,7 +39,7 @@ export default function RekapKelompokKokurikulePage({tema, rombel, dataRekap}:Pr
                             <ThEdura>No</ThEdura>
                             <ThEdura>Kelas</ThEdura>
                             <ThEdura>Fase</ThEdura>
-                            <ThEdura>Subtema</ThEdura>
+                            <ThEdura>Tema</ThEdura>
                             <ThEdura>Jenis Kegiatan</ThEdura>
                             <ThEdura>Kegiatan</ThEdura>
                             <ThEdura>Dimensi Lulusan</ThEdura>

@@ -84,7 +84,7 @@ export default function KelompokKokurikulerPage({tema, rombel}:Props){
         <div className="p-1 relative">
             <div className="p-1 min-h-dvh">
                 <h3 className="text-2xl mb-0 font-extrabold text-center uppercase">Setting Kelompok Kokurikuler</h3>
-                <h4 className="text-xl mb-7 font-extrabold text-center">Tema {tema?.tema || ' ... '}</h4>
+                <h4 className="text-xl mb-7 font-extrabold text-center">"{tema?.tema || ' ... '}"</h4>
                 <TableWithScrolling>
                     <thead>
                         <TRowEdura>

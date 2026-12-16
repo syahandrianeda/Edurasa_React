@@ -36,9 +36,9 @@ export function clientLoader({}:Route.ComponentProps){
 
     return {
         titleTambahan:'Kelompok Kokurikuler',
-        controlKelas: settingRombel,
+        // controlKelas: settingRombel,
         toolbarTabs: undefined,// ConfigToolbarDesainPraSoal,//ConfigToolbarSelectMapel
-        showExport:false,
+        showExport:true,
         mustLoadSheetNeedSiswaIfExist:true,
         pesanLoading:'Mempersiapkan Data Kokurikuler',
         addPesanRombel:{isAdd:true, type:'rombel', includeFaseName:false},

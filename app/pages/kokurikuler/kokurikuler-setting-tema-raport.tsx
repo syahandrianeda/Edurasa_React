@@ -35,7 +35,7 @@ export default function KokurikulerSettingTemaRaportPage({tapel, profilLulusan, 
             <div className="p-1">
                 <h3 className="text-2xl font-extrabold uppercase text-center mb-0">Tema dan Kegiatan Kokurikuler</h3>
                 <h4 className="text-xl font-extrabold uppercase text-center mb-0">{tapel}</h4>
-                <h4 className="text-xl font-extrabold uppercase text-center mb-0">Tema Umum: {dataTema?.tema}</h4>
+                <h4 className="text-xl font-extrabold uppercase text-center mb-0">"{dataTema?.tema}"</h4>
                 <h4 className="text-xl font-extrabold uppercase text-center mb-7">Fase {namaFase}</h4>
                 <TableWithScrolling>
                     <thead>
