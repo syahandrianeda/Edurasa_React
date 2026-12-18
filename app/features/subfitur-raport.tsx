@@ -127,13 +127,13 @@ export const subFiturBukuRaport:typeSidebarFiturKonten[]=[
                 description:'Input nilai pencapaian kegiatan kokurikuler',
                 permission: 'view raport'
             },
-            {
-                title: 'Deskripsi Kokurikuler',
-                href:'/raport/deskripsi-kokurikuler',
-                icon: Combine,
-                description:'Input nilai pencapaian kegiatan kokurikuler',
-                permission: 'view raport'
-            }
+            // {
+            //     title: 'Deskripsi Kokurikuler',
+            //     href:'/raport/deskripsi-kokurikuler',
+            //     icon: Combine,
+            //     description:'Input nilai pencapaian kegiatan kokurikuler',
+            //     permission: 'view raport'
+            // }
         ]
     },
     {
