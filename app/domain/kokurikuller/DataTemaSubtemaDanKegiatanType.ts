@@ -1,6 +1,8 @@
 import type { UserFriends } from "~/types";
+import type { KelompokKokurikulerAppType } from "~/types/kokurikuler/kelompok-kokurikuler-type";
 import type { ProfilLulusanAppType } from "~/types/kokurikuler/profil-lulusan-sheet-type";
 import type { faseMerdekaType } from "~/types/kurikulum/kurikulum-type";
+import type { KoleksiTemaKokurikuler } from "./koleksi-kokurikuler-sekolah";
 
 export type ProfilLulusanByUserInKegiatan = {
     user?: UserFriends,
@@ -33,3 +35,8 @@ export type DataTemaSubtemaDanKegiatanKokurikulerType = {
     tema: string;
     dataSubtema: DataSubTemaDanKegiatanKokurikuler[];
 };
+
+export type DataRekapKokurikuler  = KelompokKokurikulerAppType & {
+ data: KoleksiTemaKokurikuler[];
+}
+

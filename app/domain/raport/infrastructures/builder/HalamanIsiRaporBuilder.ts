@@ -5,18 +5,20 @@ import type { jp_mapelApp } from "~/types/mapel/jp_mapel";
 import getOrCreateMap from "~/lib/getOrCreateMapper";
 import type { BeratBadanIndukType, RekapAbsensiBukuIndukType, TinggiBadangIndukType } from "~/types/buku-induk/buku-induk-sheet-type";
 import DataPrestasi from "~/pages/raport/comp-isi/data-prestasi";
+import type { RaportKokurikuleAppType } from "~/types/kokurikuler/raport-kokurikuler-sheet-type";
 
 export default class HalamanIsiRapotBuilder{
     static build(
         nilaiRaportAppType:NilaiRaportAppType[], 
         mapelRombel:jp_mapelApp[],
-        dataSiswa: SiswaType[]
+        dataSiswa: SiswaType[],
+        raportKokurikuler:RaportKokurikuleAppType[]
     ):HalamanIsiRaportType[]{
         const results: HalamanIsiRaportType[] = [];
         
         for(const siswa of dataSiswa){
             const result:HalamanIsiRaportType = Object.create(null);
-            
+            const foundRaportKokurikuler = raportKokurikuler.find(s=>s.siswa_id === siswa.id);
             const foundDataNilai = nilaiRaportAppType.find(s=>s.idsiswa === siswa.id);
             const dataItemRaport = this.buildDataItemNilaiRaport(siswa,mapelRombel, foundDataNilai?.dataDeskripsiSpreadSheet);//foundDataNilai?.dataNilai)
             const dataNilai = this.buildKelompokDataItemNilaiRaport(dataItemRaport)
@@ -40,6 +42,7 @@ export default class HalamanIsiRapotBuilder{
             result.kehadiran = kehadiran;
             result.dataPrestasi = dataPrestasi,
             result.saran = saran;
+            result.raportKokurikuler = foundRaportKokurikuler?.deskripsi_raport_kokurikuler ?? ''
             results.push(result);
         }
         return results

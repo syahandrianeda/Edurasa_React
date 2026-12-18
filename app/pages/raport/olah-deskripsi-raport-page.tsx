@@ -241,6 +241,7 @@ export default function OlahDeskripsiRaportPage({siswa, rombel, raportAsal, rapo
     }, [initialUpdateRaport])
     
     
+    
     const statusSaveServer  =  !updateDeskripsi.every(s=>s.idbaris === 0)  && 
                             isEqualArrayObject(initialUpdateRaport, updateDeskripsi)  && updateDeskripsi.every(s=>s.deskripsiExist)
     const  onSubmit  =  useCallback(async()=> {

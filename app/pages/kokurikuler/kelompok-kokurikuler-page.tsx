@@ -176,11 +176,16 @@ export default function KelompokKokurikulerPage({tema, rombel}:Props){
                 </TableWithScrolling>
             </div>
             <div className="sticky bottom-0 bg-linear-to-b from-sky-600 to-sky-300 rounded-t-2xl p-4 text-center">
-                <ButtonCommitAwesome disabled={state.isSubmitting} className="px-4 py-0 text-[12px] mx-auto" labelButton="Simpan" onClick={onSubmit}>
-                    {
-                        state.isSubmitting && <Loader className="animate-spin self-center" size={12}/>
-                    }
-                </ButtonCommitAwesome>
+                {
+                    data.length > 0 && (
+                            <ButtonCommitAwesome disabled={state.isSubmitting} className="px-4 py-0 text-[12px] mx-auto" labelButton="Simpan" onClick={onSubmit}>
+                                {
+                                    state.isSubmitting && <Loader className="animate-spin self-center" size={12}/>
+                                }
+                            </ButtonCommitAwesome>
+
+                    )
+                }
             </div>
 
             

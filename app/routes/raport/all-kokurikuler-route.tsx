@@ -35,7 +35,7 @@ export function clientLoader({}:Route.ComponentProps){
         
 
     return {
-        titleTambahan:'Kelompok Kokurikuler',
+        titleTambahan:'Pelaksaanaan Kokurikuler',
         // controlKelas: settingRombel,
         toolbarTabs: undefined,// ConfigToolbarDesainPraSoal,//ConfigToolbarSelectMapel
         showExport:true,

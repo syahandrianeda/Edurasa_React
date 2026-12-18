@@ -1,4 +1,4 @@
-import {  BookA, BookUser, CalendarClock, FileCog, GitCompareArrows, Grid2X2Check, Group, MessageSquare, PersonStanding, PersonStandingIcon, Star, StarOff, Stars, Stethoscope, Tags, Target, UserCheck, UserPen, Users, UsersRoundIcon, UserStar } from "lucide-react";
+import {  BookA, BookUser, CalendarClock, Combine, FileCog, FileText, GitCompareArrows, Grid2X2Check, Group, MessageSquare, PersonStanding, PersonStandingIcon, Star, StarOff, Stars, Stethoscope, Tags, Target, UserCheck, UserPen, Users, UsersRoundIcon, UserStar } from "lucide-react";
 import type { typeSidebarFiturKonten } from "~/types";
 import { subFiturRiwayatRaport } from "./subfitur-riwayat-raport";
 
@@ -116,14 +116,21 @@ export const subFiturBukuRaport:typeSidebarFiturKonten[]=[
             {
                 title: 'Rekap Kokuler Sekolah',
                 href:'/raport/all-kokurikuler',
-                icon: Group,
+                icon: FileText,
                 description:'Menampilkan seluruh data kegiatan kokurikuler seluruh kelas (kelompok kokurikuler)',
                 permission: 'view raport'
             },
             {
                 title: 'Nilai Kokurikuler',
-                href:'/raport/nilai-kokurikuler',
+                href:'/raport/penilaian-kokurikuler',
                 icon: UserCheck,
+                description:'Input nilai pencapaian kegiatan kokurikuler',
+                permission: 'view raport'
+            },
+            {
+                title: 'Deskripsi Kokurikuler',
+                href:'/raport/deskripsi-kokurikuler',
+                icon: Combine,
                 description:'Input nilai pencapaian kegiatan kokurikuler',
                 permission: 'view raport'
             }

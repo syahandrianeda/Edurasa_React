@@ -27,6 +27,7 @@ export interface HalamanIsiRaportType {
     dataNilai: KelompokDataItemNilaiRaport[],
     dataEkskul: EkskrakurikurikulerDataType['nilaiEkskul'],
     perkembanganKesehatan:KesehatanRaportInterface|null,
+    raportKokurikuler: string,
     // perkembanganFisik: PerkembanganFisikHalamanisiRaport,
     dataTinggiBadan?:TinggiBadangIndukType,
     dataBeratBadan?:BeratBadanIndukType,

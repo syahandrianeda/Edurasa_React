@@ -30,6 +30,7 @@ export interface ProfilLulusanSheetType extends DimensiLulusan, SubDimensiLulusa
 export type SubDimensiProfileLulusanAppType = ProfilLulusanSheetType;
 
 export interface ProfilLulusanAppType extends DimensiLulusan {
+    
     dataSubDimensi: ProfilLulusanSheetType[]
 }
 

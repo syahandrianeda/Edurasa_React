@@ -4,6 +4,7 @@ import type { dataAbsensiTypeSlice } from "~/context-reduct/global-state/absensi
 import type { RootState } from "~/context-reduct/store";
 import type { DataSheetNeeeded } from "~/domain/enloaded/data-sheet-needed-type";
 import { getNumberFromString } from "~/lib/get-number";
+import { namaTab } from "~/lib/nama-tab-environment";
 
 export interface ResultParamEnloade{
     unStated:DataSheetNeeeded[], 
@@ -117,6 +118,7 @@ export default class BuildParamLoaded{
                 }
 
                 if(sheetRequest.includes('nilai_')){
+                    const tabName = namaTab(tab);
                     const jenjang = sheetRequest.replace('nilai_',"");
                     const jenjangNumber = Number(jenjang);
                     const foundData = this.state.responTagihan.data.find(s=>s.jenjang === jenjangNumber);
@@ -128,6 +130,9 @@ export default class BuildParamLoaded{
 
                     const foundSettingRaportJenjang = this.state.settingRaport.data.find(s=>s.jenjang === jenjangNumber);
                     const foundNilaiRaport = this.state.nilaiRaport.data.find(s=>s.jenjang === jenjangNumber);
+                    const foundRaportKokurikuler = this.state.raportKokurikuler.data.find(s=>s.jenjang === jenjangNumber);
+                    /**
+                     */
                     
                     if(!foundData){
                         if(tab.includes('respon_tagihan_')){
@@ -137,50 +142,58 @@ export default class BuildParamLoaded{
                     }
 
                     if(!foundRekapHarian){
-                        if(tab === 'harian'){
+                        if(tab === namaTab('harian')){
+                            this.sheetToBeParam.push(sheet);
+                            continue;
                         }
-                        this.sheetToBeParam.push(sheet);
-                        continue;
                     } 
                     
                     if(!foundRekapMidSemester){
-                        if(tab === 'mid_semester'){
+                        if(tab === namaTab('mid_semester')){
+                            this.sheetToBeParam.push(sheet);
+                            continue;
                         }
-                        this.sheetToBeParam.push(sheet);
-                        continue;
                     }
                     if(!foundRekapAkhirSemester){
-                        if(tab === 'akhir_semester'){
+                        if(tab === namaTab('akhir_semester')){
+                            this.sheetToBeParam.push(sheet);
+                            continue;
                         }
-                        this.sheetToBeParam.push(sheet);
-                        continue;
                     }
                     if(!foundRekapUs){
-                        if(tab === 'us'){
+                        if(tab === namaTab('us')){
+                            this.sheetToBeParam.push(sheet);
+                            continue;
                         }
-                        this.sheetToBeParam.push(sheet);
-                        continue;
                     }
-                    if(!foundRekapUs){
-                        if(tab === 'us'){
-                        }
-                        this.sheetToBeParam.push(sheet);
-                        continue;
-                    }
+                    
                     if(!foundRekapRemedialPengayaan){
-                        if(tab === 'remedial_pengayaan'){
+                        if(tab === namaTab('remedial_pengayaan')){
+                            this.sheetToBeParam.push(sheet);
+                            continue;
                         }
-                        this.sheetToBeParam.push(sheet);
-                        continue;
                     }
                     if(!foundSettingRaportJenjang){
-                        this.sheetToBeParam.push(sheet);
-                        continue;
+                        if(tab === namaTab('setting_raport')){
+                            this.sheetToBeParam.push(sheet);
+                            continue;
+
+                        }
                     }
                     if(!foundNilaiRaport){
-                        this.sheetToBeParam.push(sheet);
-                        continue;
+                        if(tab === namaTab('nilai_raport')){
+                            this.sheetToBeParam.push(sheet);
+                            continue;
+                        }
+                    };
+
+                    if(!foundRaportKokurikuler){
+                        if(tab === namaTab('raport_kokurikuler')){
+                            this.sheetToBeParam.push(sheet);
+                            continue;
+                        }
                     }
+
                     
 
                 }

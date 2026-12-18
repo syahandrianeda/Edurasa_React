@@ -24,6 +24,7 @@ import { NilaiRaportCurrentRombelSelector } from "~/context-reduct/selectores/ni
 import HalamanIsiRapotBuilder from "~/domain/raport/infrastructures/builder/HalamanIsiRaporBuilder";
 import type { HalamanIsiRaportType } from "~/domain/raport/types/halaman-raport/HalamanIsiRaportType";
 import { CurrentSettingRaportRombel } from "~/context-reduct/selectores/setting-raport-selector";
+import { RaportKokurikulerCurrentRombelSelector } from "~/context-reduct/selectores/raport-kokurikuler-selector";
 
 export default function HalamanIsiRaportPage(){
     const exportRef = useExportTarget('print-area-modal') as React.Ref<HTMLDivElement>;;
@@ -31,7 +32,8 @@ export default function HalamanIsiRaportPage(){
     const mapelRombel = useAppSelector(MapelRaportCurrentRombel);
     const nilaiRaport = useAppSelector(NilaiRaportCurrentRombelSelector);
     const settingRaportServer = useAppSelector(CurrentSettingRaportRombel);
-    const buildData = HalamanIsiRapotBuilder.build(nilaiRaport,mapelRombel.data, dataSiswa);
+    const raportKokurikuler = useAppSelector(RaportKokurikulerCurrentRombelSelector)
+    const buildData = HalamanIsiRapotBuilder.build(nilaiRaport,mapelRombel.data, dataSiswa, raportKokurikuler);
     const [showTtd, setShowTtd] = useState<boolean>(true)
     const [showTtdWalas, setShowTtdWalas] = useState<boolean>(true)
     const [showStempel, setShowStempel] = useState<boolean>(true)
@@ -40,7 +42,7 @@ export default function HalamanIsiRaportPage(){
     const semester = currentTapelProperties({variant:'getSemester'})
     
     useEffect(()=>{
-        const buildData = HalamanIsiRapotBuilder.build(nilaiRaport,mapelRombel.data, dataSiswa);
+        const buildData = HalamanIsiRapotBuilder.build(nilaiRaport,mapelRombel.data, dataSiswa, raportKokurikuler);
         setDataRaport(buildData.at(0)?? null);
     }, [setDataRaport, nilaiRaport,mapelRombel.data, dataSiswa])
     
@@ -57,7 +59,7 @@ export default function HalamanIsiRaportPage(){
                         </li>
                         <li className="list-item flex-col mb-2">
                             <p className="font-bold">Kokurikuler</p>
-                            <DataKokurikuler/>
+                            <DataKokurikuler data={dataRaport?.raportKokurikuler ?? ''}/>
                         </li>
                         <li className="list-item flex-col mb-2">
                             <p className="font-bold">Ekstrakurikuler</p>

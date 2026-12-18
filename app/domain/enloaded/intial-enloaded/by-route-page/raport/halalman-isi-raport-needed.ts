@@ -5,9 +5,10 @@ import { JadwalPelajaranNeeded } from "../kurikulum/jadwal-pelajaran-needed";
 
 export function halamanIsiRaportNeeded(rombel:string):DataSheetNeeeded[]{
     const dataSheetTab = defineDataInTab(rombel, namaTabSheetNilaiRaport);
+    const dataSheetTabRaportKokurikuler = defineDataInTab(rombel, 'raport_kokurikuler');
     const stting_Raport = defineDataInTab(rombel, 'setting_raport')
     
 
-    return [dataSheetTab, stting_Raport,   ...JadwalPelajaranNeeded];
+    return [dataSheetTab, stting_Raport, dataSheetTabRaportKokurikuler,  ...JadwalPelajaranNeeded];
     
 }

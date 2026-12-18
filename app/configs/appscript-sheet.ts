@@ -119,6 +119,8 @@ export default class AppScriptSheet extends AppScriptConfig{
 
     protected sheetKokurikulerTabDataKokurikuler:ParamRequestAppScript = {idss:"", tab: 'data_kokurikuler'};
     protected sheetKokurikulerTabKelompokKokurikuler:ParamRequestAppScript = {idss:'', tab:'kelompok_kokurikuler'};
+    protected sheetNilaiTabRaportKokurikuler: ParamRequestAppScript = { idss:'', tab:'raport_kokurikuler'}
+
 
     constructor(){
         super();
@@ -801,6 +803,22 @@ export default class AppScriptSheet extends AppScriptConfig{
             tab,
             ...additionalParam
         }
+    }
+    createSheetNilaiTabRaportKokurikuler(rombel:string, additionalParam:Record<string, any>):void {
+        const jenjang = getNumberFromString(rombel);
+        const idss = this.idssNilai(jenjang);
+        const tab = this.isDev? 'trial_raport_kokurikuler':'raport_kokurikuler'
+        
+
+        this.sheetNilaiTabRaportKokurikuler =  {
+            idss,
+            tab,
+            ...additionalParam
+        }
+        
+    }
+    get paramSheetNilaiTabRaportKokurikuler(){
+        return this.sheetNilaiTabRaportKokurikuler
     }
 
     dataAuth(){

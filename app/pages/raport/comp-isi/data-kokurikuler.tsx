@@ -1,7 +1,7 @@
 import { TdEdura, ThEdura, TRowEdura } from "~/components/tabels/tabel-components";
 import TableWithScrolling from "~/components/tabels/table-with-scrolling";
 
-export default function DataKokurikuler(){
+export default function DataKokurikuler({data}:{data:string}){
     return (
         <TableWithScrolling>
             <thead>
@@ -11,7 +11,7 @@ export default function DataKokurikuler(){
             </thead>
             <tbody>
                 <TRowEdura>
-                    <TdEdura className="h-24">-</TdEdura>
+                    <TdEdura className="min-h-28 text-wrap whitespace-pre-wrap text-[9px]">{data||' '}</TdEdura>
                 </TRowEdura>
             </tbody>
         </TableWithScrolling>

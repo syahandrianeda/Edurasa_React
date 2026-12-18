@@ -73,6 +73,8 @@ import { CrudDataKokurikuler } from "~/controllers/kokurikuler/crud/crud-data-ko
 import DataKokurikulerService from "~/infrastructures/services/data-kokurikuler-service";
 import KelompokKokurikulerService from "~/infrastructures/services/kelompok-kokurikuler-service";
 import { CrudKelompokKokurikuler } from "~/controllers/kokurikuler/crud/crud-kelompok-kokurikuler";
+import { CrudRaportKokurikuler } from "~/controllers/kokurikuler/crud/crud-raport-kokurikuler";
+import RaportKokurikulerService from "~/infrastructures/services/raport-kokurikuler-service";
 
 
 export default function AppProviderLayoutService({
@@ -175,7 +177,8 @@ export default function AppProviderLayoutService({
     const serviceSettingRaport                  = new SettingRaportService();
     const serviceNilaiRaport                    = new NilaiRaportService();
     const serviceDataKokurikuler                = new DataKokurikulerService();
-    const serviceKelompokKokurikuler            = new KelompokKokurikulerService()
+    const serviceKelompokKokurikuler            = new KelompokKokurikulerService();
+    const serviceRaportKokurikuler              = new RaportKokurikulerService();
 
    
 
@@ -559,7 +562,10 @@ export default function AppProviderLayoutService({
                                                                                                         <CrudImportSkorKdProvider service={serviceImportSkorKd}>
                                                                                                             <CrudDataKokurikuler service={serviceDataKokurikuler}>
                                                                                                                 <CrudKelompokKokurikuler service={serviceKelompokKokurikuler}>
-                                                                                                                <Outlet/>
+                                                                                                                    <CrudRaportKokurikuler service={serviceRaportKokurikuler}>
+                                                                                                                        <Outlet/>
+
+                                                                                                                    </CrudRaportKokurikuler>
                                                                                                                 </CrudKelompokKokurikuler>
                                                                                                             </CrudDataKokurikuler>
                                                                                                         </CrudImportSkorKdProvider>

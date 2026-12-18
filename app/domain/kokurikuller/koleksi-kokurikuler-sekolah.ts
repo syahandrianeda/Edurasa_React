@@ -18,7 +18,8 @@ export interface DataKegiatanPadaJenisKegiatan {
     data_profil_lulusan_sheet: ProfilLulusanSheetType[]
     data_profil_lulusan_id: number[]
     data_profil_lulusan_by_user:ProfilLulusanByUserInKegiatan[]
-    member_rombel:string[]
+    member_rombel:string[],
+    jenis_kegiatan:string
 
 }
 /** interface ini merujuk sheet `kokurikuler_kegiatan` */

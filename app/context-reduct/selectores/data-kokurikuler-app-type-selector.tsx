@@ -6,14 +6,18 @@ import { KokurikulerKegiatanSheetTypeSelector } from "./kokurikuler-kegiatan-app
 import mainKokurikulerTema from "~/domain/kokurikuller/main-kokurikuler-tema";
 import type { DataKokurikulerAppType } from "~/types/kokurikuler/data-kokurikuler-sheet-type";
 import { mapperKegiatanInDataKokurikuler } from "~/domain/kokurikuller/mapper-kegiatan-in-data-kokurikuler";
-import type { DataTemaSubtemaDanKegiatanKokurikulerType } from "~/domain/kokurikuller/DataTemaSubtemaDanKegiatanType";
+import type { DataRekapKokurikuler, DataTemaSubtemaDanKegiatanKokurikulerType } from "~/domain/kokurikuller/DataTemaSubtemaDanKegiatanType";
 import buildProfilLulusanApp from "~/domain/kokurikuller/build-profil-lulusan-app";
 import KelompoKokurikulerBuilder from "~/domain/kokurikuller/kelompok-kokurikuler-builder";
 import type { UserFriends } from "~/types";
 import DtoKelompokokurikuler from "~/dtos/dto-kokurikuler-kelompok-kokurikuler";
 import type { KelompokKokurikulerAppType } from "~/types/kokurikuler/kelompok-kokurikuler-type";
 import getOrCreateMap from "~/lib/getOrCreateMapper";
-import type { KoleksiTemaKokurikuler } from "~/domain/kokurikuller/koleksi-kokurikuler-sekolah";
+import type { DataKegiatanPadaJenisKegiatan, KoleksiTemaKokurikuler } from "~/domain/kokurikuller/koleksi-kokurikuler-sekolah";
+import { DataSiswaAktif, DataSiswaAktifRombel } from "./data-siswa-aktif";
+import type { CapaianProfilLulusanKokurikulerSiswa, DataNilaiKokurikulerSiswa, DataPenilaianKokurikulerType } from "~/types/kokurikuler/data-penilaian-kokurikuler";
+import { DtoRaportKokurikulerSelector, RaportKokurikulerCurrentRombelSelector } from "./raport-kokurikuler-selector";
+import type { JsonDataNilaiRaportKokurikuler, RaportKokurikuleAppType } from "~/types/kokurikuler/raport-kokurikuler-sheet-type";
 
 export const PureDataKokurikuler = (state:RootState)=>state.kokurikulerData.data;
 
@@ -186,7 +190,7 @@ export const RekapKokurikuler = createSelector(
          KelompokKokurikulerSelector,
         SettingKokurikulerSelector,
     ],
-    (sheetKelompokKokurikuler, setting):(KelompokKokurikulerAppType & {data:KoleksiTemaKokurikuler[]})[]=>{
+    (sheetKelompokKokurikuler, setting):DataRekapKokurikuler[]=>{
         
         
         return sheetKelompokKokurikuler.map(kelompok=>{
@@ -226,4 +230,119 @@ export const RekapKokurikuler = createSelector(
         }).sort((a,b)=>a.rombel.localeCompare(b.rombel))
     }
 )
+
+export const DataPenilalianKokurikulerRombelSelector = createSelector(
+    [
+        RekapKokurikuler,
+        DataSiswaAktifRombel,
+        RaportKokurikulerCurrentRombelSelector,
+        (state:RootState)=>state.fokusRombel.value
+    ],
+    (rekap, dataSiswa, nilaiRaportKokurikuler, rombel):DataPenilaianKokurikulerType[]=>{
+        //DataRekapKokurikuler
+        if(!rombel ) return [];
+        const dataTema= rekap.find(s=>s.rombel === rombel)?.data?.at(0)
+        if(!dataTema) return [];
+        console.log({nilaiRaportKokurikuler})
+        /** mapper nilai raport kokurikuler */
+        const currentNilaiMapper = new Map<number, 
+                                            {
+                                                idbaris:number, 
+                                                deskripsi_raport_kokurikuler:string,
+                                                kegiatan: Map<number,
+                                                    {
+                                                        dataNilaiRaport:JsonDataNilaiRaportKokurikuler
+                                                    }>
+                                            }>();
+        for(const siswa of nilaiRaportKokurikuler){
+            const currentSiswaMapper = getOrCreateMap(currentNilaiMapper, siswa.siswa_id, ()=>({
+                idbaris: siswa.idbaris,
+                deskripsi_raport_kokurikuler: siswa.deskripsi_raport_kokurikuler,
+                kegiatan: new Map()
+            }))
+            for(const nilaiKegiatan of siswa.json_data_nilai){
+                    getOrCreateMap(currentSiswaMapper.kegiatan, nilaiKegiatan.kegiatan_id, ()=>(
+                        {
+                            dataNilaiRaport: nilaiKegiatan
+                        }
+                    ));
+            }
+        }
+
+        const currentDataTama = new Map<number, DataKegiatanPadaJenisKegiatan>() ;
+        //RaportKokurikuleAppType[]
+        for(const subtema of dataTema.dataSubTema){
+            const {data_jenis_kegiatan, tema, subtema_id} = subtema;
+            for(const jenis_kegiatan of data_jenis_kegiatan){
+                const {data_kegiatan, jenis_kegiatan:nama_jenis_kkegiatan} = jenis_kegiatan;
+                for(const kegiatan of data_kegiatan){
+                    const {idbaris_kegiatan, nama_kegiatan, tujuan_akhir_kegiatan, jenis_kegiatan:nama_jenis_kegiatan_inGroup} = kegiatan;
+                    // const currentIdbaris = 
+                    getOrCreateMap(currentDataTama, idbaris_kegiatan, ()=>kegiatan);
+                    // currentIdbaris.push(kegiatan);
+                }
+            }
+        }
+        
+        return dataSiswa.map(siswa=>{
+            const currentNilaiSiswa = currentNilaiMapper.get(siswa.id);
+            const test = [...currentDataTama.values()]
+            const dataNilai: DataNilaiKokurikulerSiswa[] = [...currentDataTama.values()].map(kegiatan=>{
+                const {idbaris_kegiatan, jenis_kegiatan, nama_kegiatan, tujuan_akhir_kegiatan,  data_profil_lulusan, data_profil_lulusan_sheet} = kegiatan;
+                /**
+                 *  profil_lulusan_id:number,
+                     dimensi: string, 
+                     subdimens: string,
+                     predikat: PredikatCapaianType|null
+                 */
+                const curruntCapaianSiswaMapper = currentNilaiSiswa?.kegiatan.get(idbaris_kegiatan)?.dataNilaiRaport;
+                
+                const capaian_profil_lulusan: CapaianProfilLulusanKokurikulerSiswa[] = data_profil_lulusan_sheet.map(pf=>{
+                    // const currentNilaiPredikatCapaian = curruntCapaianSiswaMapper?.capaian_profil_lulusan?.profil_lulusan_id === pf.idbaris;
+                    const currentNilaiPredikatCapaian = curruntCapaianSiswaMapper?.profil_lulusan_id === pf.idbaris;
+                   
+                    if(currentNilaiPredikatCapaian){
+                        
+                        return {
+                            profil_lulusan_id: curruntCapaianSiswaMapper.profil_lulusan_id,
+                            dimensi:pf.dimensi,
+                            subdimens:pf.subdimensi,
+                            predikat: curruntCapaianSiswaMapper.capaian_profil_lulusan ?? null,
+    
+                        }
+                    }
+                    return {
+                            profil_lulusan_id:pf.idbaris,
+                            dimensi:pf.dimensi,
+                            subdimens:pf.subdimensi,
+                            predikat:null,
+    
+                        }
+
+
+
+                })
+                return {
+                    idbaris_kegiatan,
+                    jenis_kegiatan,
+                    nama_kegiatan,
+                    tujuan_akhir_kegiatan,
+                    capaian_profil_lulusan
+                    // capaian_profil_lulusan:[]
+                }
+            });
+
+            return {
+                idbaris: currentNilaiSiswa?.idbaris ?? 0,
+                siswa,
+                dataNilai,
+                deskripsi_raport_kokurikuler:currentNilaiSiswa?.deskripsi_raport_kokurikuler ?? ''
+            }
+
+        })
+        
+    }
+)
+
+
 

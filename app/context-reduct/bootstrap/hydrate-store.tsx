@@ -304,6 +304,11 @@ export function hydratePreloadedState(): Partial<RootState> {
       data: [],
       name: 'kelompok_kokurikuler',
       loaded: false
+    },
+    raportKokurikuler: {
+      data: [],
+      loaded:false,
+      name: 'raport_kokurikuler'
     }
 
 

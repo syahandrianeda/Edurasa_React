@@ -1,32 +1,15 @@
-import ButtonCommitAwesome from "~/components/button-awesome/commit-button"
 import { TdEdura, ThEdura, TRowEdura } from "~/components/tabels/tabel-components"
 import TableWithScrolling from "~/components/tabels/table-with-scrolling"
-import type { KoleksiDataSubTemaKokurikuler, KoleksiTemaKokurikuler } from "~/domain/kokurikuller/koleksi-kokurikuler-sekolah"
-import getFaseByRombel from "~/lib/get-fase-by-rombel"
-import {useImmer} from 'use-immer';
-import DtoKelompokokurikuler from "~/dtos/dto-kokurikuler-kelompok-kokurikuler"
-import { schemaKelompokKokurikulerSheet, type KelompokKokurikulerAppType, type KelompokKokurikulerSheetType } from "~/types/kokurikuler/kelompok-kokurikuler-type"
-import { useAppSelector } from "~/context-reduct/hook"
-import { useCrudKelompokKokurikuler } from "~/controllers/kokurikuler/crud/crud-kelompok-kokurikuler"
-import { Loader } from "lucide-react"
-import { useCallback, useEffect } from "react"
-import DispatchingResponseToStore from "~/lib/dispatching-response-to-store"
-import type { KokurikulerTemaSheetType } from "~/types/kokurikuler/kokurikuler-tema-sheet-type"
-import {toast} from 'sonner';
-import { ShowToasterError, ShowToasterSuccess } from "~/lib/toaster"
+import type { KoleksiTemaKokurikuler } from "~/domain/kokurikuller/koleksi-kokurikuler-sekolah"
+import type { DataRekapKokurikuler } from "~/domain/kokurikuller/DataTemaSubtemaDanKegiatanType"
 
 type Props = {
     rombel:string
     tema?: KoleksiTemaKokurikuler,
-    dataRekap: (KelompokKokurikulerAppType & { data: KoleksiTemaKokurikuler[]})[]
+    dataRekap: DataRekapKokurikuler[];
 }
 export default function RekapKelompokKokurikulePage({tema, rombel, dataRekap}:Props){
-    const {state, actions} = useCrudKelompokKokurikuler();
-    const currentUser = useAppSelector(state=>state.auth.user)
-    const namaFase = getFaseByRombel(rombel)
-    const dataSubTema = tema?.dataSubTema
-    //const dataSubTema: KoleksiDataSubTemaKokurikuler[] | undefined
-   
+    
     return (
         <div className="p-1 relative">
             <div className="p-1 min-h-dvh">
@@ -42,6 +25,7 @@ export default function RekapKelompokKokurikulePage({tema, rombel, dataRekap}:Pr
                             <ThEdura>Tema</ThEdura>
                             <ThEdura>Jenis Kegiatan</ThEdura>
                             <ThEdura>Kegiatan</ThEdura>
+                            <ThEdura>Tujuan Akhir Kegiatan</ThEdura>
                             <ThEdura>Dimensi Lulusan</ThEdura>
                         </TRowEdura>
                     </thead>
@@ -49,7 +33,7 @@ export default function RekapKelompokKokurikulePage({tema, rombel, dataRekap}:Pr
                         {
                             dataRekap.length === 0 && (
                                 <TRowEdura>
-                                    <TdEdura colSpan={7} className="text-center">Tidak ada data</TdEdura>
+                                    <TdEdura colSpan={8} className="text-center">Tidak ada data</TdEdura>
                                 </TRowEdura>
                             )
                         }
@@ -84,6 +68,7 @@ export default function RekapKelompokKokurikulePage({tema, rombel, dataRekap}:Pr
                                                          )
                                                     }
                                                     <TdEdura className="text-wrap">[{kegiatan.idbaris_kegiatan}] {kegiatan.nama_kegiatan}</TdEdura>
+                                                    <TdEdura className="text-wrap max-w-34">{kegiatan.tujuan_akhir_kegiatan}</TdEdura>
                                                     <TdEdura  className="text-wrap text-[10px]">
                                                          {
                                                                 kegiatan.data_profil_lulusan.length > 0  && (

@@ -94,6 +94,8 @@ import { upsertKokurikulerData } from "~/context-reduct/global-state/kokurikuler
 import type { DataKokurikulerSheetType } from "~/types/kokurikuler/data-kokurikuler-sheet-type";
 import { upsertKelompokKokurikuler } from "~/context-reduct/global-state/kokurikuler/kokurikuler-kelompok_kokurikuler-sllice";
 import type { KelompokKokurikulerSheetType } from "~/types/kokurikuler/kelompok-kokurikuler-type";
+import { upsertRaportKokurikuler } from "~/context-reduct/global-state/kokurikuler/raport-kokurikuler-slice";
+import type { RaportKokurikulerSheetType } from "~/types/kokurikuler/raport-kokurikuler-sheet-type";
 
 
 export default async function DispatchingResponseToStore(success:boolean, data:Record<string, any>[],detailResponse:Record<string,any>, rombelAktif?:string){
@@ -450,15 +452,23 @@ export default async function DispatchingResponseToStore(success:boolean, data:R
             )
         }
         if(detailResponse?.namaTab === namaTab('data_kokurikuler')){
-            console.log(detailResponse.namaTab)
             store.dispatch(
                 upsertKokurikulerData(data as unknown as DataKokurikulerSheetType[])
             )
         }
         if(detailResponse?.namaTab === namaTab('kelompok_kokurikuler')){
-            console.log(detailResponse.namaTab)
+            
             store.dispatch(
                 upsertKelompokKokurikuler(data as unknown as KelompokKokurikulerSheetType[])
+            )
+        }
+        if(detailResponse?.namaTab === namaTab('raport_kokurikuler')){
+            console.log(detailResponse.namaTab)
+            store.dispatch(
+                upsertRaportKokurikuler({
+                    jenjang,
+                    data: data as unknown as RaportKokurikulerSheetType[]
+                })
             )
         }
 
