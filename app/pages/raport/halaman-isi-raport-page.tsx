@@ -48,45 +48,48 @@ export default function HalamanIsiRaportPage(){
     console.log({dataRaport})
     return (
         <>
-            <div ref={exportRef}  className="flex flex-col gap-1 mb-5">
-                <div className="border w-[210mm]  print:w-[210mm] print:px-4 print:py-3 mb-12 print:border-0 p-2 flex flex-col justify-start mx-auto" >
+            <div ref={exportRef}  className="flex flex-col gap-1 mb-5 print:block">
+                <div className="border w-[210mm]  print:w-[210mm] print:px-4 print:py-3 mb-12 print:border-0 p-2 flex flex-col justify-start mx-auto print:block" >
                     <h3 className="font-extrabold text-center text-2xl uppercase mb-7">Laporan Hasil Belajar</h3>
                     <DataProfilRaport dataRaport={dataRaport}/>
                     <div className="flex flex-col mb-2">
                         <p className="font-bold">A. Nilai dan Capaian Kompetensi</p>
                         <DataNilaiRaport dataRaport={dataRaport}/>
                     </div>
-                    <div className="flex flex-col mb-2">
+                    <div className="flex flex-col mb-2 print:block print:break-inside-avoid">
                         <p className="font-bold">B. Kokurikuler</p>
                         <DataKokurikuler data={dataRaport?.raportKokurikuler ?? ''}/>
                     </div>
-                    <div className="flex flex-col mb-2">
+                    <div className="flex flex-col mb-2 print:block print:break-inside-avoid">
                         <p className="font-bold">C. Ekstrakurikuler</p>
                         <DataEkstraKurikuler  dataRaport={dataRaport}/>
                     </div>
-                    <div className="flex flex-col mb-2">
+                    <div className="flex flex-col mb-2 print:block print:break-inside-avoid">
                         <p className="font-bold">D. Perkembangan Fisik (Tinggi dan Berat Badan)</p>
                         <DataTinggiBeratBadan tinggiBadan={dataRaport?.dataTinggiBadan} beratBadan={dataRaport?.dataBeratBadan}/>
                     </div>
-                    <div className="flex flex-col mb-2">
+                    <div className="flex flex-col mb-2 print:block print:break-inside-avoid">
                         <p className="font-bold">E. Perkembangan Kondisi Kesehatan</p>
                         <DataKesehatan dataRaport={dataRaport}/>
                     </div>
-                    <div className="flex flex-col mb-2">
+                    <div className="flex flex-col mb-2 print:block print:break-inside-avoid">
                         <p className="font-bold">F. Prestasi</p>
                         <DataPrestasi data={dataRaport?.dataPrestasi ?? []}/>
                     </div>
-                    <div className="flex flex-col mb-2">
+                    <div className="flex flex-col mb-2 print:block print:break-inside-avoid">
                         <p className="font-bold">G. Ketidakhadiran</p>
                         <DataAbsensiRaport data={dataRaport?.kehadiran}/>
                     </div>
-                    <div className="flex flex-col mb-2">
+                    <div className="flex flex-col mb-2 print:block print:break-inside-avoid">
                         <p className="font-bold">H. Catatan Wali Kelas</p>
                         <DataSaran data={dataRaport?.saran ?? ''}/>
                     </div>
                     <KeputusanKenaikanKelulusan namaSiswa={siswa?.pd_nama ?? ''} keputusan="Naik Ke kelas 6"/>
+                    <div className="flex flex-col mb-2 print:block print:break-inside-avoid">
                     <DataTanggapanOrangTua/>
                     <TtdRaport showStempel={showStempel} showTtdKepsek={showTtd} showTtdWalas={showTtdWalas} titimangsa={settingRaportServer?.titimangsa_raport ?? dataRaport?.titimangsaa ?? new Date()}/>
+
+                    </div>
 
                 </div>
             </div>
