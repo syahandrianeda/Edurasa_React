@@ -8,12 +8,16 @@ type KeyValue={
 }
 export const OptionsPropertiesData:KeyValue[] = [
     {
+        key     : 'id',
+        label   : 'Token Siswa'
+    },
+    {
         key     : 'pd_nama',
         label   : 'Nama'
     },
     {
         key     : 'nama_rombel',
-        label   : 'Kelas (Rombel)'
+        label   : 'Kelas'
     },
     {
         key     : 'jenjang',
@@ -21,19 +25,23 @@ export const OptionsPropertiesData:KeyValue[] = [
     },
     {
         key     : 'nis',
-        label   : 'Nomor Induk Siswa'
+        label   : 'NIS'
     },
     {
         key     : 'nisn',
         label   : 'NISN'
     },    
     {
-        key     : 'tempat_tanggal_lahir',
+    key     : 'tempat_tanggal_lahir',
         label   : 'Tempat, Tanggal Lahir'
     },
     {
         key     : 'orang_tua',
-        label   : 'Orang Tua'
+        label   : 'Orang Tua / Wali'
+    },
+    {
+        key     : 'orang_tua_empty',
+        label   : 'Orang Tua / Wali'
     },
     {
         key     : 'pd_namaayah',
@@ -76,7 +84,11 @@ export const OptionsPropertiesDataUI:KeyValue[] = [
     },
     {
         key     : 'orang_tua',
-        label   : 'Orang Tua'
+        label   : 'Orang Tua / Wali (Nama Ayah dan Ibu)'
+    },
+    {
+        key     : 'orang_tua_empty',
+        label   : 'Orang Tua (Kolom kosong)'
     },
     {
         key     : 'pd_namaayah',
@@ -119,6 +131,10 @@ export const OptionsKeyUserFriends:KeyValue[] = [
     {
         key     : 'orang_tua',
         label   : 'Orang Tua'
+    },
+    {
+        key     : 'orang_tua_empty',
+        label   : 'Orang Tua (Kolom kosong)'
     },
     {
         key     : 'pd_namaayah',

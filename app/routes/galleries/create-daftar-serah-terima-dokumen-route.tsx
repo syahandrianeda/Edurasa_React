@@ -50,6 +50,7 @@ export function clientLoader({}:Route.ComponentProps){
         controlKelas: settingRombel,
         toolbarTabs: {...TabConfigKopTtd, defaultValue:'tabTtd'},//ConfigToolbarSelectMapel
         showExport:false,
+        mustLoadSheetNeedSiswaIfExist:true,
         sheetNeeded: [
                     sheetAkun_dataSiswa,
                     sheetGallery_serahTerimaDokumen,

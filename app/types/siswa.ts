@@ -144,6 +144,7 @@ export interface TtlType{
 export interface InfoPersonalSiswa extends SiswaType{
     tempat_tanggal_lahir?:TtlType,
     orang_tua?:OrangTuaType
+    orang_tua_empty?:OrangTuaType
     rombel?:string
     no_ijazah?:string
     no_transkip?:string

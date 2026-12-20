@@ -409,12 +409,13 @@ export default async function DispatchingResponseToStore(success:boolean, data:R
             )
         }
         if(detailResponse?.namaTab === namaTab(namaTabSheetNilaiRaport)){
-            
+            console.log(detailResponse.objKosong, detailResponse)
             store.dispatch(
                 upsertNilaiRaport(
                     {
                         jenjang,
                         data: detailResponse?.findTab? data as NilaiRaportSheetType[]: [],
+                        objKosong: detailResponse?.findTab ?  detailResponse.objKosong: undefined
                     }
                 )
             )

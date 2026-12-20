@@ -1,7 +1,7 @@
 import type { EkskrakurikurikulerDataType, EkskulAppType } from "~/domain/ekstrakurikuler/ekstrakurikuler-type"
 import TableOlahEkskul from "./compt-olah-ekskul/tabel-olah-ekskul"
 import ButtonSaveAwesome from "~/components/button-awesome/save-button"
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { SelectionNavigator } from "~/components/selects/selection-navigator"
 import { useImmer } from "use-immer"
 import BadgeSourceSetting from "./comp/badge-source-setting"
@@ -14,13 +14,16 @@ import DispatchingResponseToStore from "~/lib/dispatching-response-to-store"
 import type { NilaiRaportSheetType } from "~/types/raport/nilai-raport-sheet-type"
 import { Loader } from "lucide-react";
 import { schemaNilaiRaport } from "~/domain/enloaded/schema-sheet/schema-sheet-nilai-raport"
+import { getUniqueKeys } from "~/lib/get-unique-key-in-array-object"
+import type { EkstrukurikulerBukuIndukType } from "~/types/buku-induk/buku-induk-sheet-type"
 
 type Props = {
     initialDataEkskul:EkskrakurikurikulerDataType[],
     options: EkskulAppType[],
-    rombel: string
+    rombel: string,
+    headerEkskulSheet?:EkstrukurikulerBukuIndukType
 }
-export default function AnggotaEkstrakurikulerPage({initialDataEkskul, options, rombel}:Props){
+export default function AnggotaEkstrakurikulerPage({initialDataEkskul, options, headerEkskulSheet, rombel}:Props){
     const {actions, state} = useCrudNilaiRaport()
     const [ekskulSelected, setEkskulSelected] = useState<EkskulAppType>();
     const [data, setData] = useImmer<EkskrakurikurikulerDataType[]>(initialDataEkskul);
@@ -29,9 +32,10 @@ export default function AnggotaEkstrakurikulerPage({initialDataEkskul, options, 
             setData(initialDataEkskul);
         },[initialDataEkskul, rombel]);
         
-        
+    const header = getUniqueKeys(data);
+    console.log({header, headerEkskulSheet, data, initialDataEkskul});
     const statusSaveServer = data.every(s=>s.idbaris !==0) && isEqualArrayObject(initialDataEkskul, data) && data.some(s=>s.nilaiEkskul.length !== 0);
-    const onSubmit = async()=>{
+    const onSubmit = useCallback(async()=>{
         
         const konfirmasi = confirm('Anda yakin akan menyimpan daftar anggota ekstrakurikuler ini?');
         if(!konfirmasi){
@@ -39,7 +43,9 @@ export default function AnggotaEkstrakurikulerPage({initialDataEkskul, options, 
             return;
         }
         
-        const dto = DtoNilaiEkskul.arrayFromEkstrakurikulerDataToSheet(data);
+        // const dto = DtoNilaiEkskul.arrayFromEkstrakurikulerDataToSheet(data);
+        console.log('onSubmit', {headerEkskulSheet, data})
+        const dto = DtoNilaiEkskul.arrayFromOahEkskulToSheet(data, headerEkskulSheet);
        
         toast.promise(
             actions.update({data:dto, rombel, schema:schemaNilaiRaport}),{
@@ -49,14 +55,14 @@ export default function AnggotaEkstrakurikulerPage({initialDataEkskul, options, 
                         return 'Gagal mengupdate data, lihat pesan error di console'
                     }
                     const {success, data, detailResponse} = dataRespon;
-                    DispatchingResponseToStore(success, data as NilaiRaportSheetType[], detailResponse!)
+                    DispatchingResponseToStore(success, data as NilaiRaportSheetType[], detailResponse!, rombel)
                     return 'Berhasil mengupdate anggota eksrakurikuler';
                 }
             }
         )
         
         
-    }
+    },[headerEkskulSheet, data])
     return (
         <div className="p-1 relative">
             <BadgeSourceSetting isFromServer={statusSaveServer} className="sticky top-14 z-50"/>

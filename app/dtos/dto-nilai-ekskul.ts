@@ -69,4 +69,46 @@ export default class DtoNilaiEkskul{
     static arrayFromEkstrakurikulerDataToSheet(data:EkskrakurikurikulerDataType[]):Pick<NilaiRaportSheetType,"idbaris"|"idsiswa"|keyof EkstrukurikulerBukuIndukType>[]{
         return data.map(this.fromEkstrakurikulerDataToSheet);
     }
+
+    static fromOlahEkskulToSheet(data:EkskrakurikurikulerDataType, headerEkskul?:EkstrukurikulerBukuIndukType):Pick<NilaiRaportSheetType,"idbaris"|"idsiswa"|keyof EkstrukurikulerBukuIndukType>{
+        const ekskulResult:EkstrukurikulerBukuIndukType = Object.create(headerEkskul ?? null);
+        const sourceEkskul = data.nilaiEkskul;
+        let i = 1
+        for(const ekskul of sourceEkskul){
+            const v = ekskul.ekskul_name
+            const keyEkskulName = `EKSKUL_${i}_NAMA` as keyof EkstrukurikulerBukuIndukType;
+            const keyEkskulNilai = `EKSKUL_${i}_NILAI` as keyof EkstrukurikulerBukuIndukType;
+            const keyEkskulKeterangan = `EKSKUL_${i}_KETERANGAN` as keyof EkstrukurikulerBukuIndukType;
+            ekskulResult[keyEkskulName] = ekskul.ekskul_name ?? '';
+            ekskulResult[keyEkskulNilai] = ekskul.ekskul_nilai ?? '';
+            ekskulResult[keyEkskulKeterangan] = ekskul.ekskul_deskripsi ?? '';
+            // ekskulResult = Object.assign({}, headerEkskul, {
+            //     [keyEkskulName] : ekskul.ekskul_name ?? '',
+            //     [keyEkskulNilai] : ekskul.ekskul_nilai ?? '',
+            //     [keyEkskulKeterangan] : ekskul.ekskul_deskripsi ?? ''
+            // })
+            i++;
+        }
+        
+        const newObject = Object.create(ekskulResult);
+        if(headerEkskul){
+            for(const key  of Object.keys(headerEkskul)){
+                newObject[key as keyof EkstrukurikulerBukuIndukType] = ekskulResult[key as keyof EkstrukurikulerBukuIndukType] ?? ''
+            }
+            
+        }
+        
+        if(data.idsiswa === 757){
+            console.log({ekskulResult, newObject, headerEkskul})
+        }
+        return {
+            idbaris: data.idbaris,
+            idsiswa:data.idsiswa,
+            ...newObject
+        }
+    }
+
+    static arrayFromOahEkskulToSheet(data:EkskrakurikurikulerDataType[], headerEkskul?:EkstrukurikulerBukuIndukType):Pick<NilaiRaportSheetType,"idbaris"|"idsiswa"|keyof EkstrukurikulerBukuIndukType>[]{
+        return data.map(m=>DtoNilaiEkskul.fromOlahEkskulToSheet(m, headerEkskul))
+    }
 }

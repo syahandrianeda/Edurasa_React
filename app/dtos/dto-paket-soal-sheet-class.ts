@@ -16,7 +16,8 @@ import { ListJenisTagihan } from "~/domain/asesmen-penilaian/list-jenis-tagihan"
 export default class DtoPaketSoalSheetClass extends DtoResolverTypeClass{
     private dataPaketSoalAppType:PaketSoalAppType[]=[];
     private dataPaketSoalAppWithPublikasiType:PaketSoalAppWithPublikasi[]=[];
-    private dataTagihanPenilaianRombel:TagihanAsessmenType[]=[]
+    private dataTagihanPenilaianRombel:TagihanAsessmenType[]=[];
+    private dataTagihanPenilaianJenjang:TagihanAsessmenType[]=[];
     // private dataKontenSaolType:
     constructor(
             private readonly dataSheet: PaketSoalSheetType[], 
@@ -38,6 +39,10 @@ export default class DtoPaketSoalSheetClass extends DtoResolverTypeClass{
     get dataTagihanPenilaian(){
         return this.dataTagihanPenilaianRombel
     }
+    get dataAllTagihanPenilaianJenjang(){
+        return this.dataTagihanPenilaianJenjang
+    }
+    
     /** getter dataSheet */;
     get pureDataSheet():PaketSoalSheetType[]{
         return this.dataSheet;
@@ -165,6 +170,7 @@ export default class DtoPaketSoalSheetClass extends DtoResolverTypeClass{
         this.dataPaketSoalAppType = this.dataSheet.map(m=>this.toPaketSoalAppType(m)).filter(s=>getNumberFromString(s.target_rombel)===this.jenjang);
         this.dataPaketSoalAppWithPublikasiType = this.dataSheet.map(m=>this.toPaketSoalAppWithPublikasiType(m)).filter(s=>getNumberFromString(s.target_rombel)===this.jenjang);
         this.dataTagihanPenilaianRombel = this.publikasiPaket.map(m=>this.toTagihanAsessmen(m)).filter(s=>s.target_rombel.includes(this.rombelArg) && s.status === "");
+        this.dataTagihanPenilaianJenjang = this.publikasiPaket.map(m=>this.toTagihanAsessmen(m)).filter(s=>s.target_rombel.map(num=>getNumberFromString(num)).includes(getNumberFromString(this.rombelArg)) && s.status === "");
         return this;
     }
     /**

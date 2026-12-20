@@ -11,7 +11,7 @@ export default function DataKokurikuler({data}:{data:string}){
             </thead>
             <tbody>
                 <TRowEdura>
-                    <TdEdura className="min-h-28 text-wrap whitespace-pre-wrap text-[9px]">{data||' '}</TdEdura>
+                    <TdEdura className="min-h-28 text-wrap whitespace-pre-wrap text-[12px]">{data||' '}</TdEdura>
                 </TRowEdura>
             </tbody>
         </TableWithScrolling>

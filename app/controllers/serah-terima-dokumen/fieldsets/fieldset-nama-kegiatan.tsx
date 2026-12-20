@@ -2,7 +2,7 @@ import { InputText } from "~/components/fields/fields";
 import { Field } from "~/components/ui/field";
 import type { handleProps} from "../fields/props-serah-terima";
 import { useState, type ChangeEvent } from "react";
-import { CalendarPicker } from "~/components/form-custom/calendar";
+import { CalendarPicker, CalendarPickerKaldik } from "~/components/form-custom/calendar";
 
 export default function FieldsetNamaKegiatan({value, setValue}:handleProps){
     const [input, setInput] = useState<string>(value.nama_kegiatan);
@@ -36,7 +36,7 @@ export default function FieldsetNamaKegiatan({value, setValue}:handleProps){
                     
             </Field>
             <Field className="md:w-4/12">
-                <CalendarPicker
+                <CalendarPickerKaldik
                     id="id_tgl_surat"
                     className=" mt-4"
                     label="Tanggal Kegiatan"

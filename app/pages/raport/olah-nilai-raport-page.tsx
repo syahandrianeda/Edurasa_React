@@ -85,7 +85,7 @@ export default function OlahRekapNilaiRaportPage(
     const allNewData = raportSiap.every(s=>s.idbaris === 0);
     const koleksiKodeMapel = mapelRaport.map(m=>m.kode)
     // const isSaved = !raportSiap.every(s=>s.idbaris === 0) && isEqualArrayObject(raportSiap, initialDataRaport) && raportSiap.every(s => s.dataNilai != null) && raportSiap.every(s => s.dataNilai?.some(nil => nil.nilai === null) ?? false);
-    const isSaved = !raportSiap.every(s=>s.idbaris === 0) && isEqualArrayObject(raportSiap, initialDataRaport) && raportSiap.every(s => s.dataNilai?.some(nil => nil.nilai === null) ?? false);
+    const isSaved = raportSiap.every(s=>s.idbaris !== 0) && isEqualArrayObject(raportSiap, initialDataRaport) && raportSiap.every(s => s.dataNilai?.some(nil => nil.nilai === null) ?? false);
     
     useEffect(() => {
 

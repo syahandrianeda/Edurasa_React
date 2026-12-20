@@ -102,7 +102,7 @@ export default function TableOlahEkskul({data, ekskul_name, updateData, isSubmit
                                             <ol className="list-disc ps-6">
                                                 {
                                                     ekskul.nilaiEkskul.map((itemEkskul, iItemEkskul)=>
-                                                        itemEkskul.ekskul_name !=="" && <li key={itemEkskul.ekskul_name}>{itemEkskul.ekskul_name}</li>
+                                                        itemEkskul.ekskul_name !=="" && <li key={itemEkskul.ekskul_name+'_'+iItemEkskul}>{itemEkskul.ekskul_name}</li>
                                                     )
                                                 }
                                             </ol>

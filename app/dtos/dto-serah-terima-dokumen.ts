@@ -138,6 +138,8 @@ export default class DtoSerahTerimaDokumen{
                         tanggal_lahir: source.pd_tanggallahir,
                         ttl: `${source.pd_tl}, ${source.pd_tanggallahir?.toLocaleDateString('id-ID', {dateStyle:'long'})}`
                     };
+            }else if(key === 'orang_tua_empty'){
+                result[key] = '';
             }else if(key === 'orang_tua'){
                 result[key] = {
                         nama_ayah: source.pd_namaayah,

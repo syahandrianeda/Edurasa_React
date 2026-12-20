@@ -11,6 +11,7 @@ import { OrmTendikInstance } from "~/context-reduct/selectores/orm-tendik-select
 import type { IdAkunDanPangkat } from "~/domain/tendik/entities/id-akun-dan-pangkat";
 import type { InfoPersonalPtk } from "~/types/akun-sheet";
 import DTOUser from "~/dtos/dto-user";
+import { SelTdSerahTerima } from "../modal/print/SelTdSerahTerima";
 
 
 export default function FieldsetTargetPtk({value, setValue}:handleProps){
@@ -176,7 +177,10 @@ export default function FieldsetTargetPtk({value, setValue}:handleProps){
                                             <ThEdura>No</ThEdura>
                                             <ThEdura>Nama</ThEdura>
                                             {
-                                                propertyLabel && propertyLabel.map(m=> <ThEdura key={m?.key}>{m?.label}</ThEdura> )
+                                                // propertyLabel && propertyLabel.map(m=> <ThEdura key={m?.key}>{m?.label}</ThEdura> )
+                                                propertyLabel && propertyLabel.map((m,i)=> 
+                                                    <SelTdSerahTerima key={m.key+""+i} keyData={String(m.key)} value={m.label}/>
+                                                )
                                             }
                                             <ThEdura className="border border-dotted border-gray-400">...</ThEdura>
                                         </TRowEdura>

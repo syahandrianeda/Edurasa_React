@@ -45,52 +45,52 @@ export default function HalamanIsiRaportPage(){
         const buildData = HalamanIsiRapotBuilder.build(nilaiRaport,mapelRombel.data, dataSiswa, raportKokurikuler);
         setDataRaport(buildData.at(0)?? null);
     }, [setDataRaport, nilaiRaport,mapelRombel.data, dataSiswa])
-    
+    console.log({dataRaport})
     return (
         <>
             <div ref={exportRef}  className="flex flex-col gap-1 mb-5">
-                <div className="border w-[210mm] print:w-[210mm] print:px-4 print:py-3 mb-12 break-inside-avoid print:border-0 min-h-[297mm] p-2 flex flex-col justify-start mx-auto" >
+                <div className="border w-[210mm]  print:w-[210mm] print:px-4 print:py-3 mb-12 print:border-0 p-2 flex flex-col justify-start mx-auto" >
                     <h3 className="font-extrabold text-center text-2xl uppercase mb-7">Laporan Hasil Belajar</h3>
                     <DataProfilRaport dataRaport={dataRaport}/>
-                    <ol className="list-[upper-alpha] list-outside pl-5 mt-3 marker:font-bold">
-                        <li className="list-item flex-col mb-2">
-                            <p className="font-bold">Nilai dan Capaian Kompetensi</p>
-                            <DataNilaiRaport dataRaport={dataRaport}/>
-                        </li>
-                        <li className="list-item flex-col mb-2">
-                            <p className="font-bold">Kokurikuler</p>
-                            <DataKokurikuler data={dataRaport?.raportKokurikuler ?? ''}/>
-                        </li>
-                        <li className="list-item flex-col mb-2">
-                            <p className="font-bold">Ekstrakurikuler</p>
-                            <DataEkstraKurikuler  dataRaport={dataRaport}/>
-                        </li>
-                        <li className="list-item flex-col mb-2">
-                            <p className="font-bold">Perkembangan Fisik (Tinggi dan Berat Badan)</p>
-                            <DataTinggiBeratBadan tinggiBadan={dataRaport?.dataTinggiBadan} beratBadan={dataRaport?.dataBeratBadan}/>
-                        </li>
-                        <li className="list-item flex-col mb-2">
-                            <p className="font-bold">Perkembangan Kondisi Kesehatan</p>
-                            <DataKesehatan dataRaport={dataRaport}/>
-                        </li>
-                        <li className="list-item flex-col mb-2">
-                            <p className="font-bold">Prestasi</p>
-                            <DataPrestasi data={dataRaport?.dataPrestasi ?? []}/>
-                        </li>
-                        <li className="list-item flex-col mb-2">
-                            <p className="font-bold">Ketidakhadiran</p>
-                            <DataAbsensiRaport data={dataRaport?.kehadiran}/>
-                        </li>
-                        <li className="list-item flex-col mb-2">
-                            <p className="font-bold">Catatan Wali Kelas</p>
-                            <DataSaran data={dataRaport?.saran ?? ''}/>
-                        </li>
-                    </ol>
+                    <div className="flex flex-col mb-2">
+                        <p className="font-bold">A. Nilai dan Capaian Kompetensi</p>
+                        <DataNilaiRaport dataRaport={dataRaport}/>
+                    </div>
+                    <div className="flex flex-col mb-2">
+                        <p className="font-bold">B. Kokurikuler</p>
+                        <DataKokurikuler data={dataRaport?.raportKokurikuler ?? ''}/>
+                    </div>
+                    <div className="flex flex-col mb-2">
+                        <p className="font-bold">C. Ekstrakurikuler</p>
+                        <DataEkstraKurikuler  dataRaport={dataRaport}/>
+                    </div>
+                    <div className="flex flex-col mb-2">
+                        <p className="font-bold">D. Perkembangan Fisik (Tinggi dan Berat Badan)</p>
+                        <DataTinggiBeratBadan tinggiBadan={dataRaport?.dataTinggiBadan} beratBadan={dataRaport?.dataBeratBadan}/>
+                    </div>
+                    <div className="flex flex-col mb-2">
+                        <p className="font-bold">E. Perkembangan Kondisi Kesehatan</p>
+                        <DataKesehatan dataRaport={dataRaport}/>
+                    </div>
+                    <div className="flex flex-col mb-2">
+                        <p className="font-bold">F. Prestasi</p>
+                        <DataPrestasi data={dataRaport?.dataPrestasi ?? []}/>
+                    </div>
+                    <div className="flex flex-col mb-2">
+                        <p className="font-bold">G. Ketidakhadiran</p>
+                        <DataAbsensiRaport data={dataRaport?.kehadiran}/>
+                    </div>
+                    <div className="flex flex-col mb-2">
+                        <p className="font-bold">H. Catatan Wali Kelas</p>
+                        <DataSaran data={dataRaport?.saran ?? ''}/>
+                    </div>
                     <KeputusanKenaikanKelulusan namaSiswa={siswa?.pd_nama ?? ''} keputusan="Naik Ke kelas 6"/>
                     <DataTanggapanOrangTua/>
                     <TtdRaport showStempel={showStempel} showTtdKepsek={showTtd} showTtdWalas={showTtdWalas} titimangsa={settingRaportServer?.titimangsa_raport ?? dataRaport?.titimangsaa ?? new Date()}/>
+
                 </div>
             </div>
+            
             <div className="border sticky bottom-0 flex flex-row items-center rounded-t-xl p-2 bg-linear-to-b from-sky-300 to-sky-200 gap-2">
                 <FieldGroup className="w-1/3 p-1 bg-sky-100 rounded-xl">
                     <FieldContent>

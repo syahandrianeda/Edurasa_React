@@ -17,7 +17,7 @@ export default class OrmSerahTerimaTransaksi {
     build():this{
         this._data = [];
         const withoutHapus = this.SerahTerima.filter(s=>s.status==="");
-
+        
         for(const item of withoutHapus){
             const found = this.Transaksi.filter(s=>s.serah_terima_idbaris === item.idbaris);
             const transaksiEvent = this.createTransaksiEvent(item.additional_info, item, found)
@@ -34,7 +34,7 @@ export default class OrmSerahTerimaTransaksi {
     }
     
     createTransaksiEvent(persons:(InfoPersonalPtk|InfoPersonalSiswa)[], event:SerahTerimaDokumenAppType, transaksi:TransaksiSerahTerimaDokumenAppType[]):TransaksiEventType[]{
-
+        
         const transaksiResult:TransaksiEventType[]=[]
 
         for(const person of persons){

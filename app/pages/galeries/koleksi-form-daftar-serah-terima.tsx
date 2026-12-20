@@ -11,6 +11,7 @@ import { useModal } from '~/components/modals/modal-provider';
 import ImgDriveComp from '~/components/image-from-drive/img-drive';
 import { useAppSelector } from '~/context-reduct/hook';
 import { FokusDataOrmSerahTerimaWithTransaksi } from '~/context-reduct/selectores/serah-terima-with-transaksi-selector';
+import { SelTdSerahTerima } from '~/controllers/serah-terima-dokumen/modal/print/SelTdSerahTerima';
 
 export default function KoleksiFormDaftarSerahTerimaDokumen(){
     const {actions:modal} = useModal();
@@ -40,7 +41,7 @@ export default function KoleksiFormDaftarSerahTerimaDokumen(){
                             <ThEdura rowSpan={3}>No</ThEdura>
                             {
                                 keyTargetPersonal && keyTargetPersonal.map((m, i)=>
-                                    <ThEdura rowSpan={3} className="text-wrap" key={i}>{m}</ThEdura>
+                                    <ThEdura rowSpan={3} className="text-nowrap" key={i}>{m}</ThEdura>
                                 )
                             }
                             {
@@ -86,8 +87,9 @@ export default function KoleksiFormDaftarSerahTerimaDokumen(){
                                         </TdEduraFreeze>
                                         <TdEdura className='text-center'>{i+1}.</TdEdura>
                                         {
-                                            Object.entries(item).filter(([kk,_])=>kk!=='id').map(([k, v])=>
-                                                <TdEdura key={k}>{v}</TdEdura>
+                                            Object.entries(item).filter(([kk,_])=>kk!=='id').map(([k, v],i)=>
+                                                // <TdEdura key={k}>{v}</TdEdura>
+                                                <SelTdSerahTerima key={k+''+i} keyData={k} value={v}/>
                                             )
                                         }
                                         {

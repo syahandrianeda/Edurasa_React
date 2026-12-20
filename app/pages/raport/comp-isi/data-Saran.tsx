@@ -3,7 +3,7 @@ import TableWithScrolling from "~/components/tabels/table-with-scrolling";
 
 export default function DataSaran({data}:{data:string}){
     return (
-        <TableWithScrolling>
+        <TableWithScrolling className="w-10/12 mx-auto">
             <thead>
                 <TRowEdura>
                     <ThEdura>Catatan Wali Kelas</ThEdura>
@@ -11,7 +11,7 @@ export default function DataSaran({data}:{data:string}){
             </thead>
             <tbody>
                 <TRowEdura>
-                    <TdEdura className="h-16 text-center align-middle">{data}</TdEdura>
+                    <TdEdura className="h-16 text-center align-middle text-wrap">{data}</TdEdura>
                 </TRowEdura>
             </tbody>
         </TableWithScrolling>

@@ -8,6 +8,8 @@ import { OptionsPropertiesData } from "../../fields/option-properties-siswa";
 import { OptionsPropertiesDataPtk } from "../../fields/option-properties-ptk";
 import { Fragment } from "react";
 import { PersonalTypeEnum} from "~/types/galleries/personal-type-enum";
+import { SelTdSerahTerima } from "./SelTdSerahTerima";
+
 
 export default function PrintSerahTerimaDokumenModal({data}:{data:SerahTerimaDokumenAppType}){
     const dataKop = SampleDefaultKontenKop.find(s=>s.type === 'kop2');
@@ -19,7 +21,7 @@ export default function PrintSerahTerimaDokumenModal({data}:{data:SerahTerimaDok
     const sourcePersonal = type_target === keySiswaTypeTaret  ? OptionsPropertiesData:OptionsPropertiesDataPtk;
     const keyTargetPersonal = Object.keys(data.additional_info[0]).map(m=>sourcePersonal.find(f=>f.key === m)?.label)
     const splitingJenis = data.jenis?.toString().split('_');
-
+    
     return (
         <div className="border print:border-0 min-h-[310mm] break-after-auto px-2 pt-7 pb-2">
             <KomponenKop {...dataKop!} />
@@ -31,7 +33,7 @@ export default function PrintSerahTerimaDokumenModal({data}:{data:SerahTerimaDok
                         <ThEdura rowSpan={3}>No</ThEdura>
                         {
                             keyTargetPersonal.map((m, i)=>
-                                <ThEdura rowSpan={3} className="text-wrap" key={i}>{m}</ThEdura>
+                                <ThEdura rowSpan={3} className="text-nowrap" key={i}>{m}</ThEdura>
                             )
                         }
                         {
@@ -72,8 +74,9 @@ export default function PrintSerahTerimaDokumenModal({data}:{data:SerahTerimaDok
                             <TRowEdura key={item.id+'_'+i}>
                                 <TdEdura>{i+1}</TdEdura>
                                 {
-                                    Object.entries(item).map(([k, v])=>
-                                        <TdEdura key={k}>{v}</TdEdura>
+                                    Object.entries(item).map(([k, v],i)=>
+                                        // <TdEdura key={k}>{k}</TdEdura>
+                                        <SelTdSerahTerima key={k+''+i} keyData={k} value={v}/>
                                     )
                                 }
                                 {

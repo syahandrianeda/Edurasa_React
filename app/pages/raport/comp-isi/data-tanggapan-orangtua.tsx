@@ -1,7 +1,7 @@
 import { TdEdura, ThEdura, TRowEdura } from "~/components/tabels/tabel-components";
 import TableWithScrolling from "~/components/tabels/table-with-scrolling";
 
-export default function DataTanggapanOrangTua(){
+export default function     DataTanggapanOrangTua(){
     return (
         <TableWithScrolling>
             <thead>

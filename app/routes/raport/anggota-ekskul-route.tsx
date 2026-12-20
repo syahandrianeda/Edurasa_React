@@ -4,7 +4,7 @@ import AnggotaEkstrakurikulerPage from "~/pages/raport/anggota-ekskul-page";
 import { olahDataEkskulNeeded } from "~/domain/enloaded/intial-enloaded/by-route-page/raport/olah-data-ekskul-needed";
 import { useAppSelector } from "~/context-reduct/hook";
 import { DataSiswaAktifWithValidation } from "~/context-reduct/selectores/data-siswa-aktif";
-import { NilaiRaportCurrentRombelSelector } from "~/context-reduct/selectores/nilai-raport-selector";
+import { headerEkskulCurrentRombel, HeaderNilaiRaportCurrentRombel, NilaiRaportCurrentRombelSelector } from "~/context-reduct/selectores/nilai-raport-selector";
 import { DataEkskulApp, type EkskrakurikurikulerDataType } from "~/domain/ekstrakurikuler/ekstrakurikuler-type";
 
 
@@ -54,7 +54,10 @@ export function clientLoader({}:Route.ComponentProps){
 export default function ERaportHelperRoute() {
     const initialDataSiswa = useAppSelector(DataSiswaAktifWithValidation);
     const initialDataNilaiRaport = useAppSelector(NilaiRaportCurrentRombelSelector);
-    const onlyEkskul = initialDataNilaiRaport.filter(data=>Boolean(data.dataNilai)).map(m=>m.dataEkskul!);
+    const headerSheet= useAppSelector(HeaderNilaiRaportCurrentRombel);
+    const headerEkskulSheet= useAppSelector(headerEkskulCurrentRombel);
+    // const onlyEkskul = initialDataNilaiRaport.filter(data=>Boolean(data.dataNilai)).map(m=>m.dataEkskul!);
+    const onlyEkskul: EkskrakurikurikulerDataType[] = initialDataNilaiRaport.map(m=>m.dataEkskul!);
     const rombel = useAppSelector(state=>state.fokusRombel.value)
     
     
@@ -69,8 +72,8 @@ export default function ERaportHelperRoute() {
         }
     });
     
-    
+    console.log({headerEkskulSheet, headerSheet})
     return(
-        <AnggotaEkstrakurikulerPage initialDataEkskul={initialDataEkskul} options={DataEkskulApp} rombel={rombel ?? ''}/>
+        <AnggotaEkstrakurikulerPage headerEkskulSheet={headerEkskulSheet} initialDataEkskul={initialDataEkskul} options={DataEkskulApp} rombel={rombel ?? ''}/>
     )
 }

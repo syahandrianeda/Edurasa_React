@@ -42,7 +42,7 @@ export default function TableKegiatanSerahTerimaPage({data}:{data:SerahTerimaDok
                             <TdEdura>{m.start_date.toLocaleDateString('id-ID', {dateStyle:'full'})}</TdEdura>
                             <TdEdura>{m.item_barang?.map((item,i)=><p key={i}>{i+1}. {item}</p>)}</TdEdura>
                             <TdEdura>{m.target_person.length} {PersonalTypeEnum[m.type_target as keyof typeof PersonalTypeEnum]}</TdEdura>
-                            <TdEdura>{m.akses_user.map((id,i)=><p key={i}>{i+1}. {findUser(id, m.start_date)?.nama_guru}</p>)}</TdEdura>
+                            <TdEdura>{m.akses_user.map((id,i)=><p key={i}>{i+1}. {findUser(id, m.start_date)?.nama_guru ?? 'tidak dikenal'}</p>)}</TdEdura>
                             <TdEdura>{m.keterangan}</TdEdura>
                         </TRowEdura>
                     ):(

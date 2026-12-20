@@ -76,7 +76,7 @@ export default function OlahNilaiPerbandinganPage(){
         }, [data, setRekapData]);
 
     const allNewData = rekapData.every(s=>s.idbaris === 0);
-    const isSaved = !rekapData.every(s=>s.idbaris === 0) && isEqualArrayObject(rekapData, data)&& rekapData.every(s=>s.dataNilai.some(mapel=>mapel.nilai === null)) ; 
+    const isSaved = rekapData.every(s=>s.idbaris !== 0) && isEqualArrayObject(rekapData, data)&& rekapData.every(s=>s.dataNilai.some(mapel=>mapel.nilai === null)) ; 
 
      const onSubmit = useCallback(async()=>{
             if( !rekapData || !dataSiswa || rekapData.length === 0 || dataSiswa.length === 0 ){

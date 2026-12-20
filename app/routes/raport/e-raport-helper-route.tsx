@@ -3,6 +3,10 @@ import { sheetAkun_dataSiswa } from "~/domain/enloaded/intial-enloaded/by-sheet/
 import { JadwalPelajaranNeeded } from "~/domain/enloaded/intial-enloaded/by-route-page/kurikulum/jadwal-pelajaran-needed";
 import type { Route } from "./+types/e-raport-helper-route";
 import ERaportHelperPage from "~/pages/raport/e-raport-helper-page";
+import { useAppSelector } from "~/context-reduct/hook";
+import { eRaportKompetensiSelector } from "~/context-reduct/selectores/e-raport-kompetensi-selector";
+import { refrensiOlahNilaiRaportNeeded } from "~/domain/enloaded/intial-enloaded/by-route-page/raport/olah-nilai-raport";
+import { MapelRaportCurrentRombel } from "~/context-reduct/selectores/mapel-rombel-selector";
 
 
 export function meta({matches}: Route.MetaArgs) {
@@ -41,7 +45,7 @@ export function clientLoader({}:Route.ComponentProps){
         pesanLoading:'Mempersiapkan Data Nilai Raport',
         addPesanRombel:{isAdd:true, type:'jenjang', includeFaseName:false},
         
-        sheetNeeded: [sheetAkun_dataSiswa, ...JadwalPelajaranNeeded]
+        sheetNeeded: refrensiOlahNilaiRaportNeeded
         
                 
     };
@@ -49,8 +53,9 @@ export function clientLoader({}:Route.ComponentProps){
 
 
 export default function ERaportHelperRoute() {
-    
-    
+    const data = useAppSelector(eRaportKompetensiSelector);
+    const mapelRaport = useAppSelector(MapelRaportCurrentRombel);
+    console.log({data})
     return(
         <ERaportHelperPage/>
     )

@@ -19,12 +19,13 @@ import { useModal } from "~/components/modals/modal-provider";
 import { isDev } from "~/lib/nama-tab-environment";
 import { getSessionApp } from "~/infrastructures/session-storage/app-session";
 import type { UserPtk } from "~/types";
+import { useAppSelector } from "~/context-reduct/hook";
 
 
 export default function FormulirDokumenSerahTerimaDokumen(){
     const {actions:post,state} = useCrudSerahTerimaProvider();
     const {actions:modal} = useModal<SerahTerimaDokumenAppType>();
-    const user = getSessionApp<UserPtk>()!;//?.friends);
+    const user = useAppSelector(s=>s.auth.user) ?? getSessionApp<UserPtk>() ?? {id:27, name:'Admin', nama_guru:'Admin yes'} ;//getSessionApp<UserPtk>()!;//?.friends);
     const initial:SerahTerimaDokumenAppType = {
         idbaris:0,
         nama_kegiatan: '',
@@ -32,7 +33,7 @@ export default function FormulirDokumenSerahTerimaDokumen(){
         start_date: new Date(),
         // end_date?: Date,
         keterangan: '',
-        akses_user: [27, user?.id],
+        akses_user: [27, user?.id ],
         target_person: [],
         // type_target: ,
         item_barang: [],
@@ -49,7 +50,7 @@ export default function FormulirDokumenSerahTerimaDokumen(){
             alert(checked.message);
             return;
         }
-        
+        console.log({serahTerimaDokumen})
         const dto = DtoSerahTerimaDokumen.fromAppToSheet(serahTerimaDokumen)
         toast.promise(
             post.update(dto),
@@ -68,7 +69,7 @@ export default function FormulirDokumenSerahTerimaDokumen(){
     }
     const onPreview = ()=>{
         const checked = isValidInputSerahTerimaDokumen(serahTerimaDokumen)
-        
+        console.log({serahTerimaDokumen})
         if(!checked.isValid){
             alert(checked.message);
             return;

@@ -4,6 +4,7 @@ import type {  NilaiRaportSheetType } from "~/types/raport/nilai-raport-sheet-ty
 export type DataNilaiRaportSliceType = {
     data:NilaiRaportSheetType[],
     jenjang: number
+    objKosong?:Record<string, string>
 }
 
 export type NilaiRaportSliceType = {
@@ -43,6 +44,10 @@ const NilaiRaportSlice = createSlice({
                         dataTab.data[itemIndex] = newItem;
                     }
                 });
+
+                // action.payload.objKosong = action.payload.objKosong
+                // state.data
+                state.data[index].objKosong = action.payload.objKosong
         }
     }
 });

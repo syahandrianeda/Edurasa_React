@@ -46,6 +46,7 @@ export function clientLoader({}:Route.ComponentProps){
         controlKelas: settingRombel,
         toolbarTabs: ConfigToolbarKoleksiSerahTerimaDokumen,//ConfigToolbarSelectMapel
         showExport:true,
+        mustLoadSheetNeedSiswaIfExist:true,
         sheetNeeded: [
                     sheetAkun_dataSiswa,
                     sheetGallery_serahTerimaDokumen,
