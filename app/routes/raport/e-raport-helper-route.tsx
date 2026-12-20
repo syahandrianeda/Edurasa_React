@@ -37,12 +37,12 @@ export function clientLoader({}:Route.ComponentProps){
         
 
     return {
-        titleTambahan:'e-Raport Helper',
+        titleTambahan:'e-Raport Kompetensi',
         controlKelas: settingRombel,
         toolbarTabs: undefined,// ConfigToolbarDesainPraSoal,//ConfigToolbarSelectMapel
         showExport:false,
         mustLoadSheetNeedSiswaIfExist:true,
-        pesanLoading:'Mempersiapkan Data Nilai Raport',
+        pesanLoading:'Mempersiapkan Data Nilai e-Raport',
         addPesanRombel:{isAdd:true, type:'jenjang', includeFaseName:false},
         
         sheetNeeded: refrensiOlahNilaiRaportNeeded
@@ -55,8 +55,9 @@ export function clientLoader({}:Route.ComponentProps){
 export default function ERaportHelperRoute() {
     const data = useAppSelector(eRaportKompetensiSelector);
     const mapelRaport = useAppSelector(MapelRaportCurrentRombel);
+    const rombel = useAppSelector(st=>st.fokusRombel.value)
     console.log({data})
     return(
-        <ERaportHelperPage/>
+        <ERaportHelperPage data={data} mapelRombel={mapelRaport.data ?? []} rombel={rombel ?? ''}/>
     )
 }

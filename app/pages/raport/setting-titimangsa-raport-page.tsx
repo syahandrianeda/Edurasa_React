@@ -14,9 +14,11 @@ import type { SettingRaportSheetType } from '~/types/raport/setting-raport-type'
 import { CurrentSettingRaportRombel } from '~/context-reduct/selectores/setting-raport-selector';
 import { useSettingRaportDefault } from '~/domain/raport/value-default/setting-raport-default';
 import { resolveSettingRaport } from '~/domain/raport/value-default/setting-raport-data';
+import { AksesUpdateRaporCurrentRombel } from '~/context-reduct/selectores/akses-update-raport-selector';
 
 export default function SettingTitimangsaRaportPage(){
     const tapel = currentTapel({variant:'full'});
+    const aksesSimpan = useAppSelector(AksesUpdateRaporCurrentRombel)
     const semester = currentTapelProperties({variant:'getSemesterWithGanjilGenap'});
     const rombel = useAppSelector(state=>state.fokusRombel.value) ?? '';
     const settingRaportServer = useAppSelector(CurrentSettingRaportRombel);
@@ -101,16 +103,19 @@ export default function SettingTitimangsaRaportPage(){
                             isLimited={false}
                             
                             />
-                <ButtonSaveAwesome 
-                    disabled={state.isSubmitting}
-                    labelButton='Simpan' 
-                    className='px-4 py-0 mt-4 mb-3 mx-auto'
-                    onClick={onSubmit}
-                    >
-                    {
-                        state.isSubmitting && (<Loader size={12} className="animate-spin self-center"/>)
-                    }
-                </ButtonSaveAwesome>
+                            {
+                                aksesSimpan.editable && <ButtonSaveAwesome 
+                                    disabled={state.isSubmitting}
+                                    labelButton='Simpan' 
+                                    className='px-4 py-0 mt-4 mb-3 mx-auto'
+                                    onClick={onSubmit}
+                                    >
+                                    {
+                                        state.isSubmitting && (<Loader size={12} className="animate-spin self-center"/>)
+                                    }
+                                </ButtonSaveAwesome>
+
+                            }
             </div>
         </div>
     )

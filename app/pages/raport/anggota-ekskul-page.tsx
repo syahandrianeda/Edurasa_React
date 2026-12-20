@@ -16,6 +16,8 @@ import { Loader } from "lucide-react";
 import { schemaNilaiRaport } from "~/domain/enloaded/schema-sheet/schema-sheet-nilai-raport"
 import { getUniqueKeys } from "~/lib/get-unique-key-in-array-object"
 import type { EkstrukurikulerBukuIndukType } from "~/types/buku-induk/buku-induk-sheet-type"
+import { AksesUpdateRaporCurrentRombel } from "~/context-reduct/selectores/akses-update-raport-selector"
+import { useAppSelector } from "~/context-reduct/hook"
 
 type Props = {
     initialDataEkskul:EkskrakurikurikulerDataType[],
@@ -24,6 +26,7 @@ type Props = {
     headerEkskulSheet?:EkstrukurikulerBukuIndukType
 }
 export default function AnggotaEkstrakurikulerPage({initialDataEkskul, options, headerEkskulSheet, rombel}:Props){
+    const aksesSimpan = useAppSelector(AksesUpdateRaporCurrentRombel)
     const {actions, state} = useCrudNilaiRaport()
     const [ekskulSelected, setEkskulSelected] = useState<EkskulAppType>();
     const [data, setData] = useImmer<EkskrakurikurikulerDataType[]>(initialDataEkskul);
@@ -111,11 +114,16 @@ export default function AnggotaEkstrakurikulerPage({initialDataEkskul, options, 
                     getValue={(item)=>item?.nama ?? ''}
                     onValueChange={setEkskulSelected}
                 />
-                <ButtonSaveAwesome disabled={state.isSubmitting} labelButton="Simpan" className="px-4 py-0" onClick={onSubmit}>
-                    {
-                        state.isSubmitting && <Loader size={8} className="animate-spin"/>
-                    }
-                </ButtonSaveAwesome>
+                {
+                    aksesSimpan.editable && (
+                        <ButtonSaveAwesome disabled={state.isSubmitting} labelButton="Simpan" className="px-4 py-0" onClick={onSubmit}>
+                            {
+                                state.isSubmitting && <Loader size={8} className="animate-spin"/>
+                            }
+                        </ButtonSaveAwesome>
+
+                    )
+                }
             </div>
 
         </div>

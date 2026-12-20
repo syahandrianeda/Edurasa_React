@@ -4,20 +4,18 @@ import DtoKokurikulerData from "~/dtos/dto-kokurikuler-data";
 import { ProfilLulusanSheetTypeSelector } from "./orphan-profil-lulusan-selector";
 import { KokurikulerKegiatanSheetTypeSelector } from "./kokurikuler-kegiatan-app-type-selector";
 import mainKokurikulerTema from "~/domain/kokurikuller/main-kokurikuler-tema";
-import type { DataKokurikulerAppType } from "~/types/kokurikuler/data-kokurikuler-sheet-type";
 import { mapperKegiatanInDataKokurikuler } from "~/domain/kokurikuller/mapper-kegiatan-in-data-kokurikuler";
 import type { DataRekapKokurikuler, DataTemaSubtemaDanKegiatanKokurikulerType } from "~/domain/kokurikuller/DataTemaSubtemaDanKegiatanType";
 import buildProfilLulusanApp from "~/domain/kokurikuller/build-profil-lulusan-app";
 import KelompoKokurikulerBuilder from "~/domain/kokurikuller/kelompok-kokurikuler-builder";
 import type { UserFriends } from "~/types";
 import DtoKelompokokurikuler from "~/dtos/dto-kokurikuler-kelompok-kokurikuler";
-import type { KelompokKokurikulerAppType } from "~/types/kokurikuler/kelompok-kokurikuler-type";
 import getOrCreateMap from "~/lib/getOrCreateMapper";
 import type { DataKegiatanPadaJenisKegiatan, KoleksiTemaKokurikuler } from "~/domain/kokurikuller/koleksi-kokurikuler-sekolah";
-import { DataSiswaAktif, DataSiswaAktifRombel } from "./data-siswa-aktif";
+import { DataSiswaAktifRombel } from "./data-siswa-aktif";
 import type { CapaianProfilLulusanKokurikulerSiswa, DataNilaiKokurikulerSiswa, DataPenilaianKokurikulerType } from "~/types/kokurikuler/data-penilaian-kokurikuler";
-import { DtoRaportKokurikulerSelector, RaportKokurikulerCurrentRombelSelector } from "./raport-kokurikuler-selector";
-import type { JsonDataNilaiRaportKokurikuler, RaportKokurikuleAppType } from "~/types/kokurikuler/raport-kokurikuler-sheet-type";
+import { RaportKokurikulerCurrentRombelSelector } from "./raport-kokurikuler-selector";
+import type { JsonDataNilaiRaportKokurikuler } from "~/types/kokurikuler/raport-kokurikuler-sheet-type";
 
 export const PureDataKokurikuler = (state:RootState)=>state.kokurikulerData.data;
 
@@ -133,10 +131,10 @@ export const SettingKokurikulerSelector = createSelector(
          (state:RootState)=>state.auth.user?.friends,
          KelompokKokurikulerSelector
     ],
-    (kokurikuler, profil_lulusan, friends, memberKegiatan)=>{
+    (kokurikuler, profil_lulusan, friends, memberKegiatan):KoleksiTemaKokurikuler[]=>{
         if(!friends) return [];
         // (parameter) memberKegiatan: KelompokKokurikulerAppType[]
-        console.log({memberKegiatan})
+        
         const mapperIdKegiatan = new Map<number, {member_rombel:string[]} >();
         for(const kelompokId of memberKegiatan){
             const {idbaris, rombel, kokurikuler_kegiatan_id} = kelompokId;
@@ -243,7 +241,7 @@ export const DataPenilalianKokurikulerRombelSelector = createSelector(
         if(!rombel ) return [];
         const dataTema= rekap.find(s=>s.rombel === rombel)?.data?.at(0)
         if(!dataTema) return [];
-        console.log({nilaiRaportKokurikuler})
+        
         /** mapper nilai raport kokurikuler */
         const currentNilaiMapper = new Map<number, 
                                             {
@@ -341,6 +339,33 @@ export const DataPenilalianKokurikulerRombelSelector = createSelector(
 
         })
         
+    }
+)
+
+export const KelompokKokurikulerERaportSelector = createSelector(
+    [
+        SettingKokurikulerSelector,
+    ],
+    (setting ):KoleksiTemaKokurikuler[]=>{
+        return  setting.map(set=>{
+            const dataSubTema = set.dataSubTema.map(st=>{
+                const data_jenis_kegiatan = st.data_jenis_kegiatan.map(djk=>{
+                    const data_kegiatan= djk.data_kegiatan.filter(s=>s.member_rombel.length > 0)
+                    return {
+                        ...djk,
+                        data_kegiatan
+                    }
+                })
+                return {
+                    ...st,
+                    data_jenis_kegiatan
+                }
+            })
+            return {
+                ...set,
+                dataSubTema
+            }
+        })
     }
 )
 

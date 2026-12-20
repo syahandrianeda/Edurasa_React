@@ -75,6 +75,8 @@ import KelompokKokurikulerService from "~/infrastructures/services/kelompok-koku
 import { CrudKelompokKokurikuler } from "~/controllers/kokurikuler/crud/crud-kelompok-kokurikuler";
 import { CrudRaportKokurikuler } from "~/controllers/kokurikuler/crud/crud-raport-kokurikuler";
 import RaportKokurikulerService from "~/infrastructures/services/raport-kokurikuler-service";
+import AksesUpdateRaportService from "~/infrastructures/services/akses-update-raport-service";
+import { CrudAksesUpdateRaport } from "~/controllers/akses-update-raport/crud-akses-update-raport";
 
 
 export default function AppProviderLayoutService({
@@ -179,6 +181,7 @@ export default function AppProviderLayoutService({
     const serviceDataKokurikuler                = new DataKokurikulerService();
     const serviceKelompokKokurikuler            = new KelompokKokurikulerService();
     const serviceRaportKokurikuler              = new RaportKokurikulerService();
+    const serviceAksesUpdateRaport              = new AksesUpdateRaportService()
 
    
 
@@ -563,8 +566,9 @@ export default function AppProviderLayoutService({
                                                                                                             <CrudDataKokurikuler service={serviceDataKokurikuler}>
                                                                                                                 <CrudKelompokKokurikuler service={serviceKelompokKokurikuler}>
                                                                                                                     <CrudRaportKokurikuler service={serviceRaportKokurikuler}>
-                                                                                                                        <Outlet/>
-
+                                                                                                                        <CrudAksesUpdateRaport service={serviceAksesUpdateRaport}>
+                                                                                                                            <Outlet/>
+                                                                                                                        </CrudAksesUpdateRaport>
                                                                                                                     </CrudRaportKokurikuler>
                                                                                                                 </CrudKelompokKokurikuler>
                                                                                                             </CrudDataKokurikuler>

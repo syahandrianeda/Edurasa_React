@@ -156,6 +156,11 @@ export default [
                     route('all-kokurikuler','routes/raport/all-kokurikuler-route.tsx'),
                     route('penilaian-kokurikuler','routes/raport/penilaian-kokurikuler-route.tsx'),
                     route('deskripsi-kokurikuler','routes/raport/deskripsi-kokurikuler-route.tsx'),
+                    route('export-nilai-helper','routes/raport/export-nilai-helper-route.tsx'),
+                    route('kokurikuler-e-raport','routes/raport/kokurikuler-e-raport-route.tsx'),
+                    route('eksport-kelompok-kokurikuler-e-raport','routes/raport/eksport-kelompok-kokurikuler-e-raport-route.tsx'),
+                    route('ekskul-e-raport','routes/raport/ekskul-e-raport-route.tsx'),
+                    route('akses-update-raport','routes/raport/akses-update-raportroute.tsx'),
                 ])
             ]),
             layout("layouts/sub-layouts/sub-tabungan-siswa.tsx",[

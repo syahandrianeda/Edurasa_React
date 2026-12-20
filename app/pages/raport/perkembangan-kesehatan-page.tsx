@@ -12,11 +12,14 @@ import DtoNilaiRiwayatKesehatan from "~/dtos/dto-nilai-riwayat-kesehatan";
 import {toast} from 'sonner';
 import DispatchingResponseToStore from "~/lib/dispatching-response-to-store";
 import { schemaNilaiRaport } from "~/domain/enloaded/schema-sheet/schema-sheet-nilai-raport";
+import { AksesUpdateRaporCurrentRombel } from "~/context-reduct/selectores/akses-update-raport-selector";
+import { useAppSelector } from "~/context-reduct/hook";
 type Props = {
     data: Pick<NilaiRaportAppType, "idbaris"|"idsiswa"|"namasiswa"|"dataKesehatan">[],
     rombel: string
 }
 export default function PerkembanganKesehatanPage({data, rombel}:Props){
+    const aksesSimpan = useAppSelector(AksesUpdateRaporCurrentRombel)
     const {state, actions} = useCrudNilaiRaport();
     const [kesehatan, setKesehatan] = useImmer<Pick<NilaiRaportAppType, "idbaris"|"idsiswa"|"namasiswa"|"dataKesehatan">[]>(data)
 
@@ -59,16 +62,21 @@ export default function PerkembanganKesehatanPage({data, rombel}:Props){
                 <h3 className="text-xl mb-7 text-center uppercase font-extrabold">Kelas {rombel}</h3>
                 <TablePerkebanganKesehatan data={kesehatan} setData={setKesehatan} isSubmitting={state.isSubmitting}/>
             </div>
-            <div className="border print:hidden z-50 sticky bottom-0 flex flex-row justify-evenly items-center rounded-t-xl p-2 bg-linear-to-b from-sky-400 via-rose-200 to-purple-500 gap-2">
-                
-                <div className="w-full flex justify-center flex-row">
-                     <ButtonSaveAwesome disabled={state.isSubmitting} className="px-4 py-0" labelButton="Simpan" onClick={onSubmit}>
-                        {
-                            state.isSubmitting && <LoaderCircle size={8} className="animate-spin"/>
-                        }
-                     </ButtonSaveAwesome>
-                </div>
-            </div>
+            {
+                aksesSimpan.editable && (
+                    <div className="border print:hidden z-50 sticky bottom-0 flex flex-row justify-evenly items-center rounded-t-xl p-2 bg-linear-to-b from-sky-400 via-rose-200 to-purple-500 gap-2">
+                        
+                        <div className="w-full flex justify-center flex-row">
+                            <ButtonSaveAwesome disabled={state.isSubmitting} className="px-4 py-0" labelButton="Simpan" onClick={onSubmit}>
+                                {
+                                    state.isSubmitting && <LoaderCircle size={8} className="animate-spin"/>
+                                }
+                            </ButtonSaveAwesome>
+                        </div>
+                    </div>
+
+                )
+            }
         </div>
     )
 }

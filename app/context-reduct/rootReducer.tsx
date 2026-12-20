@@ -66,6 +66,7 @@ import kokurikulerKegiatanReducer from './global-state/kokurikuler/kokurikuler-k
 import kokurikulerDataReducer from './global-state/kokurikuler/kokurikuler-data-slice';
 import kelompokKokurikulerReducer from './global-state/kokurikuler/kokurikuler-kelompok_kokurikuler-sllice';
 import raportKokurikulerReducer from './global-state/kokurikuler/raport-kokurikuler-slice';
+import aksesUpdateRaportReducer from './global-state/akses-update-raport/akses-update-raport-slice'
 
 const rootReducer = combineReducers({
     auth: authReducer,
@@ -125,7 +126,8 @@ const rootReducer = combineReducers({
     kokurikulerKegiatan: kokurikulerKegiatanReducer,
     kokurikulerData: kokurikulerDataReducer,
     kelompokKokurikuler: kelompokKokurikulerReducer,
-    raportKokurikuler: raportKokurikulerReducer
+    raportKokurikuler: raportKokurikulerReducer,
+    aksesUpdateReducer: aksesUpdateRaportReducer
 })
 
 export default rootReducer

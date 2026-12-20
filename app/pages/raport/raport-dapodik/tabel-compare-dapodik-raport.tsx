@@ -10,7 +10,7 @@ import { formatDisplayInput, formatTanggalIndonesia } from "~/lib/date-helper";
 import { cn } from "~/lib/utils";
 import type { SiswaType } from "~/types/siswa";
 
-export default function TableCompareDapodikRaport({data}:{data: DataCompareValidAppWithDapodik[]}){
+export default function TableCompareDapodikRaport({data, editable}:{data: DataCompareValidAppWithDapodik[], editable:boolean}){
     const {actions} = useModal<SiswaType>()
     const showEditModal = (siswa:SiswaType)=>{
         actions.open('EDIT', siswa, {closeOnOutsideClick:false})
@@ -36,7 +36,9 @@ export default function TableCompareDapodikRaport({data}:{data: DataCompareValid
                     data.map((siswa, iSiswa)=>
                         <TRowEdura key={siswa.data.id +'_'+iSiswa}>
                             <TdEdura className="text-center">
-                                <ButtonCommitAwesome labelButton="" className="p-0" onClick={()=>showEditModal(siswa.data)}><Settings size={12}/></ButtonCommitAwesome>
+                                {
+                                    editable && <ButtonCommitAwesome labelButton="" className="p-0" onClick={()=>showEditModal(siswa.data)}><Settings size={12}/></ButtonCommitAwesome>
+                                }
                             </TdEdura>
                             <TdEdura className="text-center">{iSiswa+1}</TdEdura>
                             <TdEdura className="text-center">{siswa.data.aktif}</TdEdura>

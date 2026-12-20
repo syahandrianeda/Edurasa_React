@@ -5,6 +5,8 @@ import TableWithScrolling from "~/components/tabels/table-with-scrolling";
 import type { SettingPredikatSheetType } from "~/types/raport/predikat-raport-type";
 import ButtonSaveAwesome from "~/components/button-awesome/save-button";
 import { Loader } from "lucide-react";
+import { AksesUpdateRaporCurrentRombel } from "~/context-reduct/selectores/akses-update-raport-selector";
+import { useAppSelector } from "~/context-reduct/hook";
 
 type Props = {
     data:SettingPredikatSheetType[], 
@@ -14,6 +16,7 @@ type Props = {
 }
 
 export default function TableSEttingPredikat({data, setData, onSubmit, isSubmitting}:Props) {
+    const aksesSimpan = useAppSelector(AksesUpdateRaporCurrentRombel)
 
     // Mengubah nama predikat
     const handleChangePredikat = ( index: number, value: string ) => {
@@ -160,12 +163,16 @@ export default function TableSEttingPredikat({data, setData, onSubmit, isSubmitt
             <tfoot>
                 <TRowEdura>
                     <ThEdura colSpan={4}>
-                        <ButtonSaveAwesome disabled={isSubmitting} className="px-4 py-0 mt-1 mb-2 mx-auto" labelButton="Simpan" onClick={onSubmit}>
-                            {
-                                isSubmitting && (<Loader size={12} className="animate-spin self-center"/>)
+                        {
+                            aksesSimpan.editable && (
+                                    <ButtonSaveAwesome disabled={isSubmitting} className="px-4 py-0 mt-1 mb-2 mx-auto" labelButton="Simpan" onClick={onSubmit}>
+                                        {
+                                            isSubmitting && (<Loader size={12} className="animate-spin self-center"/>)
 
-                            }
-                        </ButtonSaveAwesome>
+                                        }
+                                    </ButtonSaveAwesome>
+                            )
+                        }
                     </ThEdura>
                 </TRowEdura>
             </tfoot>

@@ -28,8 +28,10 @@ import type { jp_mapelAppWithKkm } from "~/types/mapel/jp_mapel";
 import { KktpCurrentJenjangSelector } from "~/context-reduct/selectores/kktp-selector";
 import { useModal } from "~/components/modals/modal-provider";
 import type { ModalPengolahanNilaiKoreksian } from "~/domain/raport/types/modal-nilai-raport/pengolahan-nilai-riwayat-raport";
+import { AksesUpdateRaporCurrentRombel } from "~/context-reduct/selectores/akses-update-raport-selector";
 
 export default function OlahNilaiPerbandinganPage(){
+    const aksesSimpan = useAppSelector(AksesUpdateRaporCurrentRombel)
     const {actions:actionModal} = useModal<ModalPengolahanNilaiKoreksian>()
     const {actions, state} = useCrudNilaiRaport();
     const user = getSessionApp<UserPtk>();
@@ -245,9 +247,13 @@ export default function OlahNilaiPerbandinganPage(){
                 <ButtonSaveAwesome disabled={state.isSubmitting} className="px-4 py-0 text-[12px]" labelButton="Data Siap Cetak" onClick={handleGetRaportSheet}>
                     <Paperclip size={12}/>
                 </ButtonSaveAwesome>
-                <ButtonSaveAwesome disabled={state.isSubmitting} className="px-4 py-0 text-[12px]" labelButton="Simpan Server" onClick={onSubmit}>
-                    {state.isSubmitting && <Loader className="animate-spin" size={8}/>}
-                </ButtonSaveAwesome>
+                {
+                    aksesSimpan.editable && (
+                        <ButtonSaveAwesome disabled={state.isSubmitting} className="px-4 py-0 text-[12px]" labelButton="Simpan Server" onClick={onSubmit}>
+                            {state.isSubmitting && <Loader className="animate-spin" size={8}/>}
+                        </ButtonSaveAwesome>
+                    )
+                }
             </div>
         </div>
     )

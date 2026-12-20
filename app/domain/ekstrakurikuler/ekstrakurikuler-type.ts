@@ -10,6 +10,7 @@ export interface EkskrakurikurikulerDataType{
     idbaris:number,
     idsiswa: number,
     namasiswa:string,
+    nisn:string,
     nilaiEkskul: NilaiEkskulSiswa[],
     countEkskul: number
 }

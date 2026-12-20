@@ -121,6 +121,8 @@ export default class AppScriptSheet extends AppScriptConfig{
     protected sheetKokurikulerTabKelompokKokurikuler:ParamRequestAppScript = {idss:'', tab:'kelompok_kokurikuler'};
     protected sheetNilaiTabRaportKokurikuler: ParamRequestAppScript = { idss:'', tab:'raport_kokurikuler'}
 
+    protected sheetKurikulumTabAkesUpdateRaport: ParamRequestAppScript  = {idss:'', tab: 'akses_update_raport'};
+
 
     constructor(){
         super();
@@ -751,6 +753,17 @@ export default class AppScriptSheet extends AppScriptConfig{
         return this.sheetBankSoalTabPublikasiPaket;
     }
    
+    set paramSheetKurikulumTabAkesUpdateRaport(additionalParam:Record<string, any>){
+        const tab = this.isDev? 'trial_akses_update_raport':'akses_update_raport';
+        this.sheetKurikulumTabAkesUpdateRaport = {
+            idss: this.sheetKurikulum, 
+            tab,
+            ...additionalParam
+        }
+    }
+    get paramSheetKurikulumTabAkesUpdateRaport(){
+        return this.sheetKurikulumTabAkesUpdateRaport
+    }
     
     createSheetNilaiTabSettingRaport(rombel:string, additionalParam:Record<string, any>):void{
         const jenjang =getNumberFromString(rombel);

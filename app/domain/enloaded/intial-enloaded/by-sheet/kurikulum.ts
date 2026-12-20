@@ -30,6 +30,8 @@ export const sheetKurikulum_prota:DataSheetNeeeded              = {sheet, tab: n
 
 export const sheetKurikulum_settingPredikat                     = {sheet, tab:namaTab('setting_predikat')}
 
+export const sheetKurikulum_aksesUpdateRaport                   = {sheet, tab: namaTab('akses_update_raport')}
+
 /** ada 12+ tab di sheet kurikulum, cek di spreadsheet-nya */
 export const sheetKurikulum:DataSheetNeeeded[] = [
     sheetKurikulum_mapel,

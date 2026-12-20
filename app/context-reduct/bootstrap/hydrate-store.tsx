@@ -309,6 +309,11 @@ export function hydratePreloadedState(): Partial<RootState> {
       data: [],
       loaded:false,
       name: 'raport_kokurikuler'
+    },
+    aksesUpdateReducer: {
+      data: [],
+      loaded: false,
+      name: 'akses_update_raport'
     }
 
 

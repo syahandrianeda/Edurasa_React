@@ -32,6 +32,8 @@ import { useCrudSettingRaport } from "~/controllers/raport/crud/crud-setting-rap
 import type { SettingRaportSheetType } from "~/types/raport/setting-raport-type"
 import { useSettingRaportDefault } from "~/domain/raport/value-default/setting-raport-default"
 import { schemaNilaiRaport } from "~/domain/enloaded/schema-sheet/schema-sheet-nilai-raport"
+import { AksesUpdateRaporCurrentRombel } from "~/context-reduct/selectores/akses-update-raport-selector"
+import { useAppSelector } from "~/context-reduct/hook"
 
 type Props = {
     siswa:SiswaWithValidation[],
@@ -45,6 +47,7 @@ type Props = {
 }
 
 export default function OlahDeskripsiRaportPage({siswa, rombel, raportAsal, raportSiap, mapelRaport, kurikulum, setting, settingPredikat}:Props){
+    const aksesSimpan = useAppSelector(AksesUpdateRaporCurrentRombel)
     const {actions, state} = useCrudNilaiRaport()
     const {actions: settingActions, state: settingState} = useCrudSettingRaport()
     const user = getSessionApp<UserPtk>();
@@ -325,13 +328,18 @@ export default function OlahDeskripsiRaportPage({siswa, rombel, raportAsal, rapo
 
                     />
                 </div>
-                <div className="w-full flex justify-center flex-row">
-                     <ButtonSaveAwesome disabled={state.isSubmitting} className="px-4 py-0" labelButton="Simpan" onClick={onSubmit}>
-                        {
-                            state.isSubmitting && <Loader size={8} className="animate-spin"/>
-                        }
-                     </ButtonSaveAwesome>
-                </div>
+                {
+                    aksesSimpan.editable && (
+                        <div className="w-full flex justify-center flex-row">
+                            <ButtonSaveAwesome disabled={state.isSubmitting} className="px-4 py-0" labelButton="Simpan" onClick={onSubmit}>
+                                {
+                                    state.isSubmitting && <Loader size={8} className="animate-spin"/>
+                                }
+                            </ButtonSaveAwesome>
+                        </div>
+
+                    )
+                }
             </div>
         </div>
     )

@@ -25,6 +25,8 @@ import DispatchingResponseToStore from '~/lib/dispatching-response-to-store';
 import type { NilaiRaportSheetType } from '~/types/raport/nilai-raport-sheet-type';
 import {toast} from 'sonner';
 import type { BeratBadanIndukType, TinggiBadangIndukType } from '~/types/buku-induk/buku-induk-sheet-type';
+import { AksesUpdateRaporCurrentRombel } from '~/context-reduct/selectores/akses-update-raport-selector';
+import { useAppSelector } from '~/context-reduct/hook';
 
 type Props={
     rombel:string,
@@ -34,6 +36,7 @@ type Props={
     dataBukuInduk:PengolahanPerkembanganFisik[],
 }
 export default function PerkembanganFisikPage({rombel, tapel, initialData, dataSiswa, dataBukuInduk}:Props){
+    const aksesSimpan = useAppSelector(AksesUpdateRaporCurrentRombel)
     const exportRef = useExportTarget('print-area-modal') as React.Ref<HTMLDivElement>;
     const [data, setData] = useImmer<PengolahanPerkembanganFisik[]>(initialData);
     const {actions:api, state} = useCrudNilaiRaport();
@@ -121,16 +124,21 @@ export default function PerkembanganFisikPage({rombel, tapel, initialData, dataS
                         className='px-4 py-0 text-[12px]' 
                         onClick={showModal}
                         />
-                    <ButtonSaveAwesome 
-                        disabled={state.isSubmitting} 
-                        className="px-4 py-0 text-[12px]" 
-                        labelButton="Simpan" 
-                        onClick={onSubmit}
-                        >
                         {
-                            // state.isSubmitting && <LoaderCircle size={8} className="animate-spin"/>
+                            aksesSimpan.editable && (
+                                <ButtonSaveAwesome 
+                                    disabled={state.isSubmitting} 
+                                    className="px-4 py-0 text-[12px]" 
+                                    labelButton="Simpan" 
+                                    onClick={onSubmit}
+                                    >
+                                    {
+                                        // state.isSubmitting && <LoaderCircle size={8} className="animate-spin"/>
+                                    }
+                                </ButtonSaveAwesome>
+
+                            )
                         }
-                     </ButtonSaveAwesome>
                 </div>
             </div>
         </div>

@@ -14,12 +14,14 @@ import DispatchingResponseToStore from "~/lib/dispatching-response-to-store"
 import type { KokurikulerTemaSheetType } from "~/types/kokurikuler/kokurikuler-tema-sheet-type"
 import {toast} from 'sonner';
 import { ShowToasterError, ShowToasterSuccess } from "~/lib/toaster"
+import { AksesUpdateRaporCurrentRombel } from "~/context-reduct/selectores/akses-update-raport-selector"
 
 type Props = {
     rombel:string
     tema?: KoleksiTemaKokurikuler,
 }
 export default function KelompokKokurikulerPage({tema, rombel}:Props){
+    const aksesSimpan = useAppSelector(AksesUpdateRaporCurrentRombel)
     const {state, actions} = useCrudKelompokKokurikuler();
     const currentUser = useAppSelector(state=>state.auth.user)
     const namaFase = getFaseByRombel(rombel)
@@ -175,18 +177,23 @@ export default function KelompokKokurikulerPage({tema, rombel}:Props){
                     </tbody>
                 </TableWithScrolling>
             </div>
-            <div className="sticky bottom-0 bg-linear-to-b from-sky-600 to-sky-300 rounded-t-2xl p-4 text-center">
-                {
-                    data.length > 0 && (
-                            <ButtonCommitAwesome disabled={state.isSubmitting} className="px-4 py-0 text-[12px] mx-auto" labelButton="Simpan" onClick={onSubmit}>
-                                {
-                                    state.isSubmitting && <Loader className="animate-spin self-center" size={12}/>
-                                }
-                            </ButtonCommitAwesome>
+            {
+                aksesSimpan.editable && (
+                    <div className="sticky bottom-0 bg-linear-to-b from-sky-600 to-sky-300 rounded-t-2xl p-4 text-center">
+                        {
+                            data.length > 0 && (
+                                    <ButtonCommitAwesome disabled={state.isSubmitting} className="px-4 py-0 text-[12px] mx-auto" labelButton="Simpan" onClick={onSubmit}>
+                                        {
+                                            state.isSubmitting && <Loader className="animate-spin self-center" size={12}/>
+                                        }
+                                    </ButtonCommitAwesome>
 
-                    )
-                }
-            </div>
+                            )
+                        }
+                    </div>
+
+                )
+            }
 
             
         </div>

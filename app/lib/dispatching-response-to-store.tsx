@@ -96,6 +96,8 @@ import { upsertKelompokKokurikuler } from "~/context-reduct/global-state/kokurik
 import type { KelompokKokurikulerSheetType } from "~/types/kokurikuler/kelompok-kokurikuler-type";
 import { upsertRaportKokurikuler } from "~/context-reduct/global-state/kokurikuler/raport-kokurikuler-slice";
 import type { RaportKokurikulerSheetType } from "~/types/kokurikuler/raport-kokurikuler-sheet-type";
+import { upsertAksesUpdateRaport } from "~/context-reduct/global-state/akses-update-raport/akses-update-raport-slice";
+import type { AksesUpdateRaportSheetType } from "~/types/akses-raport/akses-raport-sheet-type";
 
 
 export default async function DispatchingResponseToStore(success:boolean, data:Record<string, any>[],detailResponse:Record<string,any>, rombelAktif?:string){
@@ -409,7 +411,7 @@ export default async function DispatchingResponseToStore(success:boolean, data:R
             )
         }
         if(detailResponse?.namaTab === namaTab(namaTabSheetNilaiRaport)){
-            console.log(detailResponse.objKosong, detailResponse)
+            
             store.dispatch(
                 upsertNilaiRaport(
                     {
@@ -464,7 +466,7 @@ export default async function DispatchingResponseToStore(success:boolean, data:R
             )
         }
         if(detailResponse?.namaTab === namaTab('raport_kokurikuler')){
-            console.log(detailResponse.namaTab)
+            
             store.dispatch(
                 upsertRaportKokurikuler({
                     jenjang,
@@ -473,5 +475,10 @@ export default async function DispatchingResponseToStore(success:boolean, data:R
             )
         }
 
+        if(detailResponse?.namaTab === namaTab('akses_update_raport')){
+            store.dispatch(
+                upsertAksesUpdateRaport(data as AksesUpdateRaportSheetType[])
+            )
+        }
         
 }

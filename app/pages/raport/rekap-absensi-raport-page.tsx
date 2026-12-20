@@ -13,6 +13,8 @@ import DispatchingResponseToStore from "~/lib/dispatching-response-to-store";
 import type { NilaiRaportSheetType } from "~/types/raport/nilai-raport-sheet-type";
 import {toast} from 'sonner';
 import DtoRekapAbsenRaport from "~/dtos/dto-nilai-rekap-absen-raport";
+import { useAppSelector } from "~/context-reduct/hook";
+import { AksesUpdateRaporCurrentRombel } from "~/context-reduct/selectores/akses-update-raport-selector";
 
 
 type Props = {
@@ -23,6 +25,7 @@ type Props = {
     tapel: string
 }
 export default function RekapAbsensiRaportPage({absenEdura, absenRaportSiap, rombel, semester, tapel}:Props){
+    const aksesSimpan = useAppSelector(AksesUpdateRaporCurrentRombel)
     const [data,setData] = useImmer<PengolahanRekapAbsensiRaport[]>(absenRaportSiap);
     const {actions, state} = useCrudNilaiRaport();
 
@@ -111,10 +114,12 @@ export default function RekapAbsensiRaportPage({absenEdura, absenRaportSiap, rom
             <div className="border print:hidden z-50 sticky bottom-0 flex flex-row justify-evenly items-center rounded-t-xl p-2 bg-linear-to-b from-sky-400  to-sky-500 gap-2">
                 <ButtonCommitAwesome labelButton="Absensi Edura" className="px-4 py-0 text-[12px]" onClick={getAbsenEdura}/>
                 <ButtonCommitAwesome labelButton="Absensi Siap Cetak" className="px-4 py-0 text-[12px]" onClick={getAbsensRaportSiap}/>
-                <ButtonSaveAwesome labelButton="Simpan Server" className="px-4 py-0 text-[12px]" onClick={onSubmit}/>
+                {
+                    aksesSimpan.editable && (
+                        <ButtonSaveAwesome labelButton="Simpan Server" className="px-4 py-0 text-[12px]" onClick={onSubmit}/>
+                    )
+                }
             </div>
-            
-            
         </div>
     )
 }

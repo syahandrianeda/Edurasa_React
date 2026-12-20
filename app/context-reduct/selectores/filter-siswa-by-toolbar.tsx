@@ -1,7 +1,3 @@
-// import { createSelector } from "@reduxjs/toolkit"
-// import { RootState } from "@/store"
-// import { selectAllSiswaDTO } from "./selectAllSiswaDTO"
-
 import { createSelector } from "@reduxjs/toolkit"
 import { selectAllSiswaDTO } from "./data-siswa-aktif"
 import type { RootState } from "../store"

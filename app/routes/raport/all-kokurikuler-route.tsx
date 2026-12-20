@@ -51,8 +51,8 @@ export function clientLoader({}:Route.ComponentProps){
 
 
 export default function KokurikulerSettingRoute() {
-    const rombel = useAppSelector(s=>s.fokusRombel.value);
     const data_kokurikuler_selector = useAppSelector(SettingKokurikulerSelector);
+    const rombel = useAppSelector(s=>s.fokusRombel.value);
     const dataRekap = useAppSelector(RekapKokurikuler)
     
     const dataTema = data_kokurikuler_selector.at(0)

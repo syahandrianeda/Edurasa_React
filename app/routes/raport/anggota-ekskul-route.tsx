@@ -66,6 +66,7 @@ export default function ERaportHelperRoute() {
         return {
             idbaris: 0, 
             idsiswa: m.data.id,
+            nisn: m.data.nisn,
             namasiswa: m.data.pd_nama,
             nilaiEkskul:[],
             countEkskul: 0

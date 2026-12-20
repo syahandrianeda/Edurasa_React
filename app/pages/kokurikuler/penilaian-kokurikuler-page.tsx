@@ -17,6 +17,8 @@ import { ShowToasterSuccess } from "~/lib/toaster";
 import { schemaRaportKokurikulerSheet, type RaportKokurikulerSheetType } from "~/types/kokurikuler/raport-kokurikuler-sheet-type";
 import DispatchingResponseToStore from "~/lib/dispatching-response-to-store";
 import {toast} from 'sonner';
+import { AksesUpdateRaporCurrentRombel } from "~/context-reduct/selectores/akses-update-raport-selector";
+import { useAppSelector } from "~/context-reduct/hook";
 
 type Props = {
     rombel: string,
@@ -25,6 +27,7 @@ type Props = {
     
 }
 export default function PenilaianKokurikulerPage({rombel, dataKegiatan,dataPenilaianKokurikuler}:Props){
+    const aksesSimpan = useAppSelector(AksesUpdateRaporCurrentRombel)
     const {state, actions} = useCrudRaportKokurikuler();
     const tapel = currentTapel({variant:'full'});
     const semester = currentTapelProperties({variant:'getSemester'}) as number;
@@ -117,11 +120,16 @@ export default function PenilaianKokurikulerPage({rombel, dataKegiatan,dataPenil
                                 value = {selectedKegiatan}
                                 
                             />
-                            <ButtonSaveAwesome labelButton="Simpan" className="px-4 py-0" onClick={onSubmit}>
-                                {
-                                    state.isSubmitting && <Loader className="animate-spin self-center" size={12}/>
-                                }
-                            </ButtonSaveAwesome>
+                            {
+                                aksesSimpan.editable && (
+                                        <ButtonSaveAwesome labelButton="Simpan" className="px-4 py-0" onClick={onSubmit}>
+                                            {
+                                                state.isSubmitting && <Loader className="animate-spin self-center" size={12}/>
+                                            }
+                                        </ButtonSaveAwesome>
+
+                                )
+                            }
                         </div>
                     </div>
                 )

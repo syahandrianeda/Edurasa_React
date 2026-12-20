@@ -16,9 +16,11 @@ import { getNumberFromString } from "~/lib/get-number";
 import { Loader } from "lucide-react";
 import DispatchingResponseToStore from "~/lib/dispatching-response-to-store";
 import type { KktpSheetType } from "~/types/kktp/kktp-sheet";
+import { AksesUpdateRaporCurrentRombel } from "~/context-reduct/selectores/akses-update-raport-selector";
 
 export default function TableKktpSetting(){
     const fokusRombel = useAppSelector(state => state.fokusRombel.value);
+    const aksesSimpan = useAppSelector(AksesUpdateRaporCurrentRombel)
     const jenjang = getNumberFromString(fokusRombel);
     const {actions, state} = useKktpCrudProvider()
     const kktp = useAppSelector(KktpCurrentJenjangSelector);
@@ -123,11 +125,14 @@ export default function TableKktpSetting(){
             <tfoot>
                 <TRowEdura>
                     <ThEdura colSpan={5} className="text-center">
-                        <ButtonSaveAwesome disabled={state.isSubmitting} className="px-4 py-0 mx-auto my-1" labelButton="Simpan" onClick={onSubmit}>
-                            {
-                                state.isSubmitting && <Loader className="animate-spin self-center" size={12}/>
-                            }
+                        {
+                            aksesSimpan.editable  &&  <ButtonSaveAwesome disabled={state.isSubmitting} className="px-4 py-0 mx-auto my-1" labelButton="Simpan" onClick={onSubmit}>
+                                {
+                                    state.isSubmitting && <Loader className="animate-spin self-center" size={12}/>
+                                }
                         </ButtonSaveAwesome>
+
+                        }
                     </ThEdura>
                 </TRowEdura>
             </tfoot>

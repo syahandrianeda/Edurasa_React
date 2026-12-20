@@ -5,6 +5,7 @@ import { sheetAkun_dapodik, sheetAkun_dataSiswa } from "~/domain/enloaded/intial
 import type { Route } from "./+types/validasi-data-siswa-route";
 import { selectSiswaDapodikDTO } from "~/context-reduct/selectores/siswa-dapodik-selector";
 import ValidasiDataSiswaRaportPage from "~/pages/raport/validasi-data-siswa-raport-page";
+import { sheetKurikulum_aksesUpdateRaport } from "~/domain/enloaded/intial-enloaded/by-sheet/kurikulum";
 
 
 export function meta({matches}: Route.MetaArgs) {
@@ -42,7 +43,7 @@ export function clientLoader({}:Route.ComponentProps){
         mustLoadSheetNeedSiswaIfExist:true,
         pesanLoading:'Mempersiapkan Data Siswa dan Dapodik',
         addPesanRombel:{isAdd:true, type:'rombel', includeFaseName:false},
-        sheetNeeded: [sheetAkun_dataSiswa, sheetAkun_dapodik],
+        sheetNeeded: [sheetAkun_dataSiswa, sheetAkun_dapodik, sheetKurikulum_aksesUpdateRaport],
     };
 }
 

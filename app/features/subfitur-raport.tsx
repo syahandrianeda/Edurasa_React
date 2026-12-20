@@ -1,4 +1,4 @@
-import {  BookA, BookUser, CalendarClock, Combine, FileCog, FileText, GitCompareArrows, Grid2X2Check, Group, MessageSquare, PersonStanding, PersonStandingIcon, Star, StarOff, Stars, Stethoscope, Tags, Target, UserCheck, UserPen, Users, UsersRoundIcon, UserStar } from "lucide-react";
+import {  BookA, BookmarkCheck, BookUser, CalendarClock, FileCog, FileText, GitCompareArrows, Grid2X2Check, Group, KeySquareIcon, MessageSquare, PersonStanding, Star, StarOff, Stethoscope, Tags, Target, UserCheck, Users, UsersRoundIcon, UserStar } from "lucide-react";
 import type { typeSidebarFiturKonten } from "~/types";
 import { subFiturRiwayatRaport } from "./subfitur-riwayat-raport";
 
@@ -20,6 +20,20 @@ export const subFiturBukuRaport:typeSidebarFiturKonten[]=[
                 href: '/raport/Halaman-isi',
                 icon: BookA,
                 description: 'Cetak Halaman Isi',
+                permission: 'view raport'
+            },
+            {
+                title: 'Akses Update Raport',
+                href: '/raport/akses-update-raport',
+                icon: KeySquareIcon,
+                description: 'Akses Pengupdate Nilai Raport',
+                permission: 'view raport'
+            },
+            {
+                title: 'Arsipkan Buku Induk',
+                href: '/raport/buku-induk-raport-saat-ini',
+                icon: BookmarkCheck,
+                description: 'Akses Pengupdate Nilai Raport',
                 permission: 'view raport'
             },
             
@@ -228,15 +242,22 @@ export const subFiturBukuRaport:typeSidebarFiturKonten[]=[
                 permission: 'view raport'
             },
             {
-                title: 'Data Ekstrakurikuler',
-                href: '/raport/ekskkul-e-raport',
+                title: 'Data Kelompok Kokurikuler',
+                href: '/raport/eksport-kelompok-kokurikuler-e-raport',
+                icon: BookA,
+                description: 'File untuk men-sinrkonkan data kelompok kokurikuler e-raport',
+                permission: 'view raport'
+            },
+            {
+                title: 'Data Nilai Kokurikuler',
+                href: '/raport/kokurikuler-e-raport',
                 icon: BookA,
                 description: 'File untuk men-sinrkonkan data e-raport',
                 permission: 'view raport'
             },
             {
-                title: 'Data Kokurikuler',
-                href: '/raport/kokurikuler-e-raport',
+                title: 'Data Ekstrakurikuler',
+                href: '/raport/ekskul-e-raport',
                 icon: BookA,
                 description: 'File untuk men-sinrkonkan data e-raport',
                 permission: 'view raport'

@@ -18,6 +18,8 @@ import { schemaNilaiRaport } from "~/domain/enloaded/schema-sheet/schema-sheet-n
 import DispatchingResponseToStore from "~/lib/dispatching-response-to-store";
 import type { NilaiRaportSheetType } from "~/types/raport/nilai-raport-sheet-type";
 import {toast} from 'sonner';
+import { AksesUpdateRaporCurrentRombel } from "~/context-reduct/selectores/akses-update-raport-selector";
+import { useAppSelector } from "~/context-reduct/hook";
 
 
 type Props = {
@@ -27,6 +29,7 @@ type Props = {
     initialPrestasi:PengolahanPrestasiRaport[]
 }
 export default function PrestasiSiswaRaportPage({rombel, semester, tapel, initialPrestasi}:Props){
+    const aksesSimpan = useAppSelector(AksesUpdateRaporCurrentRombel)
     const [data, setData] = useImmer<PengolahanPrestasiRaport[]>(initialPrestasi);
     const { actions} = useModal<ModalPengolahanPrestasiRaport>();
     const {state, actions:api} = useCrudNilaiRaport();
@@ -174,9 +177,14 @@ export default function PrestasiSiswaRaportPage({rombel, semester, tapel, initia
                     </tbody>
                 </TableWithScrolling>
             </div>
-            <div className="sticky bottom-0 bg-linear-to-b from-sky-500 to-sky-300 rounded-t-2xl p-2 flex md:flex-row flex-col gap-2 justify-center items-center">
-                <ButtonSaveAwesome className="px-4 py-0" onClick={onSubmit} labelButton="Simpan"/>
-            </div>
+            {
+                aksesSimpan.editable && (
+                    <div className="sticky bottom-0 bg-linear-to-b from-sky-500 to-sky-300 rounded-t-2xl p-2 flex md:flex-row flex-col gap-2 justify-center items-center">
+                        <ButtonSaveAwesome className="px-4 py-0" onClick={onSubmit} labelButton="Simpan"/>
+                    </div>
+
+                )
+            }
         </div>
     )
 }

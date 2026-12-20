@@ -1,5 +1,4 @@
 import type { EkskrakurikurikulerDataType, NilaiEkskulSiswa } from "~/domain/ekstrakurikuler/ekstrakurikuler-type";
-import type { EkstrakurikulerRaportInterface } from "~/domain/raport/types/EkstrakurikulerRaportInterface";
 import { getNumberFromString } from "~/lib/get-number";
 import getOrCreateMap from "~/lib/getOrCreateMapper";
 import type { EkstrukurikulerBukuIndukType } from "~/types/buku-induk/buku-induk-sheet-type";
@@ -35,6 +34,7 @@ export default class DtoNilaiEkskul{
         return {
             idbaris: data.idbaris,
             idsiswa:data.idsiswa,
+            nisn: data.nisn,
             namasiswa: data.namasiswa,
             nilaiEkskul,
             countEkskul
@@ -98,9 +98,6 @@ export default class DtoNilaiEkskul{
             
         }
         
-        if(data.idsiswa === 757){
-            console.log({ekskulResult, newObject, headerEkskul})
-        }
         return {
             idbaris: data.idbaris,
             idsiswa:data.idsiswa,

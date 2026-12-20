@@ -32,6 +32,7 @@ import { schemaNilaiRaport } from "~/domain/enloaded/schema-sheet/schema-sheet-n
 import type { KktpSheetType } from "~/types/kktp/kktp-sheet";
 import { useModal } from "~/components/modals/modal-provider";
 import type { ModalPengolahanNilaiRiwayatRaport } from "~/domain/raport/types/modal-nilai-raport/pengolahan-nilai-riwayat-raport";
+import { AksesUpdateRaporCurrentRombel } from "~/context-reduct/selectores/akses-update-raport-selector";
 
 type Props = {
     sourceRekapRaport:SourceOlahRaport,
@@ -52,6 +53,7 @@ export default function OlahRekapNilaiRaportPage(
         raportSheet,
         settingRaport,
     }:Props){
+    const aksesSimpan = useAppSelector(AksesUpdateRaporCurrentRombel)
     const exportRef = useExportTarget('print-area-modal') as React.Ref<HTMLDivElement>;
     const {actions:modalAction} = useModal<ModalPengolahanNilaiRiwayatRaport>()
     const {actions, state} = useCrudNilaiRaport();
@@ -298,9 +300,13 @@ export default function OlahRekapNilaiRaportPage(
                                 )
                             }
                             <ButtonPrintModal disabled={state.isSubmitting} className="px-4 py-0 text-[12px]" type="landscape"/>
-                            <ButtonSaveAwesome disabled={state.isSubmitting} className="px-4 py-0 text-[12px]" labelButton="Simpan" onClick={onSubmit}>
-                                {state.isSubmitting && <Loader className="animate-spin" size={8}/>}
-                            </ButtonSaveAwesome>
+                            {
+                                aksesSimpan.editable && (
+                                    <ButtonSaveAwesome disabled={state.isSubmitting} className="px-4 py-0 text-[12px]" labelButton="Simpan" onClick={onSubmit}>
+                                        {state.isSubmitting && <Loader className="animate-spin" size={8}/>}
+                                    </ButtonSaveAwesome>
+                                )
+                            }
                             {/* <ButtonSaveAwesome disabled={state.isSubmitting} className="px-4 py-0 text-[12px]" labelButton="Data Koreksian" onClick={handleGetRaportAsal}> */}
                             <ButtonSaveAwesome disabled={state.isSubmitting} className="px-4 py-0 text-[12px]" labelButton="Data Koreksian" onClick={handleGetRaportAsalModal}>
                                 <Paperclip size={12}/>

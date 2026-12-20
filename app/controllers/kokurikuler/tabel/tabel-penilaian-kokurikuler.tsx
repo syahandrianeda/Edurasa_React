@@ -112,7 +112,7 @@ export default function TabelPenilaianKokurikuler({dataNilai, setDataNilai, sele
                     <ThEdura rowSpan={3}>No.</ThEdura>
                     <ThEdura rowSpan={3}>NISN</ThEdura>
                     <ThEdura rowSpan={3}>Nama Murid</ThEdura>
-                    <ThEdura rowSpan={3}>Deskripsi Raport Kokurikuler</ThEdura>
+                    <ThEdura rowSpan={3}>Deskripsi Raport Kokurikuler<br/>{selectedKegiatan?.nama_kegiatan}</ThEdura>
                     {/* <ThEdura colSpan={countCols}>Ketercapaian Profil Lulusan</ThEdura> */}
                     <ThEdura colSpan={selectedKegiatan?.data_profil_lulusan_id.length}>Ketercapaian Profil Lulusan</ThEdura>
                 </TRowEdura>
@@ -153,53 +153,7 @@ export default function TabelPenilaianKokurikuler({dataNilai, setDataNilai, sele
                     )
                 }
 
-                {/* {
-                    dataNilai?.map((siswa, iSiswa)=>
-                        <TRowEdura key={siswa.id+'_'+iSiswa}>
-                            <TdEdura>{iSiswa + 1}</TdEdura>
-                            <TdEdura>{siswa.nisn}</TdEdura>
-                            <TdEdura>{siswa.pd_nama}</TdEdura>
-                            <TdEdura>-</TdEdura>
-                            {
-                                !selectedKegiatan && <TdEdura/>
-                            }
-                            {
-                                koleksiKegiatan.map((keg, ikeg)=>
-                                
-                                    keg.data_profil_lulusan_sheet.map((pf, iPf)=>
-                                         keg.idbaris_kegiatan === selectedKegiatan?.idbaris_kegiatan && 
-                                         <TdEdura className="text-wrap" key={keg.idbaris_kegiatan+''+iPf}>
-                                            <RadioGroup>
-                                                <div className="flex">
-                                                    <Label className={cn("text-[10px]",cp.predikat === ""?"bg-green-300":"")}>
-                                                        <RadioGroupItem value=""/> -
-                                                    </Label>
-                                                </div>
-                                                <div className="flex">
-                                                    <Label className={cn("text-[10px]",cp.predikat === ""?"bg-green-300":"")}>
-                                                        <RadioGroupItem value="Berkembang"/> Berkembang
-                                                    </Label>
-                                                </div>
-                                                <div className="flex">
-                                                    <Label className={cn("text-[10px]",cp.predikat === ""?"bg-green-300":"")}>
-                                                        <RadioGroupItem value="Cakap"/> Cakap
-                                                    </Label>
-                                                </div>
-                                                <div className="flex">
-                                                    <Label className={cn("text-[10px]",cp.predikat === ""?"bg-green-300":"")}>
-                                                        <RadioGroupItem value="Mahir"/>  Mahir 
-                                                    </Label>
-                                                </div>
-
-                                            </RadioGroup>
-                                        </TdEdura>
-                                    )
-                                )
-                            }
-                        </TRowEdura>
-                    )
-                }
-                 */}
+              
             </tbody>
         </TableWithScrolling>
     )

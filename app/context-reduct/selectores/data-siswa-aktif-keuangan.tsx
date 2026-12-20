@@ -1,5 +1,4 @@
 import { createSelector } from "@reduxjs/toolkit";
-import type { RootState } from "../store";
 import { getNumberFromString } from "~/lib/get-number";
 import { selectAllSiswaDTO } from "./data-siswa-aktif";
 import { FokusRombelKeuangan } from "./rombel-tabungan-selector";

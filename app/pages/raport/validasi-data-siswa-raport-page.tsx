@@ -5,6 +5,8 @@ import { SincronizeDapodik } from "~/domain/dapodik/sincronize-data-dapodik";
 import { DTOSiswaFileDapodik } from "~/dtos/dto-siswa-file-dapodik";
 import { currentTapel, currentTapelProperties } from "~/lib/current-tapel";
 import TableCompareDapodikRaport from "./raport-dapodik/tabel-compare-dapodik-raport";
+import { AksesUpdateRaporCurrentRombel } from "~/context-reduct/selectores/akses-update-raport-selector";
+import { useAppSelector } from "~/context-reduct/hook";
 
 type Props = {
     dataSiswa: SiswaWithValidation[],
@@ -12,6 +14,8 @@ type Props = {
     rombel:string
 }
 export default function ValidasiDataSiswaRaportPage({dataSiswa, dataDapodik, rombel}:Props){
+    const aksesSimpan = useAppSelector(AksesUpdateRaporCurrentRombel)
+    const editable= aksesSimpan.editable
     const semester = currentTapelProperties({variant:'getSemester'}) as number;
     const tapel = currentTapel({variant:'full'});
     const dataCompare = useMemo(()=>{
@@ -32,7 +36,7 @@ export default function ValidasiDataSiswaRaportPage({dataSiswa, dataDapodik, rom
             <div className="bg-rose-200 w-5/12 my-2 mx-auto rounded p-4 text-center text-[10px]">
                 On Proses, validasi butuh banyak eviden agar data benar-benar valid. Seperti kesesuaian dengan dokumen akte, kartu keluarga, dan data pada Dapodik
             </div>
-            <TableCompareDapodikRaport data={dataCompare}/>
+            <TableCompareDapodikRaport data={dataCompare} editable={editable}/>
 
         </div>
     )

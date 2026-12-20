@@ -1,7 +1,7 @@
 import type { controlDropdownKelas } from "~/components/dropdowns/rombel-dropdown";
 import type { Route } from "./+types/setting-predikat-raport-route";
 import SettingPredikatRaportPage from "~/pages/raport/setting-predikat-raport-page";
-import { sheetKurikulum_settingPredikat } from "~/domain/enloaded/intial-enloaded/by-sheet/kurikulum";
+import { sheetKurikulum_aksesUpdateRaport, sheetKurikulum_settingPredikat } from "~/domain/enloaded/intial-enloaded/by-sheet/kurikulum";
 
 
 export function meta({matches}: Route.MetaArgs) {
@@ -38,7 +38,7 @@ export function clientLoader({}:Route.ComponentProps){
         showExport:false,
         pesanLoading:'Mempersiapkan Data Setting Predikat',
         addPesanRombel:{isAdd:true, type:'jenjang', includeFaseName:false},
-        sheetNeeded: [sheetKurikulum_settingPredikat],
+        sheetNeeded: [sheetKurikulum_settingPredikat, sheetKurikulum_aksesUpdateRaport],
         mustLoadSheetNeedSiswaIfExist:true
     };
 }
