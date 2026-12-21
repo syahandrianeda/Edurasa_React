@@ -14,6 +14,7 @@ export default class DtoKoreksiToResponseSheet{
             idbaris         : jawabanAsliSiswa.idbaris,    //  number,	
             siswa_id        : jawabanAsliSiswa.siswa_id,     // number,
             publikasi_id    : jawabanAsliSiswa.publikasi_id,    // number,
+            nama_siswa      : jawabanAsliSiswa.siswa?.pd_nama ?? '', 
             jenis_tagihan, 
             tipe_assesmen,
             sumber_respon   : 'guru',

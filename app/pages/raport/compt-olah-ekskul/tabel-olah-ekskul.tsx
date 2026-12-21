@@ -94,7 +94,7 @@ export default function TableOlahEkskul({data, ekskul_name, updateData, isSubmit
                                     </TdEdura> )
                                 }
                                 <TdEdura className="text-center">{iEkskul+1}</TdEdura>
-                                <TdEdura className="text-start">{ekskul.namasiswa}</TdEdura>
+                                <TdEdura className="text-start">[{ekskul.idsiswa}]{ekskul.namasiswa}</TdEdura>
                                 <TdEdura className="text-start">
                                     <p>{ekskul.countEkskul === 0 ? 'Tidak mengikuti semua ekskul': ekskul.countEkskul + ' Ekskul'}</p>
                                     {

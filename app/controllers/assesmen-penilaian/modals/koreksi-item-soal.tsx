@@ -22,11 +22,21 @@ import SkorKdSebaranBuilder from "~/domain/penilaian/infrastucture/SkorKdSebaran
 import { PaketSoalStrukturBuilder } from "~/domain/paket-soal/paket-soal-struktur/PaketSoalStrukturBuilder";
 import TemplateKoreksiSiswaBuilder from "~/types/penilaian/TemplateKoreksiSiswaBuilder";
 import RisponseNilaiSiswaBuilder from "~/domain/penilaian/infrastucture/RisponseNilaiSiswaBuilder";
-import { findDifferences, isEqualValue } from "~/lib/isEqualArrayObject";
+import { schemaResponTagihanCurrentJenjang } from "~/context-reduct/selectores/daftar-tagihan-penilaian-siswa-selector";
+import { schemaRekapNilaiSelector } from "~/context-reduct/selectores/rekap-sheet-kategori-assesment-selector";
+import { useCrudResponTagihanSiswa } from "~/controllers/respon-tagihan-siswa/crud/crud-provider-respon-siswa";
+import { useCrudRekapNilaiHarianMidAkhir } from "../crud/crud-rekap-nilai-harian-mid-akhir";
+import type { NilaiSiswaSheetType } from "~/types/penilaian/nilai-siswa-sheet-type";
+import type { ValidatedResponseSiswa } from "~/types/penilaian/rekap_sementara_sheet_type";
 
 export default function KoreksiItemSoal(){
     const dataTagihan = useAppSelector(InstanceDataTagihanPenilaianSector);
-    const rombel = getSessionRombel();
+    const schemaTagihanUtama = useAppSelector(schemaResponTagihanCurrentJenjang);
+    const schemaRekap = useAppSelector(schemaRekapNilaiSelector);
+    const {actions:apiResponTagihanSheet} = useCrudResponTagihanSiswa();
+    const {actions: apiRekapHarianMidAkhir} = useCrudRekapNilaiHarianMidAkhir();
+    
+    const rombel = useAppSelector(st=>st.fokusRombel.value) ?? getSessionRombel();
     const{actions, state, nextState} = useModal();
     const {currentData, setCurrentData} = useFormEdura<detailNilaiSiswaAppType>();
     
@@ -84,36 +94,10 @@ export default function KoreksiItemSoal(){
         return resp;
     // }, [currentData, dataTagihan]);
     }, [currentData, dataTabelParent]);
-    // console.log(findDifferences(currentData, currentDataSelector), isEqualValue(currentData, currentDataSelector));
-    // const dataRespon = useMemo(()=>{
-    //     if(!currentDataSelector || !rombel) return []
-
-    //     return currentDataSelector?.data_response_bySiswa.filter(s=>s.siswa.nama_rombel === rombel)
-    // },[rombel, currentDataSelector])
     
 
-
     const [updateRespon, setUpdateRespon] = useImmer< RisponsePenilaianSiswa[]>(currentDataSelector?.respon ?? [])
-    // useEffect(()=>{
-    //     if(!currentDataSelector?.respon) return;
-    //     currentDataSelector?.respon.forEach(m=>{
-    //         if(m.bentuk_soal === 'pg') {
-    //             const {atp, atp_soal, bentuk_soal, no_prefix, skor, soal,  respon} = m;
-    //              const valid = soal?.json_alat_jawab?.valid as number[] | undefined;
-    //             /**{
-    //                                                             respon: abjad,
-    //                                                             skor: hitungSkorPgTunggal(valid, opsi.index)
-    //                                                         } */
-    //             setUpdateRespon(draft=>{
-    //                 upsertRespon(draft, {bentuk_soal, no_prefix}, {
-    //                     respon,
-    //                     skor:hitungSkorPgTunggal(valid, opsi.index)
-    //                 });
-    //             })
-
-    //         }
-    //     })
-    // },[])
+    
     const handleChangeUpdateRespon = useCallback<HandleUpdateResponKoreksi>((bentuk_soal, no_prefix, patch)=>{
         setUpdateRespon(draft=>{
             upsertRespon(draft, {bentuk_soal, no_prefix}, patch);
@@ -133,7 +117,7 @@ export default function KoreksiItemSoal(){
         return SkorKdSebaranBuilder.build(sebaran_kurikulum_by_bentuk_soal,updateRespon,'guru')
     },[dataTabelParent, updateRespon])
     
-    const onSubmit = async()=>{
+    const onSubmit = useCallback(async()=>{
         if(!skorKd) {
             alert('skorKD belum terdeteksi');
             return;
@@ -142,7 +126,56 @@ export default function KoreksiItemSoal(){
         const skor_kd = skorKd.data.map(m=>m.objekSkorKd).reduce((a,b)=>({...a, ...b}));//.flatMap(m=>m.objekSkorKd)?.reduce((a,b)=>({...a, ...b}));
         const dtoParamUtama = DtoKoreksiToResponseSheet.fromGuruMengUpdateRespon(currentDataSelector!, updateRespon, skor_kd);
         const dtoKategoriAssesmen = DtoKoreksiToKategoriAssesmenTab.fromGuruMengUpdateRespon(currentDataSelector!, updateRespon, skor_kd)
-        // console.log({updateRespon, skorKd, dtoParamUtama, currentDataSelector})
+        
+        const request = Promise.all([
+                apiResponTagihanSheet.update({data:[dtoParamUtama], rombel, schema:schemaTagihanUtama}).then(async(responTagihan)=>{
+                    if(!responTagihan.success){
+                        throw new Error('Gagal di tahap pengisian nilai respon siswa, '+ responTagihan?.message)
+                    }
+                    if(!responTagihan.detailResponse){
+                        throw new Error('Gagal dalam tahap pengisian tab, '+ responTagihan?.message);
+                    }
+                    const {success, data, detailResponse} = responTagihan
+                    const validData  = Array.isArray(data)? data: [data];
+                    await DispatchingResponseToStore(success, validData as NilaiSiswaSheetType[], detailResponse, rombel)
+                    
+                    return responTagihan
+                }).catch(er=>{
+                    console.log(er)
+                    throw er
+                }),
+                apiRekapHarianMidAkhir.update({data:[dtoKategoriAssesmen], rombel, tab:dtoParamUtama.tipe_assesmen, schema:(schemaRekap as unknown as Record<string, any>)[dtoParamUtama.tipe_assesmen]}).then(async (responRekap)=>{
+                    if(!responRekap.success){
+                        throw new Error('Gagal dalam pengisian sheet Rekap tab '+dtoParamUtama.tipe_assesmen+', '+ responRekap?.message);
+                    }
+
+                    if(!responRekap.detailResponse){
+                        throw new Error('Gagal dalam penemuan tab, '+ responRekap?.message);
+                    }
+                    const {success, data, detailResponse} = responRekap;
+                    const validData = Array.isArray(data)? data: [data];
+                    await DispatchingResponseToStore(success, validData as ValidatedResponseSiswa[], detailResponse, rombel);
+                    
+                    return responRekap
+                }).catch(er=>{
+                    console.log(er)
+                    throw er
+                }),
+            ]
+        )
+
+        toast.promise(request, {
+            loading: 'Sedang mengupdate hasil koreksian',
+            success: 'Berhasil mengoreksi nilai',
+            error: (err=> 'Ops, '+ String(err)),
+            finally(){
+                actions.open(nextState?.type ?? 'PRA KOREKSI SOAL', nextState?.payload, {closeOnOutsideClick:false, backToModalType:nextState})
+            }
+        })
+        /** 
+         * diganti 
+         * 
+         * 
         const requeset = toast.promise(
             service.update(dtoParamUtama, dtoKategoriAssesmen),
             {
@@ -179,8 +212,9 @@ export default function KoreksiItemSoal(){
              
             actions.open(nextState?.type ?? 'PRA KOREKSI SOAL', nextState?.payload, {closeOnOutsideClick:false, backToModalType:nextState})
          }
+        */
                         
-    }
+    },[schemaTagihanUtama, schemaRekap, currentDataSelector, updateRespon, skorKd, apiResponTagihanSheet, apiRekapHarianMidAkhir ])
     
     return (
         <>

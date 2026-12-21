@@ -3,7 +3,8 @@ import type { NilaiSiswaSheetType } from "~/types/penilaian/nilai-siswa-sheet-ty
 
 type ResponTagihanSlicer={
     data: NilaiSiswaSheetType[],
-    jenjang: number
+    jenjang: number,
+    objKosong:Record<string, any>
 }
 
 type ResponTagihanSliceType={
@@ -55,6 +56,7 @@ const ResponTagihanSlice = createSlice(
                         dataTab.data[itemIndex] = newItem;
                     }
                 });
+                state.data[index].objKosong = action.payload.objKosong
                 
             },
         }

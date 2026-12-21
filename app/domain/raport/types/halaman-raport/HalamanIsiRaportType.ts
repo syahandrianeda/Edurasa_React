@@ -10,6 +10,7 @@ export interface DataItemNilaiRaport {
     isAgama:boolean,
     noUrut: number,
     mapelName: string,
+    kode:string, 
     nilaiRaportMapel: number|null,
     deskripsiRaportMapel: string | null
 }

@@ -1,14 +1,24 @@
-export interface IdentitasBukuIndukType {
-    tokensiswa:number
-    nama:string,
+export interface IdentitasTapelBukuIndukType {
     kurikulum:string,
     rombel:string,
+    jenjang:number, 
     semester:number,
-    agama:string,
     walikelas:string,
     walikelas_nip:string,
     kepsek:string,
     kepsek_nip:string
+}
+export interface IdentitasBukuIndukType extends IdentitasTapelBukuIndukType {
+    tokensiswa:number
+    nama:string,
+    agama:string,
+    aktif:string,
+    masuk_tgl:Date,
+    keluar_tgl:Date|null,
+    kelas_terakhir:string|null, 
+    nis:string, 
+    nisn: string,
+    
 }
 export interface NilaiMapelIndukType {
     PAI         : number|null,

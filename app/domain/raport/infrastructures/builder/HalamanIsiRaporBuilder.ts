@@ -56,6 +56,7 @@ export default class HalamanIsiRapotBuilder{
                 return {
                     kelompok: itemNilai.source.grup,
                     noUrut: index+1,
+                    kode: itemNilai.source.kode,
                     isAgama: itemNilai.source.kelompok === 'Agama',
                     mapelName: itemNilai.nama_mapel,
                     nilaiRaportMapel: nilai?.[kode] ?? null,

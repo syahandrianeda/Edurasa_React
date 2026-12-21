@@ -15,6 +15,8 @@ import {toast} from 'sonner';
 import TabelSaranRaport from "./saran/tabel-saran-raport";
 import { AksesUpdateRaporCurrentRombel } from "~/context-reduct/selectores/akses-update-raport-selector";
 import { useAppSelector } from "~/context-reduct/hook";
+import { isEqualArrayObject } from "~/lib/isEqualArrayObject";
+import BadgeSourceSetting from "./comp/badge-source-setting";
 
 type Props = {
     rombel:string,
@@ -56,10 +58,12 @@ export default function SaranWaliKelasPage({rombel, tapel, initialData}:Props){
             error:(err=> String(err))
         })
 
-    },[data])
+    },[data]);
+    const isSaved = data.every(s=>s.idbaris !==0) && isEqualArrayObject(data, initialData);// && !data.every(s=>s.dataPrestasi.length === 0);
 
     return (
         <div className="p-1 realtive">
+            <BadgeSourceSetting isFromServer={isSaved}  className="sticky top-14 z-50"/>
             <div className="p-1 min-h-dvh">
                 <h3 className="text-center uppercase font-extrabold mb-0 text-2xl">Catatan Akhir Semester</h3>
                 <h4 className="text-center uppercase font-extrabold mb-0 text-xl">Wali Kelas {rombel}</h4>

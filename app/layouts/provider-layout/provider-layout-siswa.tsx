@@ -1,7 +1,6 @@
 import { Outlet } from "react-router";
 import { AbsensiCrudProvider } from "~/controllers/absensi-controllers/crud-provider/absensi-crud-provider";
 import { SiswaCrudProvider } from "~/controllers/data-siswa-controller/kesiswaan-controller";
-import useEnsureLoaded from "~/hooks/use-ensure-loaded";
 import AbsensiServiceImplements from "~/infrastructures/services/absensi-service-implements";
 import KesiswaanServiceImplements from "~/infrastructures/services/kesiswaan-service-implements";
 import type { Route } from "./+types/provider-layout-siswa";
@@ -16,7 +15,6 @@ import BuildParamLoaded from "~/infrastructures/ensure-loaded-api/build-param-lo
 import EnsurLoadedApiService from "~/infrastructures/ensure-loaded-api/EnsureLoadedApiService";
 import  {toast} from 'sonner';
 import DispatchingResponseToStore from "~/lib/dispatching-response-to-store";
-import DispatchingResponseToFokusUi from "~/lib/dispatching-response-to-fokus-ui";
 import { IndDbSiswaRepository } from "~/infrastructures/indexDb/db-datasiswa-repository";
 import { getNumberFromString } from "~/lib/get-number";
 import getFaseByRombel from "~/lib/get-fase-by-rombel";

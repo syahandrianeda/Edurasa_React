@@ -71,7 +71,7 @@ export default class DtoNilaiEkskul{
     }
 
     static fromOlahEkskulToSheet(data:EkskrakurikurikulerDataType, headerEkskul?:EkstrukurikulerBukuIndukType):Pick<NilaiRaportSheetType,"idbaris"|"idsiswa"|keyof EkstrukurikulerBukuIndukType>{
-        const ekskulResult:EkstrukurikulerBukuIndukType = Object.create(headerEkskul ?? null);
+        let ekskulResult:EkstrukurikulerBukuIndukType = Object.create(headerEkskul ?? null);
         const sourceEkskul = data.nilaiEkskul;
         let i = 1
         for(const ekskul of sourceEkskul){
@@ -90,18 +90,18 @@ export default class DtoNilaiEkskul{
             i++;
         }
         
-        const newObject = Object.create(ekskulResult);
+        let newObject = Object.create(null);
         if(headerEkskul){
             for(const key  of Object.keys(headerEkskul)){
                 newObject[key as keyof EkstrukurikulerBukuIndukType] = ekskulResult[key as keyof EkstrukurikulerBukuIndukType] ?? ''
             }
-            
+            ekskulResult = Object.assign({},  newObject, ekskulResult)
         }
         
         return {
             idbaris: data.idbaris,
             idsiswa:data.idsiswa,
-            ...newObject
+            ...ekskulResult
         }
     }
 

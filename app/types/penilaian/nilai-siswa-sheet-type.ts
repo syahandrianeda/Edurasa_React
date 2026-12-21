@@ -4,6 +4,7 @@ import type { KategoriTagihanType } from "~/domain/kategori-tagihan/types/entiti
 export interface NilaiSiswaSheetType{
     idbaris: number,	
     siswa_id: number,
+    nama_siswa:string, 
     publikasi_id: number,
     jenis_tagihan: JenisTagihanPenilaiantype['kode'],
     tipe_assesmen: KategoriTagihanType,

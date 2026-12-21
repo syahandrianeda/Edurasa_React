@@ -34,9 +34,7 @@ export default function AnggotaEkstrakurikulerPage({initialDataEkskul, options, 
         useEffect(()=>{
             setData(initialDataEkskul);
         },[initialDataEkskul, rombel]);
-        
-    const header = getUniqueKeys(data);
-    console.log({header, headerEkskulSheet, data, initialDataEkskul});
+    
     const statusSaveServer = data.every(s=>s.idbaris !==0) && isEqualArrayObject(initialDataEkskul, data) && data.some(s=>s.nilaiEkskul.length !== 0);
     const onSubmit = useCallback(async()=>{
         

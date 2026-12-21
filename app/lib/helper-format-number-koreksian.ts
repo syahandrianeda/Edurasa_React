@@ -25,3 +25,14 @@ export function helperFormatNumberInKategoriTagihan( param: Record<string, any> 
 
             return result;
         }
+
+export function numberFormatRekapSpreadSheet(key:string):string{
+    if (/^.+_.+_\d+_\d+$/.test(key)) {
+        return 'number'             
+    }
+    if(['idbaris', 'siswa_id'].includes(key)){
+        return 'number'
+    }
+
+    return 'text'
+}

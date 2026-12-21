@@ -21,6 +21,7 @@ export default class BuildParanResponTagihanSiswa{
             publikasi_id: this.dataSoal.idbaris,
             siswa_id: this.user.id,
             jenis_tagihan: this.dataSoal.jenis_tagihan.kode,
+            nama_siswa: this.dataNilaiSiswa?.nama_siswa ?? '',
             // tipe_assesmen: this.switchTagihan(this.dataSoal.jenis_tagihan.kode),
             tipe_assesmen,
             sumber_respon: 'siswa',

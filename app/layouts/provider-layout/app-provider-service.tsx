@@ -77,6 +77,10 @@ import { CrudRaportKokurikuler } from "~/controllers/kokurikuler/crud/crud-rapor
 import RaportKokurikulerService from "~/infrastructures/services/raport-kokurikuler-service";
 import AksesUpdateRaportService from "~/infrastructures/services/akses-update-raport-service";
 import { CrudAksesUpdateRaport } from "~/controllers/akses-update-raport/crud-akses-update-raport";
+import { CrudResponTagihanSiswa } from "~/controllers/respon-tagihan-siswa/crud/crud-provider-respon-siswa";
+import ResponNilaiSheetService from "~/infrastructures/services/respon-nilai-sheet-service";
+import { CrudRekapNilaiHarianMidAkhir } from "~/controllers/assesmen-penilaian/crud/crud-rekap-nilai-harian-mid-akhir";
+import RekapNilaiHarianMidAkhirService from "~/infrastructures/services/rekap-nilai-harian-mid-akhir-service";
 
 
 export default function AppProviderLayoutService({
@@ -181,7 +185,9 @@ export default function AppProviderLayoutService({
     const serviceDataKokurikuler                = new DataKokurikulerService();
     const serviceKelompokKokurikuler            = new KelompokKokurikulerService();
     const serviceRaportKokurikuler              = new RaportKokurikulerService();
-    const serviceAksesUpdateRaport              = new AksesUpdateRaportService()
+    const serviceAksesUpdateRaport              = new AksesUpdateRaportService();
+    const serviceTagihan                        = new ResponNilaiSheetService();
+    const serviceRekapHarianMidAkhir            = new RekapNilaiHarianMidAkhirService()
 
    
 
@@ -567,7 +573,12 @@ export default function AppProviderLayoutService({
                                                                                                                 <CrudKelompokKokurikuler service={serviceKelompokKokurikuler}>
                                                                                                                     <CrudRaportKokurikuler service={serviceRaportKokurikuler}>
                                                                                                                         <CrudAksesUpdateRaport service={serviceAksesUpdateRaport}>
-                                                                                                                            <Outlet/>
+                                                                                                                            <CrudResponTagihanSiswa service={serviceTagihan}>
+                                                                                                                                <CrudRekapNilaiHarianMidAkhir service={serviceRekapHarianMidAkhir}>
+                                                                                                                                    <Outlet/>
+
+                                                                                                                                </CrudRekapNilaiHarianMidAkhir>
+                                                                                                                            </CrudResponTagihanSiswa>
                                                                                                                         </CrudAksesUpdateRaport>
                                                                                                                     </CrudRaportKokurikuler>
                                                                                                                 </CrudKelompokKokurikuler>
