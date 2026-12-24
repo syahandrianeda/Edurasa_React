@@ -38,7 +38,7 @@ export default function ButtonUpdateTabungan(){
                         ...tabunganItem, 
                         snapshot
             }
-                    console.log(formData)
+                    
             const dto  = DtoTabungan.toSheet(formData);
             const argService = {
                 data: dto,

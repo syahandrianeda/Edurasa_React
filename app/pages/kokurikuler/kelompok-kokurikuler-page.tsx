@@ -57,7 +57,7 @@ export default function KelompokKokurikulerPage({tema, rombel}:Props){
             return;
         }
         const dto:KelompokKokurikulerSheetType[] = DtoKelompokokurikuler.arrayFromKoleksiDataSubTemaKokurikulerToKelompokKokurikulerSheetType(data, currentUser);
-        console.log({dto})
+        
         const currentRombelAja = dto.filter(s=>s.rombel === rombel)
         const param = {data:currentRombelAja, schema:schemaKelompokKokurikulerSheet}
         const request = actions.update(param).then(async(dataRespon)=>{

@@ -31,7 +31,7 @@ export default function AksesUpdateRaportPage({dataAkses, user}:Props){
             user_id: user?.id ?? 0
         }
         const dto = DtoAksesUpdateRaport.fromApp(dataUpdate);
-        console.log({dataUpdate, dataAkses, dto})
+        
         const param = {data: [dto], schema:schemaAksesRaportSheet};
         const request = actions.update(param).then(async(dataRespon)=>{
             if(!dataRespon.success){

@@ -27,8 +27,6 @@ export function useImportSoal() {
                 parseSoalDocument(
                     html
                 );
-                // parseMCQ(html)
-                // console.log({html,soal, text})
             setData(soal);
         } finally {
             setLoading(false);

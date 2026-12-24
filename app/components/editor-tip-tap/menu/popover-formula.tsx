@@ -13,29 +13,12 @@ import { Separator } from '~/components/ui/separator';
 import { Field, FieldGroup } from '~/components/ui/field';
 import ButtonCommitAwesome from '~/components/button-awesome/commit-button';
 import TooltipComp from '~/components/ui_edura/tooltip-comp';
-import { Sheet, SheetContent } from '~/components/ui/sheet';
 
 export default function PopoverFormulaLatex({editor, valueLatex, openPop, setOpenPop }:{editor:Editor, valueLatex?:string|null,openPop:boolean, setOpenPop: React.Dispatch<React.SetStateAction<boolean>>}){
-    // const [openPop, setOpenPop] = React.useState(false);
     const [showMathEditor, setShowMathEditor] = React.useState(false);
     const mathfieldElRef = React.useRef<any>(null);
     const containerRef = React.useRef<HTMLDivElement | null>(null);
-    // const [formula, setFormula] = React.useState("");
     
-    // React.useEffect(()=>{
-    //     if(!valueLatex) return;
-    //     setFormula(valueLatex);
-    // },[])
-    // console.log('latex formula', valueLatex, formula);
-
-    // React.useEffect(() => {
-    //         let mounted = true;
-    //         import('katex').then((k) => {
-    //             if (!mounted) return;
-    //             katexRef.current = k;
-    //         }).catch(() => {});
-    //         return () => { mounted = false; };
-    //     }, []);
 
     React.useEffect(() => {
             let mounted = true;

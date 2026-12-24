@@ -13,7 +13,7 @@ export function PreviewKaldikModal({date = new Date()}:{date:Date}){
     const [firstKeterangan, setFirstKeterangan] = useState(currentData.keterangan);
     const dataKaldik = useAppSelector(instanceOfKaldik);
     const instanceKaldik = useMemo(() => {
-        console.log(dataKaldik);
+        
         return dataKaldik;
     }, [dataKaldik]);
 

@@ -40,7 +40,7 @@ export default class ConverterImportOlahNilai{
                 dataFormatTable.push(dataTable)
 
             }
-            console.log({dataFormatTable});
+            
             for(const itemDataFormatTable of dataFormatTable){
                 const token = itemDataFormatTable['Token'];
                 const idSiswa = (typeof token === 'string')? Number(token) : token;
@@ -79,7 +79,7 @@ export default class ConverterImportOlahNilai{
                 });
             }
             const ranks = calculateOlahNilaiRanks(result);
-            console.log({result})
+            
             return result
                 .map(data => ({
                     ...data,

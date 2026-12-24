@@ -14,8 +14,6 @@ export default function OpsiTable({abjadCollections}:{abjadCollections:string[]}
         setCol(v);
     }
     
-    console.log('valueJson', valueJson?.content);
-    console.log(col, abjadCollections.length);
     return (
         <div className="md:col-span-12 grid md:grid-cols-12 border">
             <div className="col-span-3 flex gap-2 text-xs justify-items-stretch">

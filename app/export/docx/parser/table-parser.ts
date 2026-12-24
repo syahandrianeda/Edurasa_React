@@ -28,7 +28,7 @@ export async function parseTable(table: HTMLTableElement) {
                         const paddingLeft = parseFloat(style.paddingLeft);
                         const bgColorRaw = style.backgroundColor;//??'FFFFFF';
                         const bgColorHex = getEffectiveBackground(cell);//extractBackgroundColor(cell);///normalizeColorToHex(bgColorRaw);// normalizeColor(bgColorRaw);//
-                        console.log('sel warna', bgColorHex, style.backgroundColor)
+
                         return {
                             text: cell.textContent ?? "",
                             width: cell.offsetWidth,

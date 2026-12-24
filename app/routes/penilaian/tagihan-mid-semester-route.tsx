@@ -51,10 +51,8 @@ export function clientLoader({}:Route.ComponentProps){
 export default function TagihanMidSemesterRoute() {
     const instancPaketSoal = useAppSelector(InstanceDataTagihanPenilaianSector)
     const dataNilaiPerKategoriTagihan = instancPaketSoal?.dataRekapPerKategoriAssesmen?.find(s=>s.type === 'mid_semester');
-    // const dataTapel = currentTapel({variant:'full'});
-    // const dataSemester = currentTapelProperties({variant:'getSemesterWithGanjilGenap'});
-    //     console.log({instancPaketSoal, dataNilaiPerKategoriTagihan})
-        return(
+    
+    return(
         <RekapTagihanMidSemesterPage kategoriTagihan={dataNilaiPerKategoriTagihan}/>
         )
 }

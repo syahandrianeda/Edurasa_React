@@ -56,7 +56,7 @@ export default function ERaportHelperRoute() {
     const data = useAppSelector(eRaportKompetensiSelector);
     const mapelRaport = useAppSelector(MapelRaportCurrentRombel);
     const rombel = useAppSelector(st=>st.fokusRombel.value)
-    console.log({data})
+    
     return(
         <ERaportHelperPage data={data} mapelRombel={mapelRaport.data ?? []} rombel={rombel ?? ''}/>
     )

@@ -50,14 +50,14 @@ export default function TableKktpSetting(){
     }, []);
     const onSubmit = async()=>{
         const dto = DtoKktp.arrayToSheet(dataKktp);
-        console.log({dataKktp, dto});
+        
         toast.promise(
             actions.update(dto), {
                 loading:'Sedang mengupdate KKTP kelas '+ jenjang, 
                 success:(respon)=>{
                     const {success, detailResponse, data}= respon;
                     if(success && detailResponse){
-                        console.log({data})
+                        
                         DispatchingResponseToStore(success, data as KktpSheetType[], detailResponse, fokusRombel);
                         return 'Berhasil menyimpan perubahan'
                     }

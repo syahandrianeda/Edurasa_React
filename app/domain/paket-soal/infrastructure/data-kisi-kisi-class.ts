@@ -47,7 +47,7 @@ export default class DataKisiKisi extends PaketSoalDesignClass{
                     } >();
         for(const data of this.dataSoal){
             const data_soal = data.data_soal; 
-            console.log({data_soal})
+            
 
             const kodeMapel = data_soal?.kode_mapel ?? '';
             const mapelName = data_soal?.mapel_name ??'';

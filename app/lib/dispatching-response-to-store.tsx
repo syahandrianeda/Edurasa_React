@@ -352,8 +352,8 @@ export default async function DispatchingResponseToStore(success:boolean, data:R
         }
         
          if(detailResponse?.namaTab === namaTab('respon_tagihan_'+jenjang)){
-                console.log(detailResponse.namaTab, {objKosong: detailResponse.objKosong})
-                store.dispatch(upsertResponTagihan(
+                
+            store.dispatch(upsertResponTagihan(
                     {
                         jenjang: jenjang,
                         data: detailResponse?.findTab? data as NilaiSiswaSheetType[]:[],

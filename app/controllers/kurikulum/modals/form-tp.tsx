@@ -47,7 +47,7 @@ function EditContenFaseTp(){
     const handleChangeElemen = (v:number)=>{
         const findCP = dataasal.currentFase.elemen_cp.find(s=>s.id_elemen_cp === v);
         setDataIdElemen(findCP?.id_elemen_cp??0)
-        console.log('id elemen cp', findCP?.id_elemen_cp, findCP)
+        
         setCurrentData(draft=>{
             draft.source_data_tp = {
                 idbaris:draft.idbaris_tp,
@@ -80,7 +80,7 @@ function EditContenFaseTp(){
             }
         })
     };
-    console.log('data form', currentData)
+    
     return (
         <fieldset disabled={stateCrud.isSubmitting}>
             <div className="grid grid-cols-1 gap-2 space-x-2 md:grid-cols-2 bg-linear-to-tl from-sky-400 to-sky-300 p-2  h-[calc(100vh-12.5rem)]  md:overflow-y-auto scrol-h-custom">

@@ -14,13 +14,9 @@ export default function DataSekolahPage() {
             'action':'dataguruall',
         }
         const parameter = AppScript.appExexUser+'?' + new URLSearchParams(p).toString();
-        console.log('Parameter URL:', parameter);
         const response = await fetch(parameter);
-        console.log('Response from AppScript:', response);
         const data = await response.json();
-        console.log('Data from AppScript:', data);
         
-        console.log('AppScript instance:', AppScript);
     };
     async function onTestClick2() {
         const AppScript =  new AppScriptConfig();
@@ -39,11 +35,11 @@ export default function DataSekolahPage() {
             },
             body: new URLSearchParams(p),
         });
-        console.log('Response from AppScript:', response);
-        const data = await response.json();
-        console.log('Data from AppScript:', data);
         
-        console.log('AppScript instance:', AppScript);
+        const data = await response.json();
+        
+        
+        
         setActive(false);
     }
     return(

@@ -43,17 +43,7 @@ const TabunganSlice = createSlice({
                         dataTab.data[itemIndex] = newItem;
                     }
                 });
-            // const index = state.data.findIndex(s=>s.nama_rombel === action.payload.nama_rombel);
-            // console.log(index, state.data)
-            // if(index === -1){
-            //     state.data.push(action.payload)
-            // }else{
-            //     // state.data[index] = action.payload;
-            //     // state.data[index] = {...state.data[index], data:[{...action.payload.data}]}
-            //     const dataTab = state.data[index]
-            //     dataTab.data = [...dataTab.data, ...action.payload.data]
-            //     state.data[index] = dataTab;
-            // }
+            
         },
         upsertTabunganRombel(state, action:PayloadAction<dataTabunganSlice>){
             const index = state.data.findIndex(s=>s.nama_rombel === action.payload.nama_rombel);

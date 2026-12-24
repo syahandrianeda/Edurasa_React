@@ -282,17 +282,9 @@ export default class TagihanPenilaianClass extends DtoPaketSoalSheetClass{
         const source = CountInstrumenSoalTiapAtpInPublikasiPaket.buildFromMapper(kategoriMapper, StrukturKurikulumMapper);
         const order = this.mapelRaport.map(m=>m.kode);
         const sanitizeMapel = SanitizerKodeMapelRaport(source,order);
+        
         this.colectionCountInstrumenSoalTiapAtpInPublikasiPaket = SanitizerOrderMapelBasedOnMapelRaport<CollactionMapelInAllPublikasiPaketType>(sanitizeMapel, order);
         
-        /** 
-         * with this method, `this.collectionCountInstrumenSoalTiapAtpInPublikasiPaket` is similar to:
-            const mapper = new TagihanHasDataResponseMapperBuilder(this.tagihanHasResponse, this.mapelRaport, this.kaleksiKategoriAssesmen).build();
-            const mapperThis = mapper.kategoriAssesmenWithDetailPublikasiWithResponSiswaType;
-            const test2 = StrukturKurikulumBuilder.strukturKurikulumWithPublishedTagihan(mapper.strukturKurikulumWithSlot, this.kaleksiKategoriAssesmen,mapper.kategoriAssesmenWithDetailPublikasiWithResponSiswaType);
-            const sanitizeMapel2 = SanitizerKodeMapelRaport(test2,order);
-            console.log({sanitizeMapel2, sanitizeMapel}, isEqualArrayObject(sanitizeMapel2, sanitizeMapel), findDifferences(sanitizeMapel2, sanitizeMapel));
-         * 
-        */
         
     }
 

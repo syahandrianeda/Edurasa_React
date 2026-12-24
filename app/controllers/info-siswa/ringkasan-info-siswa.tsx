@@ -52,7 +52,6 @@ export default function RingkasanInfoSiswa({
 
     },[user, instanceAbsensi])
     const panggilSoal = useCallback((item:WithTimeStatus<TagihanHasDataResponse>)=>{
-       console.log({hasAbsen}) 
         if(!hasAbsen?.idbaris_absen){
             /** jika belum absen, maka tampilkan modal Absen */
             const template = instanceAbsensi.absenTemplate;
@@ -78,9 +77,7 @@ export default function RingkasanInfoSiswa({
     },[actions,instanceAbsensi,hasAbsen])
 
 
-    useEffect(()=>{
-       console.log({dataTagihan})
-    },[ ])
+    
     
     return (
         <div className="border-b mt-7 p-2 rounded-2xl bg-sky-200 overflow-y-auto">

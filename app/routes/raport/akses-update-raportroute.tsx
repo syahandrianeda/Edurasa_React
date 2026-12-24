@@ -52,7 +52,7 @@ export function clientLoader({}:Route.ComponentProps){
 export default function AksesUpdateRaportRoute() {
     const dataAkses = useAppSelector(AksesUpdateRaporCurrentRombel)
     const user = useAppSelector(st=>st.auth.user);
-    console.log(dataAkses)
+    
     return(
         <AksesUpdateRaportPage dataAkses={dataAkses} user={user}/>
     )

@@ -30,7 +30,7 @@ export function FileUploadSuratMasuk({currentData, setCurrentData}:{currentData:
             
             setLoad(true);
             const result =  await actions.uploadFile(file,param);
-            console.log('upload surat masuk,', result)
+            
             setLoad(false);
             
             if(result.success){

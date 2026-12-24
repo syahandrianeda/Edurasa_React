@@ -7,7 +7,6 @@ import type { Route } from "./+types/app-siswa-layout";
 
 export function clientLoader({}:Route.ComponentProps){
     const page = getSessionApp();
-    // console.log('session:\r',page)
     if(!page){
             throw redirect('/');
     }

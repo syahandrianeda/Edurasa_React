@@ -26,13 +26,9 @@ export const CurrentMapelInActiveRombel = createSelector(
 
     ],
     (siswaCurrentRombel, mapel, mapelRombel,rombel)=>{
-        // const orm = new OrmMapel(mapel, mapelRombel,siswaCurrentRombel,rombel='1A');
-        // const test = orm.defaultMapelInActiveRombel();
-        // console.log('test orm', test);
-        // return orm.defaultMapelInActiveRombel();
-        // return new OrmMapel(mapel, mapelRombel,siswaCurrentRombel,rombel).defaultMapelInActiveRombel()
+        
         return new OrmMapelRefactored(mapel, mapelRombel,siswaCurrentRombel,rombel).defaultMapelInActiveRombel()
-        // return new OrmMapelRefactored(mapel, mapelRombel,siswaCurrentRombel,rombel).collectifMapelRaport()
+        
     }
 ) 
 

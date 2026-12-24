@@ -119,7 +119,7 @@ export async function readExcelWithMappedHeader<T = Record<string, any>>(
             const obj: Record<string, any> = {};
 
             Object.entries(columnKeyMap).forEach(([colIndex, key]) => {
-                console.log(key);
+                
               obj[key] = row[Number(colIndex)] ?? null;
             });
 

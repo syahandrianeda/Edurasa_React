@@ -53,8 +53,7 @@ export default function ButtonUpdateTglSPPD({nextState}:{nextState?:ModalState<D
                 {
                     loading: 'Mengupdate SPPD',
                     success: (response) => {
-                        // const data = response.data as SppdSheetType[];
-                        console.log('respons sppd', response)
+                        
                         const {success,data,detailResponse} = response;
                         if(detailResponse){
                             DispatchingResponseToStore(success,data as SppdSheetType[],detailResponse)

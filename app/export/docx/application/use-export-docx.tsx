@@ -31,7 +31,7 @@ export function useWordExport(options: UseWordExportOptions) {
         await new Promise(resolve => setTimeout(resolve, 50))
 
         const parsed = await parseRoot(element);
-        console.log('parsed Roote', parsed);
+        
         const doc = await mapToDocx(parsed, options.type)
 
         await exportDocx(doc, options?.fileName ?? "document.docx")

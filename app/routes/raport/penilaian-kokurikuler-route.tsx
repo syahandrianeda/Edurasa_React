@@ -63,7 +63,7 @@ export default function KokurikulerSettingRoute() {
     
     const dataKegiatan = dataRekap.find(s=>s.rombel === rombel);
     
-    console.log({dataPenilaianKokurikuler})
+    
    
     return(
         <PenilaianKokurikulerPage rombel={rombel ?? ''} dataKegiatan={dataKegiatan} dataPenilaianKokurikuler={dataPenilaianKokurikuler}/>

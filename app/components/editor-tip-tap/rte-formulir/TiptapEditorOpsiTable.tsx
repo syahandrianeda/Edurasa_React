@@ -195,12 +195,9 @@ export default function TiptapEditorOpsiTable({col, row, valueJson, onChangeJson
         editor.commands.setContent(cont);
         // editor.chain().focus().insertTable(cont).run();
     }, [editor])
-    // console.log('test di tiptap', col, row)
+    
     React.useEffect(()=>{
-        // console.log('di useEffect', col, row);
         const ts = createStringTableTiptap(row, col);
-        // editor.chain().focus().setContent(ts);
-        // editor.commands.setContent(ts);
         addTable(ts);
     },[row, col, addTable])
     

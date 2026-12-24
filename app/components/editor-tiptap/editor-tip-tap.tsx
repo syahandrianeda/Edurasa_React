@@ -24,7 +24,7 @@ export default function TipTapEditor({ value = "", onChange }: Props) {
                         try {
                             const svc = new UploadGambarSoalService();
                             const url = await svc.uploadFile(file, onProgress);
-                            console.log(url);
+                            
                             return url;
                         } catch (err) {
                             console.error("upload error", err);

@@ -32,7 +32,7 @@ export default function ButtonUpdateSuratMasuk(){
             }
             
         }
-        console.log('button Edit Surat Masuk', nextState)
+        
     return (
             <div className="flex w-full mt-2 gap-2">
 

@@ -67,7 +67,7 @@ export default function PrestasiSiswaRaportPage({rombel, semester, tapel, initia
             return;
         }
         const dto=  DtoNilaiPrestasi.arrayFromApp(data);
-        console.log({data, dto})
+        
         const request = api.update({data:dto, rombel, schema:schemaNilaiRaport}).then(async respon=>{
             if(!respon.success){
                 throw new Error('Gagal mengupdate data, '+ respon?.message);

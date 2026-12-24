@@ -119,6 +119,6 @@ export function helperCreateTypeNumberFormatSpreadsheetFromStore(
         //         return paramLanjutan;
         // }
         
-            console.log({tipe_assesmen,jenjang, paramLanjutan, objekKosong})
+            
     return objekKosong ? { ...objekKosong, ...paramLanjutan } : paramLanjutan;
 }

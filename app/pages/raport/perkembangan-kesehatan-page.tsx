@@ -42,7 +42,7 @@ export default function PerkembanganKesehatanPage({data, rombel}:Props){
                 loading:'Sedang mengupdate riwayat kesehatan',
                 success:(dataRespon)=>{
                     if(!dataRespon.success){
-                        console.log({dataRespon})
+                        
                         return 'Gagal mengupdate data, lihat pesan error di console'
                     }
                     const {success, data, detailResponse} = dataRespon;

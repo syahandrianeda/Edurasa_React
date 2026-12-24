@@ -8,7 +8,7 @@ import { AnalisisInstrumenView } from "./analisis-instrumen/AnalisisInstrumenVie
 export default function AnalisisInstrumenModal ({data}:{data:TagihanHasDataResponse}){
     const exportRef = useExportTarget('print-area-modal') as React.Ref<HTMLDivElement>;;
     const service = AnalisisInstrumenService.analyze(data);
-    console.log({service})
+    
     return (
         <>
         <div className="bg-linear-to-tr from-sky-500 to-purple-300 w-full md:h-[calc(100vh-11rem)] py-4 px-2  overflow-y-auto scrol-h-custom">

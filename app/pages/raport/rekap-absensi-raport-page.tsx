@@ -75,7 +75,7 @@ export default function RekapAbsensiRaportPage({absenEdura, absenRaportSiap, rom
         }
         const dto = DtoRekapAbsenRaport.arrayFromPengolahanNilaiRaport(data);
         const param = {data:dto, rombel, schema:schemaNilaiRaport}
-        console.log({dto});
+        
         const request = actions.update(param).then(async dataRespon=>{
             if(!dataRespon.success){
                 throw new Error ('Gagal menghasilkan respon, | ' + dataRespon.message)

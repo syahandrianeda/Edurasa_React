@@ -12,17 +12,14 @@ export default function BtnSaveSettingMapel({data}:{data:any}){
     const {state, actions} = useSebaranJadwalCrud();
     const dispatch = useAppDispatch();
     const onClikButton = async ()=>{
-        // const dto = DtoSettingJadwalMapel.toSheet(data);
         const dto = DtoJadwalPelajaranTable.sebararanMapelToSheet(data);
-        console.log('save jadwal app', data, dto);
+        
         dispatch(setloadedApi({
                     loaded:true, name:'loaded_animation'
                 }));
         const respon = await actions.update(dto);
         if(respon.success){
             const raw = respon.data as jadwalMapelAccordTable[];
-            console.log({raw})
-            // dispatch(setDataJadwalPelajaran(raw as jadwalMapelAccordTable[]));
             dispatch(upsertDataJadwalPelajaran(raw as jadwalMapelAccordTable[]));
             ShowToasterSuccess('Berhasil diupdate');
         }else{

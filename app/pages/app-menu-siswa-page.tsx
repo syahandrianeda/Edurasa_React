@@ -15,16 +15,7 @@ export default function AppMenuSiswaPage() {
     const MenuPermission                = PermissionMenu(user?.permission ??[], DataMenu);
     const ormAbsen                      = useAppSelector(OrmAbsensiSelector);
     const {actions:modalActions}        = useModal();
-    // const ts = useAppSelector(s=>s.absensiSiswa.dataAbsensi);
-    // console.log('state Redux ts', ts)
-    /**
-      const kehadiranSiswaHariIni = useMemo(()=>{
-             
-             return ormAbsen.dataAbsenToDay(value?.bulan||new Date(),isSabtuLibur).filter(s=>s.status === 'aktif');
-             
-         },[ormAbsen, value?.bulan, isSabtuLibur,rombel]);
-     */
-    // console.log(ormAbsen?.dataAbsenToDay(new Date(),false))
+    
     return(
         <>
             <div className="flex flex-col items-center dark:text-black backdrop-blur-lg shadow-lg inset-14 ring-0 border-0 outline-0 py-4 justify-center my-0 md:my-2 mx-auto md:h-[calc(100vh-5rem)] rounded-4xl overflow-y-scroll scrol-h-custom">

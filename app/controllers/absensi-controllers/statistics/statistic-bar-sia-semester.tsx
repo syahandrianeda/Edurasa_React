@@ -27,7 +27,7 @@ export default function StatisticBarSIAChartSemester({
                     labels: {
                         generateLabels: (chart: Chart<"bar">) => {
                             const { data } = chart;
-                            console.log(data.datasets.map(m=>m.backgroundColor))
+                            
                             if (data.labels && data.datasets.length) {
                                 return [
                                     {

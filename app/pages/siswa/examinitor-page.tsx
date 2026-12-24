@@ -80,7 +80,7 @@ export default function ExaminatorPage({data}:{data:TagihanHasDataResponse}){
         const pesan = confirm('Ananda yakin?')
         if(!pesan) return;
         // const dataParam = dataRespon.sort((a,b)=>a.index-b.index)
-        console.log({dataRespon, data, user, start})
+        
         const instan = new BuildParanResponTagihanSiswa(dataRespon, data, user!, start).build();
         const param = instan.dataNilaiSiswa;
         if(!param) return;

@@ -261,7 +261,7 @@ export default function OlahDeskripsiRaportPage({siswa, rombel, raportAsal, rapo
                 loading:'Sedang mengupdate deskripsi mapel '+ mapel?.nama_mapel,
                 success:(dataRespon)=>{
                     if(!dataRespon.success){
-                        console.log({dataRespon})
+                        
                         return 'Gagal mengupdate data, lihat pesan error di console'
                     }
                     const {success, data, detailResponse} = dataRespon;

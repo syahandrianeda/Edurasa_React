@@ -131,7 +131,7 @@ export default class InitNeededSliceStore{
             this.state.kaldik.loaded && 
             this.state.absensiSiswa.dataAbsensi.find(s=>s.nama_rombel === rombel)
         ) return;
-        console.log('state', this.state.kaldik, this.state.absensiSiswa)
+        
         this.store.dispatch(setloadedApi({
                 loaded:true,name:'loaded_animation'
             }));

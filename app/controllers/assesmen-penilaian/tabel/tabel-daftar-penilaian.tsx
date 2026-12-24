@@ -9,7 +9,7 @@ import TriggerEditRespon from "../triggers/trigger-edit-respon";
 export default function TableDaftarTagihanPenilaian({instanceClass}:{instanceClass?: TagihanPenilaianClass}){ 
     const dataTagihan = instanceClass ? instanceClass?.dataTagihanHasResponse ?? []:[];
     const {actions} = useModal()
-    // console.log({dataTagihan});
+    
     return (
         <TableWithScrolling className="text-[10px]">
             <thead>

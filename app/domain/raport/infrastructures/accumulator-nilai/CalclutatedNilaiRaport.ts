@@ -95,13 +95,8 @@ export class CalclutatedNilaiRaport{
             dataMapelWithNilaiRaportSiswa.push(objCurrentMapel);
         }
         this.dataRaport = dataMapelWithNilaiRaportSiswa;
-        console.log({
-            // kodeMapel: this.koleksiKodeMapelRaport, 
-            // mapelUmum: [...kodeUmumMapel.values()],
-            dataMapelWithNilaiRaportSiswa,
-            // resultMapper,
-            // mapperMapelSiswaResponSheetKd 
-        })
+        
+        
 
         return this;
     }

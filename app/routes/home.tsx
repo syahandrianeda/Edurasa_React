@@ -19,11 +19,7 @@ export default function Home({
   params,
   matches,
 }: Route.ComponentProps){
-    // console.log('loaderData',loaderData,
-    //   '\nactionData:\n',actionData, 
-    //   '\nparams:\n',params, 
-    //   '\nmatch\n', matches
-    // );
+  
     
     
   return <HomePage />;

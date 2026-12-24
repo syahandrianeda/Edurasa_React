@@ -141,7 +141,7 @@ export default function EditPublikasiInstrumenTagihan(){
             const dto = DtoTagihanHasDataResponse.fromTagihanHasDataResponseToPublikasiSheetType(currentData)
             const isValid = validationTagihanHasDataResponse(currentData);
             if(!isValid.isValid){
-                console.log({currentData, dto, isValid})
+                
                 alert(isValid.message?.join('\r\n'));
                 return;
             }
@@ -170,7 +170,7 @@ export default function EditPublikasiInstrumenTagihan(){
             )
                     
         }
-        console.log({dataKelas, currentData})
+        
     return (
         <fieldset disabled={state.isSubmitting}>
             <WrapperContent className="grid md:grid-cols-2 grid-cols-1 gap-2 w-full text-sm">

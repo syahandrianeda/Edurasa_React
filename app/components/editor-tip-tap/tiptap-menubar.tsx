@@ -27,7 +27,7 @@ interface MenuBarTiptapProps {
 
 export default function MenuBarTiptap({ editor }: MenuBarTiptapProps ) {
     const {opsiToolbar, editorStateData} = createOptionsToggleMenuTiptap(editor);
-    console.log('opsiToolbar', editorStateData);
+    
     return (
         <div className="flex space-x-1 px-2 justify-center items-stretch">
             <ToggleToolbarGroup optionsMenu={opsiToolbar}/>

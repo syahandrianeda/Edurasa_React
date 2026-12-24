@@ -130,8 +130,7 @@ export default class EnsurLoadedApiService implements EnsureLoadedApiServiceInte
          */
 
         const cachedData = await db.getAll();
-        // console.log({cachedData})
-
+        
         /**
          * ======================================================
          * FORMAT RESPONSE
@@ -151,7 +150,7 @@ export default class EnsurLoadedApiService implements EnsureLoadedApiServiceInte
             source:'indexDB'
                 });
                 }
-        // console.log({result})
+        
 
         return result;
     }

@@ -61,9 +61,8 @@ export const HeaderNilaiRaportCurrentRombel = createSelector(
     (dto, rombel)=>{
         if(!dto || dto.length === 0 || !rombel) return ;
         const jenjang = getNumberFromString(rombel);
-        // const dataNilai =  dto.filter(s=>s.jenjang === jenjang).flatMap(m=>m.data.filter(s=>s.rombel === rombel))
         const dataIni =  dto.find(s=>s.jenjang === jenjang);//?.objKosong
-        console.log({dataIni})
+        
         return dto.find(s=>s.jenjang === jenjang)?.objKosong
     }
 )
@@ -78,9 +77,6 @@ export const headerEkskulCurrentRombel = createSelector(
         // const mapperNo = new Map<number, string[]>()
         for(const key of Object.keys(data)){
             if(key.includes('EKSKUL_')){
-                console.log({key})
-                const noUrut = getNumberFromString(key);
-                // const currentMapper = getOrCreateMap(mapperNo, noUrut, ()=>([]));
                 
                 result[key as keyof EkstrukurikulerBukuIndukType] = ''
 
@@ -90,18 +86,5 @@ export const headerEkskulCurrentRombel = createSelector(
             return result;
         }
         return
-        // [...mapperNo.entries()].forEach(([no, key])=>{
-        //      const keyName = `EKSKUL_${no}_NAMA` as keyof EkstrukurikulerBukuIndukType;
-        //     const keyNilai = `EKSKUL_${no}_NILAI` as keyof EkstrukurikulerBukuIndukType;
-        //     const keyKeterangan = `EKSKUL_${no}_KETERANGAN`as keyof EkstrukurikulerBukuIndukType;
-        //     result.push(
-        //         {
-        //             [keyName]:'',
-        //             [keyNilai]:'',
-        //             [keyKeterangan]:''
-        //         }
-        //     )
-        // })
-        // return result
     }
 )

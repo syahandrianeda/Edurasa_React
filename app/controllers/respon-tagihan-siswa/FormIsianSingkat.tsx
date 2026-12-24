@@ -20,9 +20,7 @@ export function FormIsianSingkat({ data, no_prefix, dataRespon, handleChange }: 
         // const respon = await UploadImageServiceCommon(file);
         
          const svc = new UploadGambarSoalService();
-                // const url = await svc.uploadFile(file, onProgress,opt);
-                // console.log({url})
-                // return url;
+         
         toast.promise(
             // UploadImageServiceCommon(file),
             svc.uploadFile(file),

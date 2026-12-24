@@ -84,19 +84,6 @@ export default class KategoriTagihanMapperBuilder{
             }
         };
 
-        console.log({flatingMap, data, koleksi:[...mapperKoleksiTagihan.entries()].map(([type,dataPublikasi])=>({
-                                                    type, 
-                                                    dataPublikasi:[...dataPublikasi.mapperDetailPublikasi.values()].map(pub=>({
-                                                                publikasi:pub.detailPublikasi, 
-                                                                responSiswa: [...pub.mapperResponSiswa.values()].map(m=>({
-                                                                    dataResponSiswa: m.dataResponSiswa,
-                                                                    refrensiAtp: [...m.mapperRefrensiAtp.entries()].map(([atp, tabResponAtp])=>({atp, detail:[...tabResponAtp.dataRefrensi]}))
-
-                                                                }))
-                                                            })
-                                                        )})
-                                                    )});
-        
         /**
          * butuh Data dengan format/struktur:
          * {

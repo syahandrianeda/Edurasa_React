@@ -16,12 +16,11 @@ export default function PgTunggalModal({
     const [valueJson, setValueJson] = useState<JSONContent>(valueJsonParent);
     
     const html = useMemo(()=>{
-        console.log('memo valueJson', valueJson, valueJsonParent)
+
         return HtmlRenderer({document:valueJson})
     },[valueJson]);
 
     useEffect(()=>{
-        console.log('efek dari tiptap',{html})
         onChangeValueJsonItem(index, html)
     },[html, onChangeValueJsonItem])
 

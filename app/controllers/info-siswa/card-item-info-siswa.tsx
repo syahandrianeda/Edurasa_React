@@ -17,8 +17,7 @@ type Props = {
 export default function CardInfoItemSiswa({id, data, panggilModal, countdown, hasAbsen}:Props){
     /** statusnya belum dikerjakan */
 
-        const hasResponsed = useMemo(()=> data.data_respons.find(s=>s.siswa_id === id && data.idbaris === s.publikasi_id),[]);
-        // console.log(hasResponsed);
+    const hasResponsed = useMemo(()=> data.data_respons.find(s=>s.siswa_id === id && data.idbaris === s.publikasi_id),[]);
     
     return (
         <div className="flex flex-col gap-1 justify-between min-h-24 mb-4 border-b-2 border-dashed border-sky-800 pb-2">

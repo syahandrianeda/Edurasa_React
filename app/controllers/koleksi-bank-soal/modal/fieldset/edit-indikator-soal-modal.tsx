@@ -57,7 +57,7 @@ export default function Editindikator_soalModal(){
         const onChangeInput = useCallback(
             (value: string) => {
                 const firstMatch = matcher.find(value);
-                console.log({firstMatch})
+                
                 setCurrentData(draft=>{
                     draft.indikator_soal = value;
                     draft.lk= firstMatch?.LK ?? "LK1",

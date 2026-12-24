@@ -48,7 +48,7 @@ export interface ImageNodeExcel {
     }
   }
 
-// console.log("Final base64 length:", base64Data.length);
+
   return {
     type: "image-excel",
     data: base64Data,
@@ -68,7 +68,7 @@ async function convertImageToBase64(url: string): Promise<string> {
 
     reader.onloadend = () => {
       const result = reader.result as string;
-      // console.log(result);
+      
       resolve(result); // remove prefix
     };
 

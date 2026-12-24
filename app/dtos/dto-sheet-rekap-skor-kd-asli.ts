@@ -32,7 +32,7 @@ export default class DTOSheetRekapSkorKdAsli{
                    const skor          = data[key]===""?null:Number(data[key]);
                    const kategoriAssesmen = new SwitchKategoriTagihan(jenisTagihan).kategori;
                    const kolomKey = key;
-                //    console.log({key, splitKey})
+                
                 if(atp_id !== 0){
                     result.push({
                         kolomKey,

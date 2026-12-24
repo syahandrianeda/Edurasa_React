@@ -49,8 +49,7 @@ export default function EditPublikasiPaketSoal(){
     const koleksiRombel = useMemo(()=>DataRombelUI.filter(s=>s.active && s.jenjang === jenjang),[jenjang, DataRombelUI])
     const koleksiSiswaUI = useMemo(()=>siswa.filter(s=>s.jenjang === jenjang && dataKelas.includes(s.nama_rombel)),[dataKelas, jenjang]);
     const koleksiListTagihan = useMemo(()=>ListJenisTagihan.filter(s=>s.kelas.includes(jenjang) && s.semester.includes(semester as number)),[jenjang, semester]);
-    // const disabledEditStartTime = useMemo(()=> startTime.getTime() < new Date().getTime(),[startTime])
-    // console.log({disabledEditStartTime})
+    
 
     const onSelectTarget = useCallback((v:TypePaketSoal)=>{
         setTargetPaket(v);
@@ -79,7 +78,7 @@ export default function EditPublikasiPaketSoal(){
             setDataKelas([value]);
         };
     const onChangeJenisTagihan = (v:string)=>{
-        console.log(v)
+        
         setCurrentData(draft=>{
             draft.jenis_tagihan = v
         })
@@ -112,10 +111,12 @@ export default function EditPublikasiPaketSoal(){
         targetPaket,
         namaPublikasi
     ])
-    console.log({dataKelas})
+    
+    
     const onSubmit = useCallback(()=>{
-        console.log(currentData.jenis_tagihan) 
+        
         const dto = DtoPublikasiPaketStatic.fromAppValidationToSheet(currentData)
+        
         toast.promise(
             post.update(dto),
             {

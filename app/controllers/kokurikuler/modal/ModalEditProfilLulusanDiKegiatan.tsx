@@ -203,8 +203,7 @@ export default function ModalEditProfilLulusanDiKegiatan(){
 
         const arrayBaruParam = arrayObjekDataKokurikulerLama.concat(arrayObjekBaru);
         const dto = DtoKokurikulerData.arrayFromAppToSheet(arrayBaruParam)
-        console.log({arrayBaruParam,dto})
-        // console.log({dataOlah, dataChangeByCurrentUser, itemKegiatan, subtema, dataBaruEdited,dataLamaEdited});
+        
         const requeset = api.update({data:dto, schema:schemaDataKokurikulerSheet}).then(async(dataRespon)=>{
             if(!dataRespon.success){
                 throw new Error('Gagal mengupdate data, '+ dataRespon?.message)

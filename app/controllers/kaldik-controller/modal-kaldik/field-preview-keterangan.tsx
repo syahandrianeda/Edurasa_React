@@ -7,10 +7,7 @@ import { getLabelTanggalBetweenDate } from "~/lib/date-helper";
 import type { keteranganLabelKaldik } from "~/domain/kaldik/type-output-kaldik";
 
 export default function FieldKeteranganKaldik({date}:{date:Date}){
-    // console.log('date di FieldKeteranganKaldik', date);
-    //  console.log("=== RENDER FieldKeteranganKaldik ===");
-    // console.log("date =", date);
-    // console.trace();
+    
         const dataKaldik = useAppSelector(instanceOfKaldik);
         const {currentData} = useFormEdura<KaldikType>();
         const [firstKeterangan, setFirstKeterangan] = useState(currentData.keterangan);

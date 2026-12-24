@@ -103,7 +103,7 @@ export default class OrmMapelRefactored {
                         data.penganut as Agama)
                     
                 }));
-                // console.log({data,koleksiMapel} )
+
             });
 
         // 2. Mapel Umum Kurmer

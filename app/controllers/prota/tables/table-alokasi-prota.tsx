@@ -147,7 +147,7 @@ export default function TableAlokasiWaktuProta({prota}:{prota:DataAtpAsProtaEdit
         
         dispatch(setloadedApi({ loaded: true, name:'loaded_animation' }));
         const respon = await actions.update(dataToSend);
-        console.log('prota respon',respon)
+        
         if (respon.success) {
             const raw = respon.data as protaSheet[];
             dispatch(setDataProta(raw));

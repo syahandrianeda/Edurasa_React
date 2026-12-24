@@ -20,7 +20,7 @@ export default function KokurikulerEraportPage({rombel, dataKegiatan, dataPenila
     const namaOpsi = dataKegiatan?.data.flatMap(p=>p.dataSubTema.flatMap(q=>q.data_jenis_kegiatan.flatMap(r=>r.data_kegiatan))) ?? [];
     const [selectedKegiatan, setSelectedKegiatan] = useState<DataKegiatanPadaJenisKegiatan|null>(namaOpsi.at(0)||null);
         
-    console.log({dataPenilaianKokurikuler, selectedKegiatan})    
+      
     return (
         <div className="p-1 relative">
             <PetunjukImportTpERaport/>

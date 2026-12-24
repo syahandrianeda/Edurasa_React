@@ -28,7 +28,7 @@ export default function SendTpCreate({data}:{ data:OrmFaseKurikulumType}){
             faseName:data.fase_name
         }
         
-        console.log('data TP yang dikirim', dataFase)
+        
         
         const respon  = await actions.update(dataFase);
                 

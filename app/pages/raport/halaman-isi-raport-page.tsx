@@ -45,7 +45,7 @@ export default function HalamanIsiRaportPage(){
         const buildData = HalamanIsiRapotBuilder.build(nilaiRaport,mapelRombel.data, dataSiswa, raportKokurikuler);
         setDataRaport(buildData.at(0)?? null);
     }, [setDataRaport, nilaiRaport,mapelRombel.data, dataSiswa])
-    console.log({dataRaport})
+    
     return (
         <>
             <div ref={exportRef}  className="flex flex-col gap-1 mb-5 print:block">

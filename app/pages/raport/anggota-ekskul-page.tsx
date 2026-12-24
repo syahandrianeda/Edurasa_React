@@ -45,7 +45,7 @@ export default function AnggotaEkstrakurikulerPage({initialDataEkskul, options, 
         }
         
         // const dto = DtoNilaiEkskul.arrayFromEkstrakurikulerDataToSheet(data);
-        console.log('onSubmit', {headerEkskulSheet, data})
+        
         const dto = DtoNilaiEkskul.arrayFromOahEkskulToSheet(data, headerEkskulSheet);
        
         toast.promise(

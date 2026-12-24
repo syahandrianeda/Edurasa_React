@@ -22,10 +22,7 @@ function WrapPreviewMultipleKaldik(){
     const dateBefore = new Date(currentData.start_tgl.getFullYear(), currentData.start_tgl.getMonth()-1,1);
     const isTwoMonth = currentData.end_tgl.getMonth() - currentData.start_tgl.getMonth();
     const dateNext = new Date(currentData.start_tgl.getFullYear(), currentData.start_tgl.getMonth()+1,1);
-console.log("wrap", {
-    start: currentData.start_tgl,
-    end: currentData.end_tgl,
-});
+
     return (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-2 bg-linear-to-tl from-sky-400 to-sky-300">
             <div className="md:flex hidden border rounded justify-between items-center md:flex-col px-2 py-3">

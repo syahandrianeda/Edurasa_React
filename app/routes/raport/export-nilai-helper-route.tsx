@@ -55,7 +55,7 @@ export default function ExportNilaiERaportRoute() {
     const dataNilaiSelector = useAppSelector(eRaportNilaiKompetensiSelector);
     const mapelRaport = useAppSelector(MapelRaportCurrentRombel);
     const rombel = useAppSelector(st=>st.fokusRombel.value) ?? ''
-    // console.log({dataNilai})
+    
     const dataNilai= dataNilaiSelector.filter(s=>s.rombel === rombel);
     return(
         <NilaiERaportPage dataNilai={dataNilai} data={data} mapelRombel={mapelRaport.data ?? []} rombel={rombel ?? ''}/>

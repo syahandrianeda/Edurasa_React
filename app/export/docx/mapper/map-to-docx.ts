@@ -54,12 +54,12 @@ export async function mapToDocx(parsed: any[], type:'portrait'|'landscape') {
                     return new TableRow({
                         
                         children: row.cells.map((cell: any) =>{
-                            // console.log('cell children', Array.isArray(cell.children), cell.children.length, cell.children)
+                            
                             const dataChildren: ParagraphChild[] = []
                             cell.children.forEach((element:TableCellContent) => {
                                 
                                 if(element.type === 'image'){
-                                    // console.log('imgData', element.data)
+
                                     const imeg = new ImageRun({
                                         type:'png',
                                         data: new Uint8Array(element.data),

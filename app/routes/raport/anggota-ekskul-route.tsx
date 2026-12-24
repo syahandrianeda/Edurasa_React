@@ -73,7 +73,7 @@ export default function ERaportHelperRoute() {
         }
     });
     
-    console.log({headerEkskulSheet, headerSheet})
+    
     return(
         <AnggotaEkstrakurikulerPage headerEkskulSheet={headerEkskulSheet} initialDataEkskul={initialDataEkskul} options={DataEkskulApp} rombel={rombel ?? ''}/>
     )

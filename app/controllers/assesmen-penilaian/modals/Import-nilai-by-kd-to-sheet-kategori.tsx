@@ -56,7 +56,7 @@ export default function ImportNilaiByKdToSheetKategori(){
     
     const [dataUi, setDataUi] = React.useState<TemplateImportSkorToKd[]>(dataSkorKd);
     const dataStor = getStoreKategoriAssesmenResource(currentData.tipe_assesmen, jenjang )
-    console.log({dataUi, currentData, dataStor})
+    
     
     const callBackImport = (data:any[])=>{
         const convert = ConverterDataImportToTemplateSkorUI.convert(data as unknown as SkorKdFromImportExcelType[], currentData);
@@ -67,7 +67,7 @@ export default function ImportNilaiByKdToSheetKategori(){
         const konfirmasi = confirm('Anda yakin?');
         if(!konfirmasi) return;
         const param = ParameterServiceSkorKdImportBuilder.build(dataUi, jenjang, currentData)
-        console.log({param, dataUi,currentData})
+        
         toast.promise(
             api.update(param), {
                 loading:'Sedang mengimport data ke server',

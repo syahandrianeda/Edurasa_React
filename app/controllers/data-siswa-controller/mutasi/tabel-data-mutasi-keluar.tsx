@@ -207,7 +207,7 @@ function BodyKeluar({
     const tglMasukEnd = new Date(tahun+1, 5, 30);
     const start = getParseDateYYYYMMMDD(tglMasukStart);
     const end = getParseDateYYYYMMMDD(tglMasukEnd);
-    console.log('data Siswa', siswaktifRombel, end, start);
+    
     return siswaktifRombel.filter((siswa) => {
         const d = getParseDateYYYYMMMDD(new Date(siswa.keluar_tgl));
         if(siswa.keluar_tgl === null){

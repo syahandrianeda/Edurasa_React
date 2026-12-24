@@ -54,7 +54,7 @@ export default function ValidasiDataSiswaRoute() {
     const rombel = useAppSelector(state=>state.fokusRombel.value);
     
     
-    console.log({initialDataSiswa, dapodik})
+    
     
     return(
         <ValidasiDataSiswaRaportPage rombel={rombel ??''} dataDapodik={dapodik} dataSiswa={initialDataSiswa}/>

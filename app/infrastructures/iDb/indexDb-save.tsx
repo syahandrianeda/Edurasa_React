@@ -23,10 +23,10 @@ export default async function SaveResponseToIndexedDB(
 
 //     return;
 //   }
-    console.log(tab)
+    
   if (tab === namaTab("kalender")) {
     const repo = new IndDbKaldikRepository();
-    console.log({tab})
+    
     await repo.saveBulk(
       response.data as KaldikSheetType[]
     );

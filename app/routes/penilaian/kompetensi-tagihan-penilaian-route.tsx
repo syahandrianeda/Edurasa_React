@@ -51,8 +51,7 @@ export function clientLoader({}:Route.ComponentProps){
 export default function KompetensiTagihanRoute() {
     const instancPaketSoal = useAppSelector(InstanceDataTagihanPenilaianSector)
     const data = instancPaketSoal?.dataCountInstrumenSoalTiapAtpInPublikasiPaket;
-    // instancPaketSoal?.buildKategoriTagihanMapper()
-    // console.log({data})
+    
     return(
         <div className="p-1">
             <h3 className="text-2xl font-extrabold text-center">Daftar Kompetensi yang diukur dalam penilaian di Kelas {instancPaketSoal?.rombel}</h3>

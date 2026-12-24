@@ -26,7 +26,7 @@ export default function UbahKunciJawabanDiKoreksian({ dataSoal , setOpen}: { dat
     };
 
     const onSubmit = () => {
-        console.log('idbaris banksoal', dataSoal.idbaris);
+        
         const jsonAlatJawab = dataSoal.json_alat_jawab;
         const valid = jsonAlatJawab?.valid as number[];
 

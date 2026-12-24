@@ -51,7 +51,7 @@ export default function LoginSiswa() {
             value,
         };
 
-        console.log("Parameter login:", params);
+        
 
         setMessage("");
 
@@ -63,7 +63,7 @@ export default function LoginSiswa() {
                 loading: "Sedang mencoba login",
 
                 success: (respon) => {
-                    console.log("Response login:", respon);
+                    
 
                     if (
                         respon.success &&

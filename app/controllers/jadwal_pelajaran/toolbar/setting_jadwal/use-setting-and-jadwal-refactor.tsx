@@ -139,7 +139,7 @@ export function useSettingAndJadwalRefactor(
     // 1. Reset dropdown menjadi kosong kembali
     if(user?.roles === "Guru Mapel"){
       const mapelGMP = opsiDropdown.find(s=>s.kode === user?.kode_mapel_ampu);
-      console.log('cek user di effex', user, mapelGMP)
+      
       if(mapelGMP) {
         setSelectedItem(mapelGMP); 
         setDisableDropdown(true)

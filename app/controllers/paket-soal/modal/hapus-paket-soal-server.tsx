@@ -24,7 +24,7 @@ export default function HapusPaketSoalServer({InstanceDataKisikisi}:{InstanceDat
     
 
     const HapusPaketSoal = ()=>{
-       console.log('akan menghapus id', setting?.idbaris ?? 0);
+       
        const idbaris=setting?.idbaris ?? 0
        const param = {idbaris, status:'hapus'};
 

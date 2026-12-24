@@ -50,7 +50,7 @@ export default function FormulirDokumenSerahTerimaDokumen(){
             alert(checked.message);
             return;
         }
-        console.log({serahTerimaDokumen})
+        
         const dto = DtoSerahTerimaDokumen.fromAppToSheet(serahTerimaDokumen)
         toast.promise(
             post.update(dto),
@@ -69,7 +69,7 @@ export default function FormulirDokumenSerahTerimaDokumen(){
     }
     const onPreview = ()=>{
         const checked = isValidInputSerahTerimaDokumen(serahTerimaDokumen)
-        console.log({serahTerimaDokumen})
+        
         if(!checked.isValid){
             alert(checked.message);
             return;

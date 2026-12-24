@@ -17,7 +17,7 @@ export default async function InsertImage(urlGambar:string|File,editor:Editor){
     
     
     const verifyUrl =  await  resolveImageSource(urlGambar);
-    console.log('verifyUrl', verifyUrl)
+    
     if(verifyUrl.isImage && verifyUrl.type === 'image-url'){
         const url = verifyUrl.value as string;
         if(url){
@@ -33,13 +33,10 @@ export default async function InsertImage(urlGambar:string|File,editor:Editor){
         return;
     }
     if(verifyUrl.type === 'file'){
-        console.log('isFile', verifyUrl.value);
+        
         void handleFile(verifyUrl.value as File, editor);
     }
-        
-    // const dataUrl = extractDataUrlFromHtmlOrText(urlGambar);
-    console.log(urlGambar);
-    console.log('verifyUrl cek', verifyUrl)
+    
 }
 
 async function handleFile(file: File, Editorview:Editor){
@@ -127,7 +124,7 @@ async function UploadImageService(file: File, onProgress?: (p: number) => void){
     try {
         const svc = new UploadGambarSoalService();
         const url = await svc.uploadFile(file, onProgress);
-        console.log(url);
+        
         return url;
     } catch (err) {
         console.error("upload error", err);

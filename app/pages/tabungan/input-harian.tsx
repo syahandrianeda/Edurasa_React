@@ -55,7 +55,7 @@ export default function InputHarianTabungan(){
     },[
         value
     ])
-    console.log({tabungan})
+    
     const tabunganServer = useMemo(()=>tabungan.filter(s=>isSameDay(s.time_stamp, value?.extra?.currentTgalInput ??new Date()) && s.status === ""), [tabungan, value, value?.extra?.currentTgalInput]);
 
     const handleInputKeterangan = (e:React.ChangeEvent<HTMLInputElement>)=>{
@@ -136,7 +136,7 @@ export default function InputHarianTabungan(){
 
         setNominal(undefined);
 
-        // console.log(tabunganItem, tabungan);
+        
     }
 
     return (

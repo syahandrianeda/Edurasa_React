@@ -20,11 +20,8 @@ export function KoreksiIsianSingkat({template, handleUpdate}:{template:TemplateK
             // const respon = await UploadImageServiceCommon(file);
             
              const svc = new UploadGambarSoalService();
-                    // const url = await svc.uploadFile(file, onProgress,opt);
-                    // console.log({url})
-                    // return url;
-            toast.promise(
-                // UploadImageServiceCommon(file),
+
+             toast.promise(
                 svc.uploadFile(file),
                 {
                     loading: `Sedang mengupload gambar  ${bentuk_soal} No. ${no_prefix}`,

@@ -13,7 +13,7 @@ export default function BtnSaveSettingJadwal({data}:{data:settingJadwalApp}){
     const dispatch = useAppDispatch();
     const onClikButton = async ()=>{
         const dto = DtoSettingJadwalMapel.toSheet(data);
-        console.log('save setting jadwal app', data, '\r\n dto to sheet', dto);
+
         dispatch(setloadedApi({
             loaded:true, name:'loaded_animation'
         }));

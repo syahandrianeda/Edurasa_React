@@ -36,11 +36,9 @@ export default function RiwayatTempatTugasPage() {
             },
             body: new URLSearchParams(p),
         });
-        console.log('Response from AppScript:', response);
-        const data = await response.json();
-        console.log('Data from AppScript:', data);
         
-        console.log('AppScript instance:', AppScript);
+        const data = await response.json();
+        
         setActive(false);
     }
     return(

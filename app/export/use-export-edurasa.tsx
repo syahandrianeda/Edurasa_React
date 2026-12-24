@@ -137,7 +137,7 @@ const buildWordHtml = (
     let styles:string = "";
         let linklink = "";
         const allCss =  document.styleSheets;
-        console.log('allCss', allCss)
+        
         for(let i = 0 ; i < allCss.length ; i++){
         
                 let lnk = allCss[i].href;

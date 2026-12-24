@@ -6,7 +6,7 @@ import PratinjauItemSoalModal from "~/controllers/koleksi-bank-soal/views/pratin
 import type { BankSoalAppType } from "~/types/bank-soal/bank-soal-type";
 
 export default function PreviewModalItemSoal({state, actions}:{state:ModalState<BankSoalAppType>, actions:ModalActions<BankSoalAppType>}){
-    console.log(state.payload)
+    
     return (
         <>
         <div className="p-2 border editor-document h-[calc(100vh-11rem)] border-black overflow-y-scroll scrol-h-custom">

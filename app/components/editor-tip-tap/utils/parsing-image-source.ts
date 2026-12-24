@@ -130,38 +130,7 @@ export async function verifyImageUrl(
     }
 
 }
-/** helper 
- * contoh penggunaan:
- * ```
- * const source = await resolveImageSource(value);
 
-switch (source.type) {
-
-    case "file":
-        console.log("Upload file");
-        break;
-
-    case "base64":
-        console.log("Base64");
-        break;
-
-    case "blob":
-        console.log("Blob URL");
-        break;
-
-    case "image-url":
-        console.log("Verified image URL");
-        break;
-
-    case "url":
-        console.log("Valid URL tetapi bukan gambar");
-        break;
-
-    default:
-        console.log("Unknown");
-}
- * ```
-*/
 export async function resolveImageSource(
     value: unknown,
 ): Promise<ImageSourceInfo> {

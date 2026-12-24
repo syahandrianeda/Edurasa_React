@@ -36,7 +36,7 @@ export default class KategoriTagihanRaportBuilder{
      */
     static build(data:TagihanHasDataResponse[]):KategoriTagihanHasManyResponSiswaType[]{
          const {mapperKategoriTagihanPerAtpSkor, mapperStrukturKurikulum} = MapperTagihanHasDataRespon(data);
-        //  console.log({mapperKategoriTagihanPerAtpSkor,mapperStrukturKurikulum});
+
          const koleksiAtpInMapel:RekapAtpInKoleksiMapelOnRespoonseTiapKategoriTagihan[] = [...mapperStrukturKurikulum.values()].map(mapel=>{
                 const {dataCpMapper} = mapel
                 const collection_Cp:StrukturCpType[] = [];

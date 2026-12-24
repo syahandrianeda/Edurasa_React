@@ -59,7 +59,7 @@ export const ResizableImage = Image.extend({
         style: {
             default: "",
             parseHTML: (element) => {
-                console.log('style resize', element.getAttribute("style"));
+                
                 const styleAttr = element.getAttribute("style") || "";
                 const widthAttr = element.getAttribute("width");
                 const heightAttr = element.getAttribute("height");

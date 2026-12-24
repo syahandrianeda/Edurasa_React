@@ -30,10 +30,7 @@ export default class ConverterDataImportToTemplateSkorUI{
                 }
               }
               ).reduce((a,b)=>({...a,...b}));
-              // console.log(item)
-              if(!item){
-                console.log('item excpet', item)
-              }
+              
               const detailSkor:DetailSkorKdSource[]= Object.keys(data).map(key=>{
                       // const skorRespon = skorKdSheet.find(s=>s.siswa_id === siswa_id )?.dataSkorTemplateImport?.skor ?? null
                       

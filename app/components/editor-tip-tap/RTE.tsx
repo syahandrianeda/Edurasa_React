@@ -23,7 +23,7 @@ export default function RteTiptap(){
             },
             immediatelyRender: true,
         })
-        console.log('editor state', editor.getJSON())
+        
     return (
         <div className="border border-slate-400 bg-slate-300 rounded-md p-0 w-full">
             <MenuBarTiptap editor={editor}/>

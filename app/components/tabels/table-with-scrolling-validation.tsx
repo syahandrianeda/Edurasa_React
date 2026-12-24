@@ -29,10 +29,6 @@ export function HeadingTableWithSortValidation({
       )
     }
 
-  // const dataRombel = useMemo(()=>{
-  //   return data.filter((s:any)=>s.data.nama_rombel === rombel)
-  // },[data,rombel]);
-  // console.log("dataRombel",dataRombel);
   return (
         <>
         <thead>
