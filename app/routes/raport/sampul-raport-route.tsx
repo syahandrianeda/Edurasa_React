@@ -2,6 +2,7 @@ import type { controlDropdownKelas } from "~/components/dropdowns/rombel-dropdow
 import type { Route } from "./+types/sampul-raport-route";
 import SampulRaportPage from "~/pages/raport/sampul-raport-page";
 import { sheetAkun_dataSiswa } from "~/domain/enloaded/intial-enloaded/by-sheet/akun";
+import { sheetKurikulum_aksesUpdateRaport } from "~/domain/enloaded/intial-enloaded/by-sheet/kurikulum";
 
 
 export function meta({matches}: Route.MetaArgs) {
@@ -38,7 +39,7 @@ export function clientLoader({}:Route.ComponentProps){
         showExport:false,
         pesanLoading:'Mempersiapkan Data Perjenjang',
         addPesanRombel:{isAdd:true, type:'jenjang', includeFaseName:false},
-        sheetNeeded: [sheetAkun_dataSiswa],
+        sheetNeeded: [sheetAkun_dataSiswa, sheetKurikulum_aksesUpdateRaport],
         mustLoadSheetNeedSiswaIfExist:true
         
                 

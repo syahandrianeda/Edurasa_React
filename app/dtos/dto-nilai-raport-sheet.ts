@@ -16,7 +16,7 @@ import DtoNilaiPrestasi from "./dto-nilai-prestasi-raport";
 export default class DtoNilaiRaport{
 
     static fromSheetToNilaiRaportApp(data:NilaiRaportSheetType):NilaiRaportAppType{
-
+        const keyKode = KoleksiMapel.map(m=>m.kode);
         const dataNilai = DtoNilaiRaport.getDataNilai(data);
         const dataEkskul = DtoNilaiEkskul.fromSheet(data);
         const dataTinggiBadan:TinggiBadangIndukType ={TINGGIBADAN_SEMESTER_1: resolveNumber(data.TINGGIBADAN_SEMESTER_1) || null, TINGGIBADAN_SEMESTER_2: resolveNumber(data.TINGGIBADAN_SEMESTER_2) || null };
@@ -28,7 +28,7 @@ export default class DtoNilaiRaport{
             Alpa: resolveNumber(data.Alpa) || null
         }
         const dataKesehatan = DtoNilaiRiwayatKesehatan.fromSheetToKesehatanRaportInterface(data);
-        const dataDeskripsi:DeskripsiRaportAppType[]=  DtoNilaiPengetahuanRaport.fromSheetToDataRaportAppType(data)
+        const dataDeskripsi:DeskripsiRaportAppType[]=  DtoNilaiPengetahuanRaport.fromSheetToDataRaportAppType(data, KoleksiMapel)
         const dataDeskripsiSpreadSheet:Partial<DataDeskripsiRaportSheetType>|undefined = DtoNilaiPengetahuanRaport.fromSheetToDataDeskripsiRaportSheetType(data);
         const TITIMANGSA_RAPORT = resolveDate(data.TITIMANGSA_RAPORT) ?? undefined;
         const dataPrestasi:PrestasiRaportInterface[] = DtoNilaiPrestasi.fromSheet(data);

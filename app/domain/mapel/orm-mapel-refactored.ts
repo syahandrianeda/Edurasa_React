@@ -9,7 +9,7 @@ import { getNumberFromString } from "~/lib/get-number";
 import type { Agama } from "~/types/enums/agama";
 
 /** Constants untuk menghindari hardcoded strings */
-const MAPEL_CODES = {
+export const MAPEL_CODES = {
     AGAMA_ALL: ['PAI', 'PKRIS', 'PKATO', 'PHIND', 'PBUDH', 'PKONG'],
     PJOK: 'PJOK',
     RUPA: 'RUPA',

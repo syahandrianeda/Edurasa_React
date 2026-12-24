@@ -8,6 +8,7 @@ export interface DataKompetensiERaport {
 }
 export interface KoleksiKompetensiERaport {
     kodeMapel:InterfaceMapel['kode'],
+    nama_mapel:string,
     dataKompetensi: DataKompetensiERaport[]
 }
 

@@ -45,7 +45,7 @@ export default class BanksoalService implements BankSoalServiceInterface{
             data: JSON.stringify([param]),
             key_match:'idbaris',
             key_index:'idbaris',
-            action:'upsert',
+            action:'upsertBaru',
             schema:JSON.stringify({
                     idbaris:'number',
                     kd_id: 'number',

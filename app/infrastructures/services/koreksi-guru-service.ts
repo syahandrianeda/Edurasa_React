@@ -150,7 +150,7 @@ export default class KoreksiGuruService implements KoreksiGuruServiceInterface{
                     siswa_id: 'number',
                     ...formatParamUtama
                 }),
-                action:'upsert'
+                action:'upsertBaru'
             }
         
         return await this.Repo.create(parameter);

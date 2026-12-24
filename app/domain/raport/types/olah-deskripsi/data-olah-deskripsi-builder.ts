@@ -59,6 +59,7 @@ export default class DataSettingOlahDeskripsiTypeBuilder {
                 // mapel,
                 // kompetensi_selected: kompetensiSelected,
                 mapel, 
+                nama_mapel:mapel.nama_mapel,
                 kompetensi_selected:kompetensiSelected, 
                 ...dataDeskripsiTersimpan
             };

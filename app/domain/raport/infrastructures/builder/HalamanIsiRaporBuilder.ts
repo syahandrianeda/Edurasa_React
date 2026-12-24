@@ -20,8 +20,10 @@ export default class HalamanIsiRapotBuilder{
             const result:HalamanIsiRaportType = Object.create(null);
             const foundRaportKokurikuler = raportKokurikuler.find(s=>s.siswa_id === siswa.id);
             const foundDataNilai = nilaiRaportAppType.find(s=>s.idsiswa === siswa.id);
+            
             const dataItemRaport = this.buildDataItemNilaiRaport(siswa,mapelRombel, foundDataNilai?.dataDeskripsiSpreadSheet);//foundDataNilai?.dataNilai)
             const dataNilai = this.buildKelompokDataItemNilaiRaport(dataItemRaport)
+            const dataDeskripsi = foundDataNilai?.dataDeskripsi
             const perkembanganKesehatan = foundDataNilai?.dataKesehatan ?? null;
             const dataTinggiBadan:TinggiBadangIndukType|undefined= foundDataNilai?.dataTinggiBadan
             const dataBeratBadan:BeratBadanIndukType|undefined = foundDataNilai?.dataBeratBadan
@@ -42,6 +44,7 @@ export default class HalamanIsiRapotBuilder{
             result.kehadiran = kehadiran;
             result.dataPrestasi = dataPrestasi,
             result.saran = saran;
+            result.dataDeskripsi = dataDeskripsi ?? [];
             result.raportKokurikuler = foundRaportKokurikuler?.deskripsi_raport_kokurikuler ?? ''
             results.push(result);
         }

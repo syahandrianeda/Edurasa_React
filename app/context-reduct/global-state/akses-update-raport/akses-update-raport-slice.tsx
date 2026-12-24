@@ -33,7 +33,7 @@ const AksesUpdateRaportSlice = createSlice(
                         }
                         state.name = 'akses_update_raport'
                         state.data = Array.from(dataMap.values());
-                        state.loaded=action.payload.length>0
+                        // state.loaded=action.payload.length>0
             }
         }
     }

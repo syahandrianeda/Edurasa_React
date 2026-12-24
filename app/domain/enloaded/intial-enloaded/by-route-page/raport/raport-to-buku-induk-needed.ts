@@ -5,6 +5,7 @@ import { sheetKurikulum_aksesUpdateRaport } from "../../by-sheet/kurikulum";
 import { JadwalPelajaranNeeded } from "../kurikulum/jadwal-pelajaran-needed";
 import { defineIndukByShortTapel, defineKoleksiInduk } from "../../by-sheet/buku-induk";
 import { currentTapel } from "~/lib/current-tapel";
+import { sheetKokurikuler_data_kokurikuler, sheetKokurikuler_kelompok_kokurikuler, sheetKokurikuler_kokukrikuler_kegiatan, sheetKokurikuler_kokurikuler_tema, sheetKokurikuler_profil_lulusan } from "../../by-sheet/kokurikuler";
 
 export function raportToBukuIndukNeeded(rombel:string):DataSheetNeeeded[]{
     const shortTapel = currentTapel({variant:'short'}) as string
@@ -14,6 +15,7 @@ export function raportToBukuIndukNeeded(rombel:string):DataSheetNeeeded[]{
     // const indukCurrent = defineIndukByShortTapel(Number(shortTapel));
     const indukCurrentTapel = defineIndukByShortTapel(Number(shortTapel));
     const indukCurrent = defineKoleksiInduk(rombel)
+    
 
     return [
         dataSheetTab, 
@@ -21,6 +23,13 @@ export function raportToBukuIndukNeeded(rombel:string):DataSheetNeeeded[]{
         dataSheetTabRaportKokurikuler, 
         sheetKurikulum_aksesUpdateRaport, 
         indukCurrentTapel,
+        sheetKokurikuler_kelompok_kokurikuler,
+        sheetKokurikuler_data_kokurikuler, 
+        sheetKokurikuler_profil_lulusan, 
+
+        sheetKokurikuler_kokukrikuler_kegiatan,
+
+        sheetKokurikuler_kokurikuler_tema,
         ...indukCurrent, 
         ...JadwalPelajaranNeeded
     ];

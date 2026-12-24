@@ -1,13 +1,15 @@
 import type { ReactNode } from "node_modules/@types/react"
+import { cn } from "~/lib/utils"
 
 type DetailCompProps={
     titleSummary: string,
-    children:ReactNode
+    children:ReactNode,
+    className?:string
 }
-export default function DetailComp({titleSummary, children}:DetailCompProps){
+export default function DetailComp({titleSummary, children, className}:DetailCompProps){
     return (
         <details
-            className="group rounded-md border bg-slate-100"
+            className={cn("group rounded-md border bg-slate-100", className)}
             title="Klik untuk membuka/menutup informasi selengkapnya"
         >
             <summary className="flex cursor-pointer list-none items-center gap-3 p-3 [&::-webkit-details-marker]:hidden">

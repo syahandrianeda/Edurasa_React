@@ -4,6 +4,7 @@ import type { KesehatanRaportInterface } from "../KesehatanRaportInterface";
 import type { BeratBadanRaportInterface } from "../BeratBadanRaportInterface";
 import type { BeratBadanIndukType, RekapAbsensiBukuIndukType, TinggiBadangIndukType } from "~/types/buku-induk/buku-induk-sheet-type";
 import type { PrestasiRaportInterface } from "../PrestasiRaportInterface";
+import type { DeskripsiRaportAppType } from "~/types/raport/nilai-raport-sheet-type";
 
 export interface DataItemNilaiRaport {
     kelompok: string,
@@ -29,6 +30,7 @@ export interface HalamanIsiRaportType {
     dataEkskul: EkskrakurikurikulerDataType['nilaiEkskul'],
     perkembanganKesehatan:KesehatanRaportInterface|null,
     raportKokurikuler: string,
+    dataDeskripsi: DeskripsiRaportAppType[]
     // perkembanganFisik: PerkembanganFisikHalamanisiRaport,
     dataTinggiBadan?:TinggiBadangIndukType,
     dataBeratBadan?:BeratBadanIndukType,

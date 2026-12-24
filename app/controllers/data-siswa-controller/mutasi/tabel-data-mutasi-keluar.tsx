@@ -203,7 +203,7 @@ function BodyKeluar({
 
   const data = useMemo(() => {
     if (!tahun) return siswaktifRombel;
-const tglMasukStart = new Date(tahun, 6, 1);
+    const tglMasukStart = new Date(tahun, 6, 1);
     const tglMasukEnd = new Date(tahun+1, 5, 30);
     const start = getParseDateYYYYMMMDD(tglMasukStart);
     const end = getParseDateYYYYMMMDD(tglMasukEnd);

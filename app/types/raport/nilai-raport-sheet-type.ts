@@ -65,6 +65,7 @@ export interface NilaiRaportSheetType extends
 
 export interface DeskripsiRaportAppType {
     kode: string,
+    nama_mapel:string, 
     nilai_raport:number|null,
     id_max:number|null,
     id_min:number|null,

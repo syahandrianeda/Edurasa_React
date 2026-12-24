@@ -5,6 +5,7 @@ import getOrCreateMap from "~/lib/getOrCreateMapper";
 import type { DeskripsiMapelIndukType, NilaiMapelIndukType, PredikatMapelIndukType } from "~/types/buku-induk/buku-induk-sheet-type";
 import type { DeskripsiKdTerrendahType, DeskripsiKdTertinggiType } from "~/types/buku-induk/DeskripsiKdTertinggiTerrendahType";
 import type { KompetensiTerrendahIndukType, KompetensiTertitnggiIndukType, PredikatTerendahKompetensiIndukType, PredikatTertinggiKompetensiIndukType } from "~/types/buku-induk/PredikatTertinggiKompetensiIndukType";
+import type { InterfaceMapel } from "~/types/mapel/mapel";
 import type { DataDeskripsiRaportSheetType, DeskripsiRaportAppType, NilaiRaportSheetType } from "~/types/raport/nilai-raport-sheet-type";
 
 export default class DtoNilaiPengetahuanRaport{
@@ -93,14 +94,17 @@ export default class DtoNilaiPengetahuanRaport{
                 
                 return results
     }
-    static fromSheetToDataRaportAppType( data:NilaiRaportSheetType):DeskripsiRaportAppType[]{
+    static fromSheetToDataRaportAppType( data:NilaiRaportSheetType, koleksiMapel:InterfaceMapel[]):DeskripsiRaportAppType[]{
         const dataDeskripsiPengetahuan = DtoNilaiPengetahuanRaport.fromSheetToArrayDataDeskripsiRaportSheetType(data);
+        const mapperMapel = new Map<string, InterfaceMapel>(koleksiMapel.map(m=>([m.kode, m])))
         const koleksiKodeMapel = KoleksiMapel.map(m=>m.kode);
-        const mappingKey = new Map<string, Partial<DataDeskripsiRaportSheetType>[]>();
+        const mappingKey = new Map<string, Partial<DataDeskripsiRaportSheetType >[]>();
         for(const itemData of dataDeskripsiPengetahuan){
             for(const [key, value] of Object.entries(itemData)){
                 for(const kode of koleksiKodeMapel){
                     if(key.includes(kode)){
+                        const namaMapel = mapperMapel.get(kode)?.nama ?? '';
+                        const nama_mapel = {nama_mapel: namaMapel}
                         const currentKode = getOrCreateMap(mappingKey, kode, ()=>([]));;
                         currentKode.push(itemData)
                     }
@@ -118,6 +122,7 @@ export default class DtoNilaiPengetahuanRaport{
                 const keyKode_kdmaks_predikat = KoleksiMapel.map(m=>'predikat_kdmaks_'+m.kode);
              */
             const keyNilaiMapel         = kode as keyof NilaiMapelIndukType;
+            const nama_mapel = mapperMapel.get(kode)?.nama ?? '';
             const key_idMax             = keySpreadSheetNilaiRaportSiap(kode).mapel_kdmaks as keyof KompetensiTertitnggiIndukType;
             const key_idMin             = keySpreadSheetNilaiRaportSiap(kode).mapel_kdmin as keyof KompetensiTerrendahIndukType;
             const key_predikat_max      = keySpreadSheetNilaiRaportSiap(kode).mapel_predikat_kdmaks as keyof PredikatTertinggiKompetensiIndukType;
@@ -140,6 +145,7 @@ export default class DtoNilaiPengetahuanRaport{
 
             return {
                 kode,
+                nama_mapel,
                 nilai_raport: (dataObjek as unknown as NilaiMapelIndukType)?.[keyNilaiMapel] ?? null,
                 id_max: (dataObjek as unknown as  KompetensiTertitnggiIndukType)?.[key_idMax] ?? null,
                 id_min: (dataObjek as unknown as  KompetensiTerrendahIndukType)?.[key_idMin] ?? null, 
@@ -157,4 +163,6 @@ export default class DtoNilaiPengetahuanRaport{
         
         return result;
     }
+
+    // static fromSheetToDataRaportAppTypeWithNameMapel()
 }

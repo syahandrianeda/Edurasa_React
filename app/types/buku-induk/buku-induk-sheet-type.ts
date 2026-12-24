@@ -13,9 +13,14 @@ export interface IdentitasBukuIndukType extends IdentitasTapelBukuIndukType {
     nama:string,
     agama:string,
     aktif:string,
+    tempat_lahir: string, 
+    tanggal_lahir:Date, 
+    gender: string,
     masuk_tgl:Date,
     keluar_tgl:Date|null,
     kelas_terakhir:string|null, 
+    awal_kelas:string, 
+    
     nis:string, 
     nisn: string,
     

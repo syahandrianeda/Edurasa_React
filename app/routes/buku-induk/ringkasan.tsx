@@ -45,7 +45,7 @@ export function clientLoader({}:Route.ComponentProps){
 
 export default function RingkasanBukuIndukRoute({loaderData}:Route.ComponentProps){
     const group = useAppSelector(GroupNisInduk)
-    
+    console.log({group})
     return (
         <div className="p-1">
             <h3 className="font-bold uppercase text-center text-3xl">Ringkasan Buku Induk</h3>

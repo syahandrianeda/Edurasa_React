@@ -6,6 +6,7 @@ import type { DeskripsiRaportAppType } from "~/types/raport/nilai-raport-sheet-t
 import getOrCreateMap from "~/lib/getOrCreateMapper";
 import type { DataKompetensiMaxMinERaport, DataNilaiERaport, KoleksiKompetensiERaport, KoleksiNilaiERaportDanKompetensinya } from "~/domain/e-raport/koleksi-tp-e-raport";
 import type { TypeStrukturRefrenceDescription } from "~/domain/raport/types/TypeStrukturRefrenceDescription";
+import KompetensiFromDataDeskripsiHalamanIsiRaportBuilder from "~/domain/raport/raport-to-induk/build-kompetensi-from-deskripsi";
 
 export type eRaportKurikulum = StrukturAtpType & StrukturTpType & StrukturCpType  &{
     kodeMapel:InterfaceMapel['kode']
@@ -16,42 +17,9 @@ export const eRaportKompetensiSelector = createSelector(
         
     ],
     ( nilaiRaport): KoleksiKompetensiERaport[] => {
+
+        return KompetensiFromDataDeskripsiHalamanIsiRaportBuilder.build(nilaiRaport)
         
-        const mapelMapper = new Map<string, {kompetensiSelected:Map<string, Map<number, {id:number, description:string, type:TypeStrukturRefrenceDescription}>>}>()
-        for(const nilai of nilaiRaport){
-            const hasDataDeskripsi = nilai.dataDeskripsi;
-            if(hasDataDeskripsi){
-                for(const dataDeskripsi of hasDataDeskripsi){
-                    const currentMapper = getOrCreateMap(mapelMapper, dataDeskripsi.kode, ()=>(
-                        {
-                            kompetensiSelected: new Map<string, Map<number, {id:number, description:string, type:TypeStrukturRefrenceDescription}>>(),
-
-                        }
-                    ));
-                    const currentKompetensi = getOrCreateMap(currentMapper.kompetensiSelected, dataDeskripsi.kompetensi_type, ()=>( new Map<number, {id:number, description:string, type:TypeStrukturRefrenceDescription}>()));
-                    getOrCreateMap(currentKompetensi, dataDeskripsi.id_max, ()=>({
-                        id: dataDeskripsi.id_max,
-                        description: dataDeskripsi.description_max,
-                        type: dataDeskripsi.kompetensi_type ?? '' as TypeStrukturRefrenceDescription,// as string
-                    }))
-                    getOrCreateMap(currentKompetensi, dataDeskripsi.id_min, ()=>({
-                        id: dataDeskripsi.id_min,
-                        description: dataDeskripsi.description_min,
-                        type: dataDeskripsi.kompetensi_type ?? '' as TypeStrukturRefrenceDescription,
-                    }))
-                }
-
-            }
-            
-        }
-
-        return [...mapelMapper.entries()].map(([kodeMapel, dataKompetensi])=>{
-            const kompetensi = [...dataKompetensi.kompetensiSelected.values()].flatMap(n=>[...n.values()]).filter(s=>Boolean(s.id))
-            return {
-                kodeMapel,
-                dataKompetensi: kompetensi
-            }
-        })
     }
 )
 
