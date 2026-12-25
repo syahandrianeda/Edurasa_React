@@ -123,6 +123,8 @@ export default class AppScriptSheet extends AppScriptConfig{
 
     protected sheetKurikulumTabAkesUpdateRaport: ParamRequestAppScript  = {idss:'', tab: 'akses_update_raport'};
 
+    protected sheetInduk:ParamRequestAppScript = {idss:'', tab:'main'}
+
 
     constructor(){
         super();
@@ -219,7 +221,10 @@ export default class AppScriptSheet extends AppScriptConfig{
         const key = 'ss_nilai_'+jenjang;
         return this.currentMacro[key]
     }
-
+    idssInduk(tapel:number){
+        const key = 'ss_induk_'+tapel
+        return this.currentMacro[key]
+    }
     set paramSheetAkunTabUser(additionalParam:Record<string, any>){
         const tab = this.isDev?'trial_user':'user';
         this.sheetAkunTabUser = {
@@ -816,6 +821,30 @@ export default class AppScriptSheet extends AppScriptConfig{
             tab,
             ...additionalParam
         }
+    }
+    get paramSheetInduk(){
+        return this.sheetInduk
+    }
+    
+    getParamSheetInduk(shortTapel:number, additionalParam:Record<string, any>){
+        const idss = this.idssInduk(shortTapel);
+        const tab = this.isDev?'trial_main':'main';
+        return {
+            idss,
+            tab,
+            ...additionalParam
+        }
+
+    }
+    createSheetInduk(shortTapel:number, additionalParam:Record<string, any>){
+        const idss = this.idssInduk(shortTapel);
+        const tab = this.isDev?'trial_main':'main';
+        this.sheetInduk={
+            idss,
+            tab,
+            ...additionalParam
+        }
+
     }
     createSheetNilaiTabRaportKokurikuler(rombel:string, additionalParam:Record<string, any>):void {
         const jenjang = getNumberFromString(rombel);

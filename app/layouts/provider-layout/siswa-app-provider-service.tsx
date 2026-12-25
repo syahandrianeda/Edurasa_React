@@ -57,6 +57,8 @@ import { CrudPaketSoalProvider } from "~/controllers/paket-soal/crud/paket-soal-
 import PaketSoalService from "~/infrastructures/services/paket-soal-service";
 import { CrudPublikasiPaketSoalProvider } from "~/controllers/publikasi-paket-soal/crud/crud-publikasi-paket-provider";
 import PubliksiPaketSoalService from "~/infrastructures/services/publikasi-paket-service";
+import RaportToBukuIndukService from "~/infrastructures/services/raport-to-buku-induk-service";
+import { CrudBukuInduk } from "~/controllers/buku-induk-controller/crud/crud-buku-induk";
 
 
 export default function AppProviderLayoutService({
@@ -152,7 +154,7 @@ export default function AppProviderLayoutService({
     const serviceTransaksiSerahTerimaDokumen    = new TransaksiSerahTerimaDokumenService();
     const serviceBankSoal                       = new BanksoalService();
     const servicePaketSOal                      = new PaketSoalService();
-    const servicePublikasiPaketSoal             = new PubliksiPaketSoalService()
+    const servicePublikasiPaketSoal             = new PubliksiPaketSoalService();
 
    
 
@@ -584,7 +586,9 @@ export default function AppProviderLayoutService({
                                                                             <CrudBankSoalProvider service={serviceBankSoal}>
                                                                                 <CrudPaketSoalProvider service={servicePaketSOal}>
                                                                                     <CrudPublikasiPaketSoalProvider service={servicePublikasiPaketSoal}>
-                                                                                        <Outlet/>
+                                                                                        
+                                                                                            <Outlet/>
+                                                                                        
                                                                                     </CrudPublikasiPaketSoalProvider>
                                                                                 </CrudPaketSoalProvider>
                                                                             </CrudBankSoalProvider>

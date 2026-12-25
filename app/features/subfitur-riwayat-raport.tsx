@@ -6,7 +6,7 @@ export const subFiturRiwayatRaport:typeSidebarFiturKonten[] = [{
         breadCrumbs: [
             {
                 title: 'Riwayat Raport',
-                href: '/raport/riwayat Raport',
+                href: '/raport/riwayat-Raport',
                 icon: FolderClock,
                 description: 'Daftar Riwayat Raport Siswa Kelas Anda',
                 permission: 'view raport'

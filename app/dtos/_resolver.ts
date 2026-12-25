@@ -16,6 +16,13 @@ export const resolveNumber = (
   const n = Number(value);
   return isNaN(n) ? fallback : n;
 };
+export const resolveNumberNull = (
+  value: any,
+  fallback = null
+): number|null => {
+  const n = Number(value);
+  return isNaN(n) ? fallback : n;
+};
 
 export const resolveDate = (
   value: any,

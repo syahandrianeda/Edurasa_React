@@ -81,6 +81,8 @@ import { CrudResponTagihanSiswa } from "~/controllers/respon-tagihan-siswa/crud/
 import ResponNilaiSheetService from "~/infrastructures/services/respon-nilai-sheet-service";
 import { CrudRekapNilaiHarianMidAkhir } from "~/controllers/assesmen-penilaian/crud/crud-rekap-nilai-harian-mid-akhir";
 import RekapNilaiHarianMidAkhirService from "~/infrastructures/services/rekap-nilai-harian-mid-akhir-service";
+import RaportToBukuIndukService from "~/infrastructures/services/raport-to-buku-induk-service";
+import { CrudBukuInduk } from "~/controllers/buku-induk-controller/crud/crud-buku-induk";
 
 
 export default function AppProviderLayoutService({
@@ -187,7 +189,9 @@ export default function AppProviderLayoutService({
     const serviceRaportKokurikuler              = new RaportKokurikulerService();
     const serviceAksesUpdateRaport              = new AksesUpdateRaportService();
     const serviceTagihan                        = new ResponNilaiSheetService();
-    const serviceRekapHarianMidAkhir            = new RekapNilaiHarianMidAkhirService()
+    const serviceRekapHarianMidAkhir            = new RekapNilaiHarianMidAkhirService();
+    const serviceBukuInduk                      = new RaportToBukuIndukService()
+    
 
    
 
@@ -485,7 +489,7 @@ export default function AppProviderLayoutService({
              * ====================================================
              */
 
-            // console.error( "[APP PROVIDER] gagal load:", error );
+            
 
 
         } finally {
@@ -575,8 +579,9 @@ export default function AppProviderLayoutService({
                                                                                                                         <CrudAksesUpdateRaport service={serviceAksesUpdateRaport}>
                                                                                                                             <CrudResponTagihanSiswa service={serviceTagihan}>
                                                                                                                                 <CrudRekapNilaiHarianMidAkhir service={serviceRekapHarianMidAkhir}>
-                                                                                                                                    <Outlet/>
-
+                                                                                                                                    <CrudBukuInduk service={serviceBukuInduk}>
+                                                                                                                                        <Outlet/>
+                                                                                                                                    </CrudBukuInduk>
                                                                                                                                 </CrudRekapNilaiHarianMidAkhir>
                                                                                                                             </CrudResponTagihanSiswa>
                                                                                                                         </CrudAksesUpdateRaport>

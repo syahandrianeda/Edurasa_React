@@ -425,6 +425,7 @@ export default async function DispatchingResponseToStore(success:boolean, data:R
         }
         
         if(detailResponse?.namafile?.toLowerCase()?.includes('induk_')){
+        
             const tapel = getNumberFromString(detailResponse?.namafile);
             
             store.dispatch(upsertBukuInduk({

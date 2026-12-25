@@ -1,3 +1,6 @@
+import type { DeskripsiKdTerrendahType, DeskripsiKdTertinggiType } from "./DeskripsiKdTertinggiTerrendahType"
+import type { KompetensiTerrendahIndukType, KompetensiTertitnggiIndukType } from "./PredikatTertinggiKompetensiIndukType"
+
 export interface IdentitasTapelBukuIndukType {
     kurikulum:string,
     rombel:string,
@@ -243,7 +246,11 @@ export interface BukuIndukSheetType extends
         Partial<PrestasiBukuIndukType>,
         Partial<SpiritualBukuIndukType>,
         Partial<SosialBukuIndukType>,
-        Partial<SaranBukuIndukType>
+        Partial<SaranBukuIndukType>,
+        Partial<KompetensiTertitnggiIndukType>,
+        Partial<KompetensiTerrendahIndukType>,
+        Partial<DeskripsiKdTerrendahType>,
+        Partial<DeskripsiKdTertinggiType>
     {
     idbaris:number,
 }

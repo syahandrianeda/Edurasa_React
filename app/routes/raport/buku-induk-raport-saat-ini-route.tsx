@@ -4,7 +4,7 @@ import { useAppSelector } from "~/context-reduct/hook";
 import { AksesUpdateRaporCurrentRombel } from "~/context-reduct/selectores/akses-update-raport-selector";
 import { selectAllSiswaDTO } from "~/context-reduct/selectores/data-siswa-aktif";
 import { MapelRaportCurrentRombel } from "~/context-reduct/selectores/mapel-rombel-selector";
-import { NilaiRaportCurrentJenjangSelector, NilaiRaportCurrentRombelSelector } from "~/context-reduct/selectores/nilai-raport-selector";
+import { NilaiRaportCurrentJenjangSelector } from "~/context-reduct/selectores/nilai-raport-selector";
 import { CurrentSettingRaportRombel } from "~/context-reduct/selectores/setting-raport-selector";
 import { RaportKokurikulerCurrentRombelSelector } from "~/context-reduct/selectores/raport-kokurikuler-selector";
 import RaportToBukuIndukPage from "~/pages/buku-induk/raport-to-buku-induk-page";
@@ -12,8 +12,7 @@ import { DtoBukuIndukSelector } from "~/context-reduct/selectores/buku-induk-sel
 import { raportToBukuIndukNeeded } from "~/domain/enloaded/intial-enloaded/by-route-page/raport/raport-to-buku-induk-needed";
 import { currentTapelProperties } from "~/lib/current-tapel";
 import type { DataBukuIndukSliceType } from "~/context-reduct/global-state/buku-induk/buku-induk-slilce";
-import { DataPenilalianKokurikulerRombelSelector, RekapKokurikuler, SettingKokurikulerSelector } from "~/context-reduct/selectores/data-kokurikuler-app-type-selector";
-import getFaseByRombel from "~/lib/get-fase-by-rombel";
+import { KktpCurrentJenjangSelector } from "~/context-reduct/selectores/kktp-selector";
 
 
 export function meta({matches}: Route.MetaArgs) {
@@ -44,7 +43,7 @@ export function clientLoader({}:Route.ComponentProps){
         
 
     return {
-        titleTambahan:'Data Nilai Raport',
+        titleTambahan:'Arsipkan Buku Induk',
         controlKelas: settingRombel,
         toolbarTabs: undefined,// ConfigToolbarDesainPraSoal,//ConfigToolbarSelectMapel
         showExport:false,
@@ -64,14 +63,12 @@ export default function HalamanIsiRaportRoute() {
     const mapelRombel = useAppSelector(MapelRaportCurrentRombel);
     const nilaiRaport = useAppSelector(NilaiRaportCurrentJenjangSelector);
     const settingRaportServer = useAppSelector(CurrentSettingRaportRombel);
+    const kktp = useAppSelector(KktpCurrentJenjangSelector);
     const rombel = useAppSelector(st=>st.fokusRombel.value) ?? '';
-    // const fase = getFaseByRombel(rombel)
     const semester = currentTapelProperties({variant:'getSemester'}) as number;
     const bukuIndukSelector:DataBukuIndukSliceType[] = useAppSelector(DtoBukuIndukSelector);
-    // const dataKokurikuler = useAppSelector(SettingKokurikulerSelector)?.at(0);
-    
     const raportKokurikuler = useAppSelector(RaportKokurikulerCurrentRombelSelector)
-    // const dataPenilaianKokurikuler = useAppSelector(DataPenilalianKokurikulerRombelSelector)
+    
     return(
         <>
             {
@@ -92,6 +89,7 @@ export default function HalamanIsiRaportRoute() {
                             dataRaport={nilaiRaport} 
                             mapelRombel={mapelRombel?.data ?? []}
                             raportKokurikuler={raportKokurikuler}
+                            kktp={kktp}
                         />
                 )
                 

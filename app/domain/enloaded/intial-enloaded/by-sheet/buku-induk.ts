@@ -25,7 +25,7 @@ export const defineKoleksiInduk = (rombel:string)=>{
     // const sheet = 'induk_'+dataTapelSemesterBefore?.tapel;
     // // const tabText = tabName+'_'+ jenjang;
     // const tabText = findTab;
-    const tab = 'main'//namaTab('main')
+    const tab = namaTab('main')
     // return  {sheet, tab}
     return koleksiTapelSemesterBefore.map(m=>(
         {

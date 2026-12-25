@@ -18,6 +18,11 @@ import type { KoleksiKompetensiERaport } from "~/domain/e-raport/koleksi-tp-e-ra
 import type { ReactNode } from "react";
 import type { KompetensiTerrendahIndukType, KompetensiTertitnggiIndukType, PredikatTertinggiKompetensiIndukType } from "~/types/buku-induk/PredikatTertinggiKompetensiIndukType";
 import type { DeskripsiKdTerrendahType, DeskripsiKdTertinggiType } from "~/types/buku-induk/DeskripsiKdTertinggiTerrendahType";
+import DtoNilaiDeskripsiRaport from "~/dtos/dto-nilai-deskripsi-raport";
+import type { KktpSheetType } from "~/types/kktp/kktp-sheet";
+import type { KktpRaport } from "~/domain/kktp/domain/kktp-raport";
+import KktpRaportBuilder from "~/domain/kktp/domain/kktp-raport";
+import { isEqualArrayObject } from "~/lib/isEqualArrayObject";
 
 export type SiswaAktifWithMutasiState = SiswaType & {
     isSiswaPindahan:boolean
@@ -47,11 +52,12 @@ export default class RaportToIndukKurmerBuilder{
     private _siswaMutasiCurrentRombel: SiswaType[] = [];
     private _siswaPindahan: SiswaType[] = [];
     private _koleksiMapelBukuInduk:KoleksiMapelInduk[]=[];
-    private _dataIndukParamater: Pick<BukuIndukSheetType, 'idbaris'|keyof IdentitasBukuIndukType|keyof NilaiMapelIndukType>[]=[];
+    private _dataIndukParamater: BukuIndukSheetType[]=[];
     private _dataRaport:HalamanIsiRaportType[]= [];
     private _kompetensiYangDiukur:KoleksiKompetensiERaport[]=[];
     private _dataPropertiKoleksiNilaiMapelInduk:RekapNilaiMapelInduk[]=[];
     private _jumlahKegiatanYangDilaksanakan:number = 0;
+    private _kktpCurrentJenjang:KktpRaport[]=[]
     
     constructor(
         private readonly dataSiswa: SiswaType[],
@@ -64,8 +70,10 @@ export default class RaportToIndukKurmerBuilder{
         private readonly firstYear:number, 
         private readonly lastYear: number,
         private readonly semester:number,
-        private readonly settingRaport?: SettingRaportAppType
+        private readonly kktp:KktpSheetType[],
+        private readonly settingRaport?: SettingRaportAppType,
     ){}
+
     get dataRaport():HalamanIsiRaportType[]{
         return this._dataRaport;
     }
@@ -80,7 +88,7 @@ export default class RaportToIndukKurmerBuilder{
         return this.dataAllInduk.filter(s=>s.rombel === this.rombel && s.semester === this.semester)
     }
     get savedStatus():boolean{
-        return this._dataIndukParamater.every(s=>s.idbaris !== 0)
+        return this._dataIndukParamater.every(s=>s.idbaris !== 0) ;//&& isEqualArrayObject( this.dataIndukCurrentTapelSemester, this._dataIndukParamater)
 
     }
 
@@ -107,7 +115,12 @@ export default class RaportToIndukKurmerBuilder{
         const mapper = new Map<number,RaportKokurikuleAppType>(this.raportKokurikuler.flatMap(m=>m.json_data_nilai.map(n=>([n.kegiatan_id, m]))))
         this._jumlahKegiatanYangDilaksanakan = mapper.size
     }
+    buildKktp():void{
+        this._kktpCurrentJenjang = KktpRaportBuilder.build(this.mapelRaport, this.kktp);
+        
+    }
     build():this{
+        this.buildKktp();
         this.buildDataRaport();
         this.buildDataUtama();
         this.buildSiswaMutasiCurrentSiswa();
@@ -246,14 +259,25 @@ export default class RaportToIndukKurmerBuilder{
         const currentIndukRombel = this.dataIndukCurrentTapelSemester;
         const dataRaport = this.dataRaport;
         const mapperInduk = new Map<number, BukuIndukSheetType>(currentIndukRombel.map(m=>([m.tokensiswa, m])));
-        const mapperRaport = new Map<number, HalamanIsiRaportType>(dataRaport.map(m=>([m.dataSiswa.id, m])))
+        const mapperRaport = new Map<number, HalamanIsiRaportType>(dataRaport.map(m=>([m.dataSiswa.id, m])));
+        const maperKktp = new Map<string, number|null>(this._kktpCurrentJenjang.map(m=>([m.kodemapel, m.kkm])));
+        const kktpInduk = Object.fromEntries(Array.from(maperKktp.entries()).map(([k,v])=>([k+'_kkm',v])))
         const dataUtama = this._dataUtama!
         
 
         this._dataIndukParamater = [...currentSiswaAktifInDataRaport].map(dataSiswa=>{
             const currentIndukSiswa = mapperInduk.get(dataSiswa.id);
-            const nilaiMapelMapper = mapperRaport.get(dataSiswa.id)?.dataNilai;//.flatMap(m=>m.data.map(n=>n.nilaiRaportMapel));
+            const raport = mapperRaport.get(dataSiswa.id)
+            const nilaiMapelMapper = raport?.dataNilai;//.flatMap(m=>m.data.map(n=>n.nilaiRaportMapel));
             const nilaiMapel = NilaiMapelIndukBuilder.getNilaiMapelIndukFrom(nilaiMapelMapper)
+            const beratBadan = raport?.dataBeratBadan;
+            const deskripsiSource = raport?.dataDeskripsi ?? [];
+            const deskripsiSO = DtoNilaiDeskripsiRaport.arrayToDeskripsiInduk(deskripsiSource)
+            const deskripsi = deskripsiSO.length > 0 ? deskripsiSO?.reduce((a,b)=>({...a,...b})):undefined;
+            const tinggiBadan = raport?.dataTinggiBadan
+            const titimangsa = raport?.titimangsaa;
+            const SARAN = raport?.saran
+            const absen = raport?.kehadiran;
             
             return {
                 idbaris         : currentIndukSiswa?.idbaris ?? 0,
@@ -270,9 +294,16 @@ export default class RaportToIndukKurmerBuilder{
                 tempat_lahir    : dataSiswa.pd_tl,
                 tanggal_lahir   : dataSiswa.pd_tanggallahir,
                 awal_kelas      : dataSiswa.awal_kelas,
-                
                 ...dataUtama,
-                ...nilaiMapel
+                
+                ...nilaiMapel,
+                ...kktpInduk,
+                ...deskripsi,
+                ...beratBadan,
+                ...tinggiBadan,
+                ...titimangsa,
+                ...absen,
+                SARAN,
 
             }
         });
