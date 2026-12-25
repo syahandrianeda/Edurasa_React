@@ -57,7 +57,7 @@ export function clientLoader({}:Route.ComponentProps){
 }
 
 
-export default function HalamanIsiRaportRoute() {
+export default function RaportToBukuIndukRoute() {
     const dataAkses = useAppSelector(AksesUpdateRaporCurrentRombel);
     const dataSiswa = useAppSelector(selectAllSiswaDTO);
     const mapelRombel = useAppSelector(MapelRaportCurrentRombel);

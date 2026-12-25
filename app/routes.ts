@@ -162,6 +162,7 @@ export default [
                     route('ekskul-e-raport','routes/raport/ekskul-e-raport-route.tsx'),
                     route('akses-update-raport','routes/raport/akses-update-raportroute.tsx'),
                     route('buku-induk-raport-saat-ini','routes/raport/buku-induk-raport-saat-ini-route.tsx'),
+                    route('riwayat-Raport','routes/raport/riwayat-Raport-route.tsx'),
                 ])
             ]),
             layout("layouts/sub-layouts/sub-tabungan-siswa.tsx",[
