@@ -63,9 +63,9 @@ function TabSelectMapelApp(){
         }))
     },[user,KoleksiMapel])
     return (
-        <div className="bg-sky-200 mt-5 grid grid-cols-1 md:grid-cols-3">
+        <div className="bg-linear-to-br md:px-2 from-sky-300 to-sky-200 dark:from-sky-700 dark:to-sky-600 mt-5 grid grid-cols-1 md:grid-cols-3">
             <div className="w-11/12 mx-auto ">
-                <Field className="border rounded relative">
+                <Field className="rounded relative">
                     <SelectField 
                         id="selectMapel"
                         name="selectMapel"
@@ -73,6 +73,7 @@ function TabSelectMapelApp(){
                         value={fokusMapel.kode}
                         onChange={handleChangeMapel}
                         disabled={user?.roles === 'Guru Mapel'}
+                        className="dark:shadow-sky-300 dark:shadow-md"
                         >
                             {
                                 mapelRombel?.map(({id,nama,kode})=>
@@ -81,13 +82,13 @@ function TabSelectMapelApp(){
                             }
                         </SelectField>
                 </Field>
-                <div className="bg-sky-100 relative mt-4 col-span-2">
-                    <div className="absolute text-xs ps-1 pe-4 bg-sky-50 border-t rounded-se-2xl -top-4">Tipe Nilai</div>
-                    <RadioChooseFokusStrukturKurikulum/>
+                <div className="bg-linear-to-br from-sky-300 to-sky-200 dark:from-sky-700 dark:to-sky-600  relative mt-4 col-span-2">
+                    <div className="absolute text-xs ps-1 pe-4 bg-sky-200 dark:bg-sky-500 border-t rounded-se-2xl -top-3 left-1">Tipe Nilai</div>
+                    <RadioChooseFokusStrukturKurikulum classNames=" dark:bg-sky-500"/>
                 </div>
             </div>
             <div className="bg-sky-100 relative mt-4 col-span-2">
-                <div className="absolute text-xs ps-1 pe-4 bg-sky-50 border-t rounded-se-2xl -top-4">Sumber Data</div>
+                <div className="absolute text-xs ps-1 pe-4 bg-sky-50  dark:bg-sky-500 border-t rounded-se-2xl -top-4">Sumber Data</div>
             <RadioChooseFormatKategoriAssesmen/>
 
             </div>

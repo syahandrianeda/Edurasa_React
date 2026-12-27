@@ -4,6 +4,7 @@ import type { initializeItemSoal, removeJson_alat_jawab, resetItemSoal, setBentu
 import type { Draft } from "node_modules/immer/dist/immer";
 import type { FormatElemen } from "~/types/bank-soal/bentuk-soal-type";
 import { initialCreateItemSoal } from "./Initial-item-soal";
+import type { JenisKurikulumType } from "~/domain/kurikulum/jenis-kurikulum-type";
 
 export class setIdbarisReducer implements ReducerCommand<BankSoalAppType,setIdbaris>{
     
@@ -125,7 +126,7 @@ export class InitializeItemSoalReducer implements ReducerCommand<BankSoalAppType
         state.fase_jenjang  = kurikulum.kelas;
         state.kd_id         = kurikulum.atp_as_tp_id;
         state.kd_deskripsi  = kurikulum.atp_as_tp_description;
-        state.kurikulum     = 'kurmer'
+        state.kurikulum     = 'kurmer' as JenisKurikulumType
         state.kode_mapel    = kurikulum.kodemapel ?? '';
         state.snapshot_kurikulum = kurikulum;
 

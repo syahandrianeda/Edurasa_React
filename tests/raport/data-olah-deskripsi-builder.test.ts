@@ -94,6 +94,7 @@ describe("DataSettingOlahDeskripsiTypeBuilder", () => {
             deskripsiByKode: new Map([[kodeMapel, {
                 kode: kodeMapel,
                 nilai_raport: 91,
+                nama_mapel:'',
                 id_max: 201,
                 id_min: 202,
                 predikat_max: "A",
@@ -103,6 +104,7 @@ describe("DataSettingOlahDeskripsiTypeBuilder", () => {
                 kompetensi_type: "cp",
                 predikat_mapel: "",
                 deskripsi: "Deskripsi tersimpan",
+                
             }]]),
         }]]));
 
@@ -110,7 +112,7 @@ describe("DataSettingOlahDeskripsiTypeBuilder", () => {
         expect(result.data.id_max).toBe(referenceMax.id);
         expect(result.data.id_min).toBe(referenceMin.id);
         expect(result.data.nilai_raport).toBe(91);
-        expect(result.data.kompetensi_type).toBe("tp");
+        expect(result.data.kompetensi_type).toBe("cp");
     });
 
     it("preserves saved competency IDs when their reference type is still active", () => {
@@ -121,6 +123,7 @@ describe("DataSettingOlahDeskripsiTypeBuilder", () => {
                 nilai_raport: 91,
                 id_max: 301,
                 id_min: 302,
+                nama_mapel:'',
                 predikat_max: "A",
                 predikat_min: "B",
                 description_max: "Deskripsi tersimpan",

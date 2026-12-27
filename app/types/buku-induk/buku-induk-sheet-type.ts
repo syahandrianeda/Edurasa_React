@@ -1,8 +1,9 @@
+import type { JenisKurikulumType } from "~/domain/kurikulum/jenis-kurikulum-type"
 import type { DeskripsiKdTerrendahType, DeskripsiKdTertinggiType } from "./DeskripsiKdTertinggiTerrendahType"
 import type { KompetensiTerrendahIndukType, KompetensiTertitnggiIndukType } from "./PredikatTertinggiKompetensiIndukType"
 
 export interface IdentitasTapelBukuIndukType {
-    kurikulum:string,
+    kurikulum:JenisKurikulumType,
     rombel:string,
     jenjang:number, 
     semester:number,

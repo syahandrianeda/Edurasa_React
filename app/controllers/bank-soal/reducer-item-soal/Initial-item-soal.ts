@@ -1,4 +1,6 @@
-export const initialCreateItemSoal={
+import type { BankSoalAppType } from "~/types/bank-soal/bank-soal-type";
+
+export const initialCreateItemSoal:BankSoalAppType={
         idbaris:0,
         fase_jenjang:[],
         jenjang_khusus:0,

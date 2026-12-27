@@ -23,6 +23,7 @@ import type { KktpSheetType } from "~/types/kktp/kktp-sheet";
 import type { KktpRaport } from "~/domain/kktp/domain/kktp-raport";
 import KktpRaportBuilder from "~/domain/kktp/domain/kktp-raport";
 import { isEqualArrayObject } from "~/lib/isEqualArrayObject";
+import type { JenisKurikulumType } from "~/domain/kurikulum/jenis-kurikulum-type";
 
 export type SiswaAktifWithMutasiState = SiswaType & {
     isSiswaPindahan:boolean
@@ -46,7 +47,7 @@ export type RekapNilaiMapelInduk = {
 }
 export default class RaportToIndukKurmerBuilder{
     
-    private readonly kurikulum:string =  'kurmer';
+    private readonly kurikulum:JenisKurikulumType =  'kurmer';
     private _dataUtama?:IdentitasTapelBukuIndukType =undefined
     private _siswaCurrentRombelAktif: SiswaAktifWithMutasiState[] = [];
     private _siswaMutasiCurrentRombel: SiswaType[] = [];

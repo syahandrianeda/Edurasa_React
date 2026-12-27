@@ -1,5 +1,5 @@
 import type { TypeStrukturRefrenceDescription } from "~/domain/raport/types/TypeStrukturRefrenceDescription";
-import type { BeratBadanIndukType, DeskripsiMapelIndukType, EkstrukurikulerBukuIndukType, KondisiKesehatanBukuIndukType, NilaiMapelIndukType, PredikatMapelIndukType, PrestasiBukuIndukType, RekapAbsensiBukuIndukType, SaranBukuIndukType, TinggiBadangIndukType, TitimangsaRaportBukuInduk, TitimangsaRaportBukuIndukSheet } from "../buku-induk/buku-induk-sheet-type";
+import type { BeratBadanIndukType, DeskripsiKeterampilanMapelIndukType, DeskripsiMapelIndukType, EkstrukurikulerBukuIndukType, KondisiKesehatanBukuIndukType, NilaiKeterampilanMapelIndukType, NilaiMapelIndukType, PredikatKeterampilanMapelIndukType, PredikatMapelIndukType, PrestasiBukuIndukType, RekapAbsensiBukuIndukType, SaranBukuIndukType, TinggiBadangIndukType, TitimangsaRaportBukuInduk, TitimangsaRaportBukuIndukSheet } from "../buku-induk/buku-induk-sheet-type";
 import type { KompetensiTerrendahIndukType, KompetensiTertitnggiIndukType, PredikatTerendahKompetensiIndukType, PredikatTertinggiKompetensiIndukType } from "../buku-induk/PredikatTertinggiKompetensiIndukType";
 import type { InterfaceMapel } from "../mapel/mapel"
 import type { DeskripsiKdTerrendahType, DeskripsiKdTertinggiType } from "../buku-induk/DeskripsiKdTertinggiTerrendahType";
@@ -44,6 +44,11 @@ export interface DataDeskripsiRaportSheetType extends NilaiMapelIndukType,
     {
         
     }
+export interface DataDeskripsiKeterampilanRaportSheet extends NilaiKeterampilanMapelIndukType,
+    PredikatKeterampilanMapelIndukType ,
+    DeskripsiKeterampilanMapelIndukType
+    {}
+    
 
 export interface NilaiRaportSheetType extends 
     IdentitasRaport, 
@@ -88,9 +93,12 @@ Partial<SaranBukuIndukType>
     tanggallahir: Date|null,
     /** dataNilai adalah data yang ada dimana key dan value sama persis seperti di spreadsheet nilai raport,  */
     dataNilai?:NilaiKeyMapel,
+    dataNilaiKeterampilan?:NilaiKeyMapel,
     dataDeskripsiSpreadSheet?:Partial<DataDeskripsiRaportSheetType>,
+    dataDeskripsiKeterampilanSpreadSheet?:Partial<DataDeskripsiKeterampilanRaportSheet>,
 
-    dataDeskripsi?:DeskripsiRaportAppType[]
+    dataDeskripsi?:DeskripsiRaportAppType[],
+    dataDeskripsiKeterampilan?:Pick<DeskripsiRaportAppType,'kode'|'deskripsi'|'predikat_mapel'|'nama_mapel'>[],
     dataEkskul?: EkskrakurikurikulerDataType
     dataKesehatan?:KesehatanRaportInterface,
     

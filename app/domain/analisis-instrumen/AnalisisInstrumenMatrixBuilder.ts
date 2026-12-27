@@ -7,6 +7,7 @@ import type {
     AnalisisInstrumenMatrixSoal,
 } from './AnalisisInstrumenType';
 import type { BankSoalAppType } from '~/types/bank-soal/bank-soal-type';
+import type { JenisKurikulumType } from '../kurikulum/jenis-kurikulum-type';
 
 export class AnalisisInstrumenMatrixBuilder {
 
@@ -199,7 +200,7 @@ export class AnalisisInstrumenMatrixBuilder {
                 jenjang_khusus:0,
                 /** kurikulum masih hardcode, nilai default: 'kurmer'
                  */
-                kurikulum:namaTidakDikenal,
+                kurikulum:'namaTidakDikenal' as JenisKurikulumType,
                 kode_mapel:namaTidakDikenal,
                 mapel_name:namaTidakDikenal,
                 kd_id:0,

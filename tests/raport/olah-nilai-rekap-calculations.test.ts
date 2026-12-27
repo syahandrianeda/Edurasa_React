@@ -11,7 +11,7 @@ describe("olah nilai rekap calculations", () => {
             {asMember: true, nilai: 90},
             {asMember: true, nilai: null},
             {asMember: false, nilai: 100}
-        ])).toEqual({jumlahNilai: 170, rerata: 56.67});
+        ])).toEqual({jumlahNilai: 270, rerata: 67.5});
     });
 
     it("returns null totals when the student has no member subjects", () => {

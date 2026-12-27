@@ -1,3 +1,4 @@
+import type { JenisKurikulumType } from "~/domain/kurikulum/jenis-kurikulum-type";
 import type { AtpAsOrm } from "../kurikulum/prota-orm";
 import type { TaksonomiAppType } from "../taksonomi/taksonomi-app";
 import type { BenarSalahType } from "./bentuk-soal/benar-salah-type";
@@ -50,7 +51,7 @@ export interface BankSoalAppType{
     jenjang_khusus:number,
     /** kurikulum masih hardcode, nilai default: 'kurmer'
      */
-    kurikulum:string,
+    kurikulum:JenisKurikulumType,
     kode_mapel:string,
     mapel_name:string,
     kd_id:number,

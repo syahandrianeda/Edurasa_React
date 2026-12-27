@@ -88,8 +88,7 @@ export function getRiwayatSemesterWithJenjang(
   const semesterSaatIni: 1 | 2 = bulan >= 6 ? 1 : 2;
 
   // Menghitung jumlah riwayat semester
-  const jumlahRiwayat =
-    (jenjang - 1) * 2 + (semesterSaatIni - 1);
+  const jumlahRiwayat = (jenjang - 1) * 2 + (semesterSaatIni - 1);
 
   const result: RiwayatJenjangPerSemester[] = [];
 

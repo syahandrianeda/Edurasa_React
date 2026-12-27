@@ -3,6 +3,7 @@ import { resolveDate, resolveNumber, resolveNumberNull } from "./_resolver";
 import { getNumberFromString } from "~/lib/get-number";
 import { Agama } from "~/types/enums/agama";
 import { getEnumKey } from "~/lib/get-enum-key";
+import type { NilaiRaportAppType } from "~/types/raport/nilai-raport-sheet-type";
 
 export default class DtoBukuInduk {
     static fromSheet(data:Record<string, any>):BukuIndukSheetType{
@@ -50,6 +51,10 @@ export default class DtoBukuInduk {
     }
     static arrayFromSheet(data:Record<string, any>[]):BukuIndukSheetType[]{
         return data.map(this.fromSheet);
+    }
+
+    static toNilaiRaportApp(data:BukuIndukSheetType):NilaiRaportAppType|null{
+        return null
     }
 
 }

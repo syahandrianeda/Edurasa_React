@@ -4,6 +4,7 @@ import { RadioGroup, RadioGroupItem } from "~/components/ui/radio-group";
 import {useCallback, useEffect} from 'react';
 import type { StrukturAtpType, StrukturCpType, StrukturTpType } from "~/domain/trees-struktur-kurikulum";
 import type { RekapAtpInKoleksiMapelOnRespoonseTiapKategoriTagihan } from "~/domain/kategori-tagihan/types";
+import { cn } from "~/lib/utils";
 
 type KeyStrukturKurikulumType = 
     | keyof StrukturAtpType
@@ -36,7 +37,7 @@ const dataControls:FokusStrukturKurikulumSelected[]=[
 export type FokusStrukturKurikulumPresentation={
     FokusStrukturKurikulum:FokusStrukturKurikulumSelected
 }
-export default function RadioChooseFokusStrukturKurikulum(){
+export default function RadioChooseFokusStrukturKurikulum({classNames}:{classNames?:string}){
     const {value, updateExtra} = useFilterContext<FokusStrukturKurikulumPresentation>();
     const handleChange = useCallback((value:string)=>{
         updateExtra(draft=>{
@@ -53,8 +54,8 @@ export default function RadioChooseFokusStrukturKurikulum(){
         }
     },[])
     return (
-            <RadioGroup value={value?.extra?.FokusStrukturKurikulum?.keyLabel ?? 'Atp'} onValueChange={handleChange} className="flex flex-col md:flex-row shadow-md shadow-sky-700 p-1">
-                <div className="w-full space-y-1 bg-sky-50 rounded text-xs h-fit p-1 shadow-md shadow-sky-600">
+            <RadioGroup value={value?.extra?.FokusStrukturKurikulum?.keyLabel ?? 'Atp'} onValueChange={handleChange} className={cn("flex flex-col md:flex-row shadow-md shadow-sky-700 p-1", classNames)}>
+                <div className="w-full space-y-1 bg-sky-50 rounded text-xs h-fit p-1 shadow-md shadow-sky-600 dark:bg-sky-500 dark:inner-shadow-sky-600">
                     {
                         dataControls.map((struktur, iStruktur)=>
                             <div key={struktur.keyLabel} className="flex items-center gap-3">

@@ -2,6 +2,7 @@ import type { BankSoalAppType, BankSoalSheetType, JsonAlatJawabTupple } from "~/
 import { resolveNumber, resolveString } from "./_resolver";
 import type { JsonAlatJawab } from "~/types/bank-soal/bentuk-soal/json-alat-jawab-type";
 import type { AtpAsOrm } from "~/types/kurikulum/prota-orm";
+import type { JenisKurikulumType } from "~/domain/kurikulum/jenis-kurikulum-type";
 
 export default class DtoBankSoal{
     static fromSheetToApp(data:BankSoalSheetType):BankSoalAppType{
@@ -19,7 +20,7 @@ export default class DtoBankSoal{
                 jenjang_khusus:resolveNumber(data.jenjang_khusus),
                 /** kurikulum masih hardcode, nilai default: 'kurmer'
                  */
-                kurikulum:resolveString(data.kurikulum),
+                kurikulum:resolveString(data.kurikulum) as JenisKurikulumType,
                 kode_mapel:resolveString(data.kode_mapel),
                 mapel_name:resolveString(data.mapel_name),
                 kd_id:resolveNumber(data.kd_id),

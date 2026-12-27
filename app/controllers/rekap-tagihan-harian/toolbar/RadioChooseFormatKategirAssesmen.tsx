@@ -24,8 +24,8 @@ export default function RadioChooseFormatKategoriAssesmen(){
         }
     },[updateExtra, value?.extra?.formatKategoriAssesmen])
     return (
-            <RadioGroup value={value?.extra?.formatKategoriAssesmen ?? 'decision'} onValueChange={handleChange} className="flex flex-col md:flex-row shadow-md shadow-sky-700 p-1">
-                <div className="w-full space-y-2 bg-sky-50 rounded text-xs h-fit p-1 shadow-md shadow-sky-600">
+            <RadioGroup value={value?.extra?.formatKategoriAssesmen ?? 'decision'} onValueChange={handleChange} className="flex flex-col md:flex-row shadow-md shadow-sky-700 p-1 dark:bg-sky-500">
+                <div className="w-full space-y-2 bg-sky-50 rounded text-xs h-fit p-1 shadow-md shadow-sky-600 dark:bg-sky-500 dark:inner-shadow-800">
                     <div className="flex items-center gap-3">
                         <RadioGroupItem value="decision" id="decision" />
                         <Label htmlFor="decision" className="text-xs">{namaSumber('decision')}</Label>
@@ -40,7 +40,7 @@ export default function RadioChooseFormatKategoriAssesmen(){
                     </div>
                 </div>
                 {
-                    value?.extra?.formatKategoriAssesmen === 'decision' && <Field orientation="horizontal" className="bg-linear-to-br rounded from-pink-300 to-sky-300 p-2 text-xs">
+                    value?.extra?.formatKategoriAssesmen === 'decision' && <Field orientation="horizontal" className="bg-linear-to-br rounded from-pink-300 dark:from-pin-600 dark:to-sky-800 to-sky-300 p-2 text-xs">
                         <FieldContent>
                             <FieldTitle className="text-[10px]">{namaSumber('decision')}</FieldTitle>
                             <FieldDescription className="text-[8px] bg-slate-50 p-2 w-full rounded">

@@ -1,3 +1,4 @@
+import type { JenisKurikulumType } from "~/domain/kurikulum/jenis-kurikulum-type"
 import type { Agama } from "../enums/agama"
 
 export interface InterfaceMapel {
@@ -9,7 +10,7 @@ export interface InterfaceMapel {
     grup:string, // group A/B
     kelompok:string // kelompok Agama atau umum,
     penganut?:Agama|null
-    kurikulum?:string
+    kurikulum?:JenisKurikulumType // string
 }
 export interface InterfaceMapelSheet {
     id:number,

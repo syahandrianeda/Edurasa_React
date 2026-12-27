@@ -1,3 +1,4 @@
+import type { JenisKurikulumType } from "~/domain/kurikulum/jenis-kurikulum-type"
 import type { TypePaketSoal } from "~/domain/paket-soal/entities/type-paket"
 
 export interface PaketSoalSheetType{
@@ -12,7 +13,7 @@ export interface PaketSoalSheetType{
     start_time:string,
     id_file_json?:string,
     durasi:number,
-    kurikulum_name:string,
+    kurikulum_name:JenisKurikulumType,
     user:string,
     status:string,
     is_complete:number, 

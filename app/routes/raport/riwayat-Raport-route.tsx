@@ -1,7 +1,7 @@
 import type { controlDropdownKelas } from "~/components/dropdowns/rombel-dropdown";
 
 import { useAppSelector } from "~/context-reduct/hook";
-import { AksesUpdateRaporCurrentRombel } from "~/context-reduct/selectores/akses-update-raport-selector";
+import {useMemo} from 'react';
 import { DataSiswaAktifRombel, selectAllSiswaDTO } from "~/context-reduct/selectores/data-siswa-aktif";
 import { MapelRaportCurrentRombel } from "~/context-reduct/selectores/mapel-rombel-selector";
 import { NilaiRaportCurrentJenjangSelector } from "~/context-reduct/selectores/nilai-raport-selector";
@@ -18,6 +18,12 @@ import DetailComp from "~/components/details-comp/detail-comp";
 import { getKoleksiRiwayatSeluruhSiswaAktif } from "~/lib/get-koleksi-tapel-all-siswa";
 import { getNumberFromString } from "~/lib/get-number";
 import { getRiwayatSemesterWithJenjang } from "~/lib/get-riwayat-semester";
+import { ConfigRiwayatRaport } from "~/controllers/raport/toolbar/config-riwayat-raport";
+import { useFilterContext } from "~/components/toolbars/state-toolbar/state-toolbar";
+import type { RiwayatTapelControlerType } from "~/controllers/raport/toolbar/riwayat-raport/kontrol-riwayat-raport";
+import RiwayatRaportBukuInduk from "~/pages/raport/riwayat-raport-page";
+import { getSessionRombel } from "~/infrastructures/session-storage/rombel-session";
+import { MapelPureSelector } from "~/context-reduct/selectores/mapel-selector";
 
 
 export function meta({matches}: Route.MetaArgs) {
@@ -50,7 +56,7 @@ export function clientLoader({}:Route.ComponentProps){
     return {
         titleTambahan:'Arsipkan Buku Induk',
         controlKelas: settingRombel,
-        toolbarTabs: undefined,// ConfigToolbarDesainPraSoal,//ConfigToolbarSelectMapel
+        toolbarTabs: ConfigRiwayatRaport,
         showExport:false,
         pesanLoading:'Mempersiapkan Data Nilai Raport',
         addPesanRombel:{isAdd:true, type:'jenjang', includeFaseName:false},
@@ -63,45 +69,14 @@ export function clientLoader({}:Route.ComponentProps){
 
 
 export default function RiwayatRaportSiswaKelasIniRoute() {
-    const dataAkses = useAppSelector(AksesUpdateRaporCurrentRombel);
-    const dataSiswa = useAppSelector(DataSiswaAktifRombel);
-    const mapelRombel = useAppSelector(MapelRaportCurrentRombel);
-    const nilaiRaport = useAppSelector(NilaiRaportCurrentJenjangSelector);
-    const settingRaportServer = useAppSelector(CurrentSettingRaportRombel);
-    const kktp = useAppSelector(KktpCurrentJenjangSelector);
-    const rombel = useAppSelector(st=>st.fokusRombel.value) ?? '';
-    const jenjang = getNumberFromString(rombel)
-    const semester = currentTapelProperties({variant:'getSemester'}) as number;
-    const bukuIndukSelector:DataBukuIndukSliceType[] = useAppSelector(DtoBukuIndukSelector);
-    const raportKokurikuler = useAppSelector(RaportKokurikulerCurrentRombelSelector);
-    const riwayatTapel = getRiwayatSemesterWithJenjang(jenjang, new Date())
-    
+   const dataInduk = useAppSelector(DtoBukuIndukSelector);
+   const koleksiMapel = useAppSelector(MapelPureSelector)
+//    const dataInduk = useAppSelector(selectAllSiswaDTO);
+//    const dataSiswa = useAppSelector(DataSiswaAktifRombel);
+   const dataSiswa = useAppSelector(selectAllSiswaDTO);
+   const rombel = useAppSelector(st=>st.fokusRombel.value) ?? getSessionRombel();
+   console.log({koleksiMapel})
     return(
-        <div>
-            {
-                riwayatTapel.map((riwayat, ir)=>
-                    <div key={riwayat.tapel+''+riwayat.jenjang} className="flex justify-between">
-                        <div>{riwayat.tapel}</div>
-                        <div>{riwayat.jenjang}</div>
-                        <div>{riwayat.semester}</div>
-                    </div>
-                )
-            }
-            {
-                bukuIndukSelector.map((induk, i)=>
-                    <DetailComp key={induk.tapel} titleSummary={"Tapel kode "+ induk.tapel}>
-                        {
-                            induk.data.map((item, ii)=>
-                                <div key={item.idbaris} className="flex justify-between flex-row">
-                                    <div>{item.nama}</div>
-                                    <div>[{item.rombel}] [semester {item.semester}]</div></div>
-                            )
-                        }
-
-                    </DetailComp>
-                    
-                )
-            }
-        </div>
+        <RiwayatRaportBukuInduk dataInduk={dataInduk} dataSiswa={dataSiswa} rombel={rombel} koleksiMapel={koleksiMapel}/>
     )
 }

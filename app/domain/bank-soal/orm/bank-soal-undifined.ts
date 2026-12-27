@@ -1,4 +1,5 @@
 import AtpAsOrmUndefined from "~/domain/kurikulum/atpAsOrm-undefined";
+import type { JenisKurikulumType } from "~/domain/kurikulum/jenis-kurikulum-type";
 import type { BankSoalAppType } from "~/types/bank-soal/bank-soal-type";
 import type { AtpAsOrm } from "~/types/kurikulum/prota-orm";
 
@@ -16,7 +17,7 @@ export default class BankSoalAppUndefined{
                 jenjang_khusus:0,
                 /** kurikulum masih hardcode, nilai default: 'kurmer'
                  */
-                kurikulum:namaTidakDikenal,
+                kurikulum:namaTidakDikenal as JenisKurikulumType,
                 kode_mapel:namaTidakDikenal,
                 mapel_name:namaTidakDikenal,
                 kd_id:0,
