@@ -14,7 +14,9 @@ type Props = {
     
 }
 export default function SwtichKomponenRiwayatRekapInduk({typeData, instansiasi, riwayatTapelSelected}:Props){
-    const dataPerbandingan = instansiasi.getDataperbandingan()
+    const dataPerbandingan = instansiasi.getDataperbandingan();
+    const kompetensi = instansiasi.dataKompetensiRaport();
+    
     switch(typeData?.value){
         case 'keadaan_data':
             return <KeadaanDataSiswaDapodik dataPerbadingan={dataPerbandingan} riwayatTapelSelected={riwayatTapelSelected}/>

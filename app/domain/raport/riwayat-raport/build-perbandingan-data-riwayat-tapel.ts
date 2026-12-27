@@ -14,6 +14,7 @@ import type { BukuIndukSheetType } from "~/types/buku-induk/buku-induk-sheet-typ
 import type { InterfaceMapelSheet } from "~/types/mapel/mapel";
 import type { DataDeskripsiRaportSheetType, DeskripsiRaportAppType, NilaiKeyMapel, NilaiRaportAppType, NilaiRaportSheetType } from "~/types/raport/nilai-raport-sheet-type";
 import type { SiswaType } from "~/types/siswa";
+import KompetensiFromDataDeskripsiHalamanIsiRaportBuilder from "../raport-to-induk/build-kompetensi-from-deskripsi";
 
 
 export type NilaiRaportAppBukuIndukType = NilaiRaportAppType & {
@@ -167,7 +168,7 @@ export default class PerbandinganDataRiwayatBuilder{
                     const info = this.isSiswaPindahan(realDataSiswa, tapel, siswaInduk.semester);
                     const isPindahanNis = this.isSiswaPindahanByNis(realDataSiswa);
                     const keterangan:string [] = isPindahanNis ? ['Siswa Pindahan,  di kelas '+ realDataSiswa.awal_kelas+' mulai tanggal ' + formatTanggalIndonesia(realDataSiswa.masuk_tgl)]: [];
-                    if(isTinggalKelas){
+                     if((isTinggalKelas || realDataSiswa.nama_rombel === siswaInduk.rombel)){
                         keterangan.push('Pernah Tinggal Kelas')
                     }
                     const dataNilai = this.dtoToNilaiRaportFromInduk(siswaInduk, tapel, realDataSiswa)
@@ -201,8 +202,8 @@ export default class PerbandinganDataRiwayatBuilder{
                             const info = this.isSiswaPindahan(realDataSiswa, tapel, siswaInduk.semester);
                             const isPindahanNis = this.isSiswaPindahanByNis(realDataSiswa);
                             const keterangan:string [] = isPindahanNis ? ['Siswa Mutasi/Keluar,  di kelas '+ realDataSiswa.kelas_keluar+' mulai tanggal ' + formatTanggalIndonesia(realDataSiswa.keluar_tgl)]: [];
-                            if(isTinggalKelas || siswaInduk.rombel !== this.rombel){
-                                keterangan.push('Pernah Tinggal Kelas')
+                            if((isTinggalKelas || siswaInduk.rombel !== this.rombel)&& realDataSiswa.aktif === 'aktif' ){
+                               keterangan.push('Pernah Tinggal Kelas')
                             }
                             if(realDataSiswa.aktif !=='aktif'){
                                 keterangan.push('Siswa telah keluar dengan status '+ realDataSiswa.aktif)
@@ -307,7 +308,15 @@ export default class PerbandinganDataRiwayatBuilder{
         return this.mapperTapelSemesterDataPerbandingan.get(tapel)?.semester.get(semester) ?? []
         
     }
-
+    dataKompetensiRaport(){
+        const mapelApp = this.getDataperbandingan();
+        const nilaiRaport = mapelApp
+            .map(m => m.dataRiwayat.dataNilai)
+            .filter((nilai): nilai is NilaiRaportAppType => nilai != null)
+        const kompetensi = KompetensiFromDataDeskripsiHalamanIsiRaportBuilder.build(nilaiRaport);
+        
+        return kompetensi;
+    }
     dtoToNilaiRaportFromInduk(data:BukuIndukSheetType, tapelShort:number, sourceSiswa:SiswaType):NilaiRaportAppType{
         const dataNilai = this.buildNilaiKeyMapelInduk(data)
         const dataNilaiKeterampilan = this.buildNilaiKeyMapelKeterampilanInduk(data);
@@ -403,7 +412,7 @@ export default class PerbandinganDataRiwayatBuilder{
 
     buildDeskripsiRaportAppTypePengetahuan(data:BukuIndukSheetType):DeskripsiRaportAppType[]{
         const result:DeskripsiRaportAppType[]=[];
-
+        
         const toNumber = (nilai:unknown):number|null => typeof nilai === "number"
             ? nilai
             : typeof nilai === "string" && nilai.trim() !== ""

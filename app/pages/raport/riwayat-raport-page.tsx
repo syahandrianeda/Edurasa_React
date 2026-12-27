@@ -44,16 +44,24 @@ export default function RiwayatRaportBukuInduk({dataInduk, dataSiswa, rombel, ko
             </div>
         )
     }
+    if(['keadaan_data', 'rekap_nilai'].includes(value?.extra?.typeDataRiwayat?.value ?? '')){
+        return (
+            
+                <div className="p-1 min-h-dvh">
+                       <h3 contentEditable={true} spellCheck={false} suppressContentEditableWarning className="text-2xl font-extrabold uppercase text-center">{value?.extra?.typeDataRiwayat?.label} Kelas {rombel}</h3>
+                       <h4 contentEditable={true} spellCheck={false} suppressContentEditableWarning className="text-xl text-center font-extrabold uppercase">Pada Masa Kelas {value?.extra?.riwayatTapelSelected?.jenjang} Semester {value?.extra?.riwayatTapelSelected?.semester} Tahun Pelajaran {getStringTapelByShortTapel(value?.extra?.riwayatTapelSelected?.tapel)} </h4>
+                        
+                        <SwtichKomponenRiwayatRekapInduk typeData={value?.extra?.typeDataRiwayat} instansiasi={dataIndukSelected} riwayatTapelSelected={value?.extra?.riwayatTapelSelected}/>
+                </div>
+        )
+
+    }
 
     return (
-        <div className="p-1 relative">
-            <div className="p-1 min-h-dvh">
-                   <h3 className="text-2xl font-extrabold uppercase text-center">{value?.extra?.typeDataRiwayat?.label} Kelas {rombel}</h3>
-                   <h4 className="text-xl text-center font-extrabold uppercase">Pada Masa Kelas {value?.extra?.riwayatTapelSelected?.jenjang} Semester {value?.extra?.riwayatTapelSelected?.semester} Tahun Pelajaran {getStringTapelByShortTapel(value?.extra?.riwayatTapelSelected?.tapel)} </h4>
-                    
-                    <SwtichKomponenRiwayatRekapInduk typeData={value?.extra?.typeDataRiwayat} instansiasi={dataIndukSelected} riwayatTapelSelected={value?.extra?.riwayatTapelSelected}/>
-            </div>
-
+        <div className="min-h-[40dvh] flex items-center justify-center text-3xl font-bold">
+            {
+                value?.extra?.typeDataRiwayat?.label
+            } on Proses
         </div>
     )
 }

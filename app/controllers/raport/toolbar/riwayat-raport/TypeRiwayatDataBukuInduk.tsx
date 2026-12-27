@@ -18,16 +18,24 @@ export const DataTypeRiwayatBukuInduk: TypeRiwayatDataBukuInduk[] = [
         label: 'Halaman Nilai Raport (versi edurasa)',
     },
     {
-        value:'nilai_eraport',
-        label: 'Unduh e-Raport',
-    },
-    {
         value:'identitas_buku_induk_siswa',
         label: 'Halaman Depan Buku Induk Siswa',
     },
     {
         value:'nilai_induk',
         label: 'Halaman Nilai Buku Induk',
+    },
+    {
+        value: 'rekap_kompetensi',
+        label: 'Rekapitulasi Kompetensi (Format Import Data Kompetensi e-Raport)'
+    },
+    {
+        value: 'rekap_kompetensi_maks_min',
+        label: 'Rekapitulasi Kompetensi Tertinggi dan Terendah (Format Import Data Nilai e-Raport)'
+    },
+    {
+        value:'nilai_eraport',
+        label: 'Unduh e-Raport',
     },
     
 ]

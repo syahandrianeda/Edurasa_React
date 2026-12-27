@@ -54,12 +54,12 @@ export function clientLoader({}:Route.ComponentProps){
         
 
     return {
-        titleTambahan:'Arsipkan Buku Induk',
+        titleTambahan:'Riwayat Raport',
         controlKelas: settingRombel,
         toolbarTabs: ConfigRiwayatRaport,
-        showExport:false,
-        pesanLoading:'Mempersiapkan Data Nilai Raport',
-        addPesanRombel:{isAdd:true, type:'jenjang', includeFaseName:false},
+        showExport:true,
+        pesanLoading:'Mempersiapkan Riwayat Raport tiap Tahun Pelajaran',
+        addPesanRombel:{isAdd:true, type:'rombel', includeFaseName:false},
         sheetNeeded: raportToBukuIndukNeeded,
         mustLoadSheetNeedSiswaIfExist:true
         
@@ -75,7 +75,7 @@ export default function RiwayatRaportSiswaKelasIniRoute() {
 //    const dataSiswa = useAppSelector(DataSiswaAktifRombel);
    const dataSiswa = useAppSelector(selectAllSiswaDTO);
    const rombel = useAppSelector(st=>st.fokusRombel.value) ?? getSessionRombel();
-   console.log({koleksiMapel})
+   
     return(
         <RiwayatRaportBukuInduk dataInduk={dataInduk} dataSiswa={dataSiswa} rombel={rombel} koleksiMapel={koleksiMapel}/>
     )
